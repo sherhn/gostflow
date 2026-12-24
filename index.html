@@ -4691,15 +4691,15 @@ document.addEventListener('keydown', e => {
     const code = e.code; // 'KeyZ', 'KeyC', 'KeyV', ... – не зависит от раскладки
 
     // Undo: Ctrl+Z
-    if (code === 'KeyZ' && !e.shiftKey) {
+    if (!isEditing && code === 'KeyZ' && !e.shiftKey) {
       e.preventDefault(); e.stopPropagation();
-      if (!isEditing) undo();
+      undo();
       return;
     }
     // Redo: Ctrl+Y  или  Ctrl+Shift+Z
-    if (code === 'KeyY' || (code === 'KeyZ' && e.shiftKey)) {
+    if (!isEditing && (code === 'KeyY' || (code === 'KeyZ' && e.shiftKey))) {
       e.preventDefault(); e.stopPropagation();
-      if (!isEditing) redo();
+      redo();
       return;
     }
     // Copy: Ctrl+C
