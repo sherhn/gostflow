@@ -4724,9 +4724,9 @@ document.addEventListener('keydown', e => {
       return;
     }
     // Select All: Ctrl+A – блокирует выделение текста страницы
-    if (code === 'KeyA') {
+    if (!isEditing && code === 'KeyA') {
       e.preventDefault(); e.stopPropagation();
-      if (!isEditing) selectAll();
+      selectAll();
       return;
     }
     // Ctrl+S – блокируем «Сохранить страницу» браузера
