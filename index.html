@@ -87,7 +87,7 @@
     <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnExportSVG">↓ SVG</button>
     <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnExportPNG">↓ PNG</button>
     <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnExportJPEG">↓ JPEG</button>
-    <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnExportJSON">↓ JSON</button>
+    <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnExportJSON" title="Скачать схему в JSON (Ctrl+S / ⌘S)" aria-keyshortcuts="Control+S Meta+S">↓ JSON</button>
     <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnImportJSON">↑ Импорт</button>
     <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md bg-accent text-black border border-accent font-semibold cursor-pointer transition-all hover:bg-emerald-400" id="btnClear">Очистить</button>
 
@@ -300,6 +300,7 @@
         • Del / Backspace – удалить<br>
         • Ctrl+C/X/V – копировать<br>
         • Ctrl+D – дублировать<br>
+        • Ctrl+S / ⌘S – скачать JSON<br>
         • Ctrl+A – выделить всё<br>
         • Ctrl+Z – отмена<br>
         • Ctrl+Y / Ctrl+Shift+Z – повтор<br>
@@ -4729,9 +4730,12 @@ document.addEventListener('keydown', e => {
       selectAll();
       return;
     }
-    // Ctrl+S – блокируем «Сохранить страницу» браузера
-    if (code === 'KeyS') {
+    // Сохраняем текущую схему, исключая незавершённый импорт.
+    if (code === 'KeyS' && !e.shiftKey && !e.altKey) {
       e.preventDefault(); e.stopPropagation();
+      if (!e.repeat && !e.isComposing && !document.getElementById('importModal').getClientRects().length) {
+        document.getElementById('btnExportJSON').click();
+      }
       return;
     }
   }
@@ -4893,6 +4897,7 @@ document.getElementById('btnExportJSON').addEventListener('click', () => {
   const blob = new Blob([data], {type:'application/json'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
   a.download = 'flowchart.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 document.getElementById('btnImportJSON').addEventListener('click', () => {
   document.getElementById('importModal').style.display = 'flex';
