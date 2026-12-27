@@ -1264,3 +1264,15 @@ html:not(.dark) #statusBar > div:not(#sheetsStrip), html:not(.dark) #propsEmpty 
   #minimap { left: 8px !important; right: auto !important; }
 }
 @media (max-width: 480px), (max-height: 480px) { #minimap { display: none; } }
+
+#propsEmpty { font: 13px/1.5 system-ui, sans-serif; }
+#propsEmpty strong { font-size: 15px; color: #23344b; }
+#propsEmpty p { margin: 10px 0; }
+#propsEmpty button, #propsEmpty a { display: block; width: 100%; font-weight: 600; cursor: pointer; }
+#propsEmpty button { padding: 9px 5px; background: #e6f7ef; color: #00684f; border-radius: 8px; margin: 14px 0 0; }
+#propsEmpty button + button { margin-top: 6px; background: transparent; color: inherit; border: 1px solid #8899af66; }
+#propsEmpty a { margin-top: 16px; color: #00684f; }
+#propsEmpty a:hover, #propsEmpty button:hover { text-decoration: underline; }
+.dark #propsEmpty { color: #b6c4d9; }
+.dark #propsEmpty strong { color: white; }
+.dark #propsEmpty a { color: #75eac0; }

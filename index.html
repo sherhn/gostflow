@@ -368,7 +368,14 @@
     <!-- TAB: Свойства -->
     <div id="panelProps" class="flex flex-col flex-1">
       <div id="propsEmpty" class="px-3.5 py-5 font-mono text-[11px] dark:text-gray-500 text-gray-400 leading-relaxed">
-        ← Выберите<br>элемент для<br>редактирования
+        <strong>Как начать</strong>
+        <p>Выберите фигуру на панели или перетащите её на лист.</p>
+        <p>Чтобы провести стрелку, потяните от точки на краю блока к другому блоку.</p>
+        <p>Нажмите на блок или стрелку, чтобы изменить подпись.</p>
+        <button id="startBlank">＋ Новый пустой лист</button>
+        <button id="openSaved">Открыть JSON</button>
+        <a href="/examples/symbols/" target="_blank" rel="noopener">Обозначения фигур →</a>
+        <a href="/examples/" target="_blank" rel="noopener">Примеры с решениями →</a>
       </div>
 
       <div id="propsBody" class="px-3.5 py-3.5 flex flex-col gap-3" style="display:none">
@@ -5670,6 +5677,14 @@ document.getElementById('btnAddCustomPoint').addEventListener('click', () => {
 });
 
 document.getElementById('btnAddSheet').addEventListener('click', addSheet);
+document.getElementById('startBlank').addEventListener('click', () => {
+  closeMobilePanels();
+  addSheet();
+});
+document.getElementById('openSaved').addEventListener('click', () => {
+  closeMobilePanels();
+  document.getElementById('btnImportJSON').click();
+});
 
 // Update sheet tabs when theme changes
 const _origApplyTheme = applyTheme;
