@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Блок-схема пузырьковой сортировки массива — ГОСТФлоу</title>
+  <meta name="description" content="Два вложенных цикла, сравнения соседних элементов и обмены. Проследите, как на каждом проходе растёт отсортированная часть массива.">
+  <link rel="canonical" href="https://gostflow.sherhn.space/examples/bubble-sort/">
+  <link rel="icon" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/examples/library.css">
+  <meta property="og:title" content="Блок-схема пузырьковой сортировки массива">
+  <meta property="og:description" content="Два вложенных цикла, сравнения соседних элементов и обмены. Проследите, как на каждом проходе растёт отсортированная часть массива.">
+  <meta property="og:url" content="https://gostflow.sherhn.space/examples/bubble-sort/">
+  <meta property="og:image" content="https://gostflow.sherhn.space/og-image.png">
+  <meta property="og:type" content="article">
+</head>
+<body>
+<header><nav><a class="brand" href="/">ГОСТ<span>Флоу</span></a>
+  <a href="/examples/">Примеры</a><a href="/">Редактор →</a></nav></header>
+<main>
+<div class="lesson">
+  <div class="summary">
+    <a class="tag" href="/examples/">← Все примеры</a>
+    <h1>Блок-схема пузырьковой сортировки массива</h1>
+    <p>Расположим n целых чисел в порядке неубывания. Индекс k указывает на последний элемент части массива, которую ещё нужно обработать.</p>
+    <div class="actions"><a class="edit" href="/?example=bubble-sort">Открыть в редакторе →</a>
+      <a href="diagram.svg" download="bubble-sort.svg">Скачать SVG ↓</a></div>
+  </div>
+  <figure><a href="diagram.svg" aria-label="Увеличить схему"><img src="diagram.svg" alt="Блок-схема пузырьковой сортировки массива"></a>
+    <figcaption>Нажмите на схему, чтобы увеличить</figcaption></figure>
+  <section>
+    <h2>Как читать схему</h2>
+    <ol><li>Начните с k = n − 1. В начале каждого прохода присвойте i значение 0.</li><li>Пока i &lt; k, сравнивайте A[i] и A[i + 1]. Если левое число больше правого, поменяйте их местами. Затем увеличьте i.</li><li>После прохода на позиции k стоит наибольшее из рассмотренных чисел. Уменьшите k и повторяйте, пока k &gt; 0.</li></ol>
+    <aside><strong>Проверка вручную</strong><p>Для [5, 1, 4, 2] после первого прохода получаем [1, 4, 2, 5]. На втором проходе меняются местами 4 и 2. Третий проход сравнивает 1 и 2, порядок уже правильный.</p></aside>
+    <h2>Код на Python</h2>
+    <pre><code>a = list(map(int, input().split()))
+k = len(a) - 1
+while k &gt; 0:
+    i = 0
+    while i &lt; k:
+        if a[i] &gt; a[i + 1]:
+            a[i], a[i + 1] = a[i + 1], a[i]
+        i += 1
+    k -= 1
+print(*a)</code></pre>
+    <div class="io"><span>Ввод <code>5 1 4 2</code></span><span>Вывод <code>1 2 4 5</code></span></div>
+    <p>Именно эта версия делает n × (n − 1) / 2 сравнений даже для упорядоченного массива. Для досрочной остановки можно запоминать, был ли хотя бы один обмен за проход.</p>
+    <a class="next" href="/examples/array-sum/">Дальше · Сумма элементов массива →</a>
+  </section>
+</div>
+</main>
+<footer><a href="/examples/">Все блок-схемы</a><a href="/ai-flowchart-guide">Как создать схему с ИИ →</a></footer>
+</body>
+</html>
