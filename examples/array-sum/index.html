@@ -32,6 +32,23 @@
     <h2>Как читать схему</h2>
     <ol><li>Задайте S = 0 и i = 0. В начале ещё ни одно число не прибавлено.</li><li>Пока i &lt; n, прибавляйте к S значение A[i]. Увеличивайте i на единицу после сложения.</li><li>При i = n все элементы учтены. Выведите S, не обращаясь к A[n].</li></ol>
     <aside><strong>Проверка вручную</strong><p>Для массива [4, −2, 7, 0, 3] накопленная сумма последовательно принимает значения 4, 2, 9, 9 и 12. Ноль оставляет сумму прежней.</p></aside>
+    <div hidden class="practice" data-trace="array-sum" id="trace">
+      <h2>Пройдите алгоритм по шагам</h2>
+      <p>Введите до 10 целых чисел через пробел. Индексы указаны над значениями.</p>
+      <div class="io"><label>Массив <input name="values" maxlength="60" value="4 -2 7 0 3" autocomplete="off" spellcheck="false"></label>
+        <button type="button" class="reset">Сбросить</button></div>
+      <output aria-live="polite" class="trace-result"></output>
+      <div class="steps">
+        <div class="cells"></div>
+        <p aria-live="polite" class="trace-step"></p>
+        <input type="range" min="0" value="0" aria-label="Шаг алгоритма">
+        <div class="trace-controls">
+          <button type="button" class="previous">← Назад</button><span class="trace-count"></span>
+          <button type="button" class="forward">Далее →</button>
+        </div>
+      </div>
+    </div>
+    <script defer src="/examples/trace.js"></script>
     <h2>Код на Python</h2>
     <pre><code>a = list(map(int, input().split()))
 s, i = 0, 0

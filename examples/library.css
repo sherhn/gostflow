@@ -94,3 +94,18 @@ pre { background: #102b29; color: #bffce0; font-size: .96rem; border-radius: 14p
 .symbols svg { width: 140px; color: #132d29; align-self: center; margin-bottom: .75rem }
 .faq p + p { margin-top: 1rem }
 @media print { .symbols { grid-template-columns: 1fr 1fr } }
+
+.io code { white-space: pre-wrap; display: inline-block; vertical-align: top; }
+.practice input[name=values] { width: 100%; margin-top: .3rem; }
+.practice label:has([name=values]) { flex: 1 1 100%; }
+.practice input[type=range] { width: 100%; padding: 0; accent-color: var(--accent); cursor: pointer; }
+.cells, .trace-controls { display: flex; gap: .45rem; align-items: center; flex-wrap: wrap; }
+.cells { margin: 1.25rem 0 .85rem; }
+.cells span { background: var(--wash); color: var(--ink); text-align: center; min-width: 2.45rem; border-radius: 7px; padding: .3rem; font: bold .92rem/1.6 monospace; }
+.cells small { display: block; font-weight: normal; opacity: .8; }
+.cells .current { background: var(--accent); color: var(--paper); outline: 2px solid var(--accent); outline-offset: 1px; }
+.cells .outside { opacity: .5; }
+.trace-step { min-height: 3.2em; }
+.trace-controls { margin-top: .5rem; justify-content: space-between; font: 600 .9rem/1.6 system-ui, sans-serif; }
+.trace-controls button { background: var(--wash); text-decoration: none; padding: .55rem .7rem; border-radius: 8px; }
+.trace-controls button:disabled { opacity: .45; cursor: default; }

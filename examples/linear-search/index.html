@@ -32,6 +32,23 @@
     <h2>Как читать схему</h2>
     <ol><li>Установите i = 0 и p = −1. В p будет храниться индекс первого совпадения.</li><li>Если i &lt; n, сравните A[i] и x. При равенстве присвойте p значение i и сразу перейдите к выводу.</li><li>Если числа не равны, увеличьте i и продолжите поиск. При i = n верните исходное значение p.</li></ol>
     <aside><strong>Проверка вручную</strong><p>В массиве [9, 4, 7, 4, 2] ищем 4. Сначала проверяем 9, затем 4. Первый подходящий индекс равен 1. До второго совпадения с индексом 3 алгоритм не доходит.</p></aside>
+    <div hidden class="practice" data-trace="linear-search" id="trace">
+      <h2>Пройдите алгоритм по шагам</h2>
+      <p>Введите до 10 целых чисел через пробел. Индексы указаны над значениями.</p>
+      <div class="io"><label>Массив <input name="values" maxlength="60" value="9 4 7 4 2" autocomplete="off" spellcheck="false"></label><label>x <input type="number" name="target" min="-999" max="999" required value="4" autocomplete="off"></label>
+        <button type="button" class="reset">Сбросить</button></div>
+      <output aria-live="polite" class="trace-result"></output>
+      <div class="steps">
+        <div class="cells"></div>
+        <p aria-live="polite" class="trace-step"></p>
+        <input type="range" min="0" value="0" aria-label="Шаг алгоритма">
+        <div class="trace-controls">
+          <button type="button" class="previous">← Назад</button><span class="trace-count"></span>
+          <button type="button" class="forward">Далее →</button>
+        </div>
+      </div>
+    </div>
+    <script defer src="/examples/trace.js"></script>
     <h2>Код на Python</h2>
     <pre><code>a = list(map(int, input().split()))
 x = int(input())
