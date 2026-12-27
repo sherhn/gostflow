@@ -5111,15 +5111,24 @@ function renderSheetTabs() {
 function saveCurrentSheet() {
   const sheet = sheets.find(s => s.id === activeSheetId);
   if (!sheet) return;
+  sheet.view = { x: pan.x, y: pan.y, zoom };
   sheet.nodes = JSON.parse(JSON.stringify(nodes));
   sheet.edges = JSON.parse(JSON.stringify(edges));
+}
+
+function restoreSheetView(sheet) {
+  zoom = sheet.view?.zoom ?? 1;
+  pan.x = sheet.view?.x ?? 0;
+  pan.y = sheet.view?.y ?? 0;
 }
 
 function switchSheet(id) {
   if (id === activeSheetId) return;
   saveCurrentSheet();
-  activeSheetId = id;
   const sheet = sheets.find(s => s.id === id);
+  if (!sheet) return;
+  activeSheetId = id;
+  restoreSheetView(sheet);
   nodes = JSON.parse(JSON.stringify(sheet.nodes));
   edges = JSON.parse(JSON.stringify(sheet.edges));
   selectedId = null; selectedIds.clear();
@@ -5134,6 +5143,7 @@ function addSheet() {
   const name = 'Лист ' + (sheets.length + 1);
   sheets.push({ id, name, nodes: [], edges: [] });
   activeSheetId = id;
+  restoreSheetView(sheets[sheets.length - 1]);
   nodes = []; edges = [];
   selectedId = null; selectedIds.clear();
   history = []; historyIndex = -1;
@@ -5159,6 +5169,7 @@ function deleteSheet(id) {
     const nextIdx = Math.min(idx, sheets.length - 1);
     activeSheetId = sheets[nextIdx].id;
     const sheet = sheets[nextIdx];
+    restoreSheetView(sheet);
     nodes = JSON.parse(JSON.stringify(sheet.nodes));
     edges = JSON.parse(JSON.stringify(sheet.edges));
     selectedId = null; selectedIds.clear();
