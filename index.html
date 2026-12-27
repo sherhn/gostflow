@@ -75,6 +75,10 @@
   <div class="text-lg font-black tracking-tight text-accent font-syne">
     ГОСТ<span class="dark:text-gray-500 text-gray-400">Флоу</span>
   </div>
+  <nav class="learn" aria-label="Учебные материалы">
+    <a target="_blank" rel="noopener" href="/examples/">Примеры</a>
+    <a target="_blank" rel="noopener" href="/ai-flowchart-guide">Схемы с ИИ</a>
+  </nav>
   <!-- Hidden hamburger (kept for JS compat) -->
   <button id="mobileMenuBtn" style="display:none"></button>
 
@@ -5584,52 +5588,6 @@ document.getElementById('btnAddCustomPoint').addEventListener('click', () => {
 });
 
 document.getElementById('btnAddSheet').addEventListener('click', addSheet);
-
-// ============================================================
-// AI FLOWCHART WIDGET
-// ============================================================
-(function() {
-  const widget = document.createElement('a');
-  widget.href = '/ai-flowchart-guide';
-  widget.id = 'aiFlowWidget';
-  widget.title = 'ИИ создание блок-схем — бесплатно';
-
-  const badge = document.createElement('span');
-  badge.className = 'ai-badge';
-  badge.textContent = 'NEW';
-  widget.appendChild(badge);
-
-  const iconWrap = document.createElement('div');
-  iconWrap.className = 'ai-icon-wrap';
-  const iconStar = document.createElement('span');
-  iconStar.className = 'ai-icon-star';
-  iconStar.textContent = '✦';
-  iconWrap.appendChild(iconStar);
-
-  const textWrap = document.createElement('div');
-  textWrap.className = 'ai-text-wrap';
-
-  const title = document.createElement('span');
-  title.className = 'ai-title';
-  title.textContent = 'ИИ создание блок-схем';
-
-  const subtitle = document.createElement('span');
-  subtitle.className = 'ai-subtitle';
-  subtitle.textContent = '✓ бесплатно · без регистрации';
-
-  textWrap.appendChild(title);
-  textWrap.appendChild(subtitle);
-
-  const arrow = document.createElement('span');
-  arrow.className = 'ai-arrow';
-  arrow.textContent = '→';
-
-  widget.appendChild(iconWrap);
-  widget.appendChild(textWrap);
-  widget.appendChild(arrow);
-
-  document.body.appendChild(widget);
-})();
 
 // Update sheet tabs when theme changes
 const _origApplyTheme = applyTheme;
