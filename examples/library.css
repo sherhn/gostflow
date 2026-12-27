@@ -133,7 +133,6 @@ pre { background: #102b29; color: #bffce0; font-size: .96rem; border-radius: 14p
   .lesson figure img { height: 19cm; }
   .lesson section { break-before: page; }
   .code-kit pre { break-inside: avoid; overflow: visible; font-size: 10pt; padding: 0; white-space: pre-wrap; }
-  .code-kit h3:has(+ pre:not([hidden])) { display: block; }
 }
 
 /* The library uses short algorithm fragments. Full-size diagrams are on the lesson pages. */
@@ -179,3 +178,9 @@ pre { background: #102b29; color: #bffce0; font-size: .96rem; border-radius: 14p
   .topics button { font-size: .83rem; padding: .6rem .72rem; }
 }
 @media print { .filters { display: none } }
+
+.kit-link { display: inline-block; margin-top: 1rem; }
+@media print {
+  .kit-link { display: none; }
+  .code-kit h3:has(+ pre:not([hidden])) { display: block !important; }
+}

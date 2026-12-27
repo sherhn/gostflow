@@ -1,0 +1,1915 @@
+{
+  "format": "gostflow-project",
+  "version": 1,
+  "activeIndex": 0,
+  "sheets": [
+    {
+      "name": "Площадь прямоугольника",
+      "nodes": [
+        {
+          "id": "n10",
+          "type": "start",
+          "label": "Начало",
+          "x": 120,
+          "y": 0,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        },
+        {
+          "id": "n11",
+          "type": "io",
+          "label": "Ввод a, b",
+          "x": 120,
+          "y": 110,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n12",
+          "type": "process",
+          "label": "S ← a × b",
+          "x": 120,
+          "y": 270,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n13",
+          "type": "io",
+          "label": "Вывод S",
+          "x": 120,
+          "y": 430,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n14",
+          "type": "start",
+          "label": "Конец",
+          "x": 120,
+          "y": 590,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        }
+      ],
+      "edges": [
+        {
+          "id": "e10",
+          "from": "n10",
+          "to": "n11",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e11",
+          "from": "n11",
+          "to": "n12",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e12",
+          "from": "n12",
+          "to": "n13",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e13",
+          "from": "n13",
+          "to": "n14",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        }
+      ],
+      "example": "rectangle"
+    },
+    {
+      "name": "Максимум двух чисел",
+      "nodes": [
+        {
+          "id": "n15",
+          "type": "start",
+          "label": "Начало",
+          "x": 120,
+          "y": 0,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        },
+        {
+          "id": "n16",
+          "type": "io",
+          "label": "Ввод a, b",
+          "x": 120,
+          "y": 110,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n17",
+          "type": "decision",
+          "label": "a ≥ b?",
+          "x": 120,
+          "y": 270,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n18",
+          "type": "process",
+          "label": "M ← a",
+          "x": 0,
+          "y": 430,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n19",
+          "type": "process",
+          "label": "M ← b",
+          "x": 240,
+          "y": 430,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n20",
+          "type": "io",
+          "label": "Вывод M",
+          "x": 120,
+          "y": 590,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n21",
+          "type": "start",
+          "label": "Конец",
+          "x": 120,
+          "y": 750,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        }
+      ],
+      "edges": [
+        {
+          "id": "e14",
+          "from": "n15",
+          "to": "n16",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e15",
+          "from": "n16",
+          "to": "n17",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e16",
+          "from": "n17",
+          "to": "n18",
+          "label": "Да",
+          "fromPort": "l",
+          "toPort": "t"
+        },
+        {
+          "id": "e17",
+          "from": "n17",
+          "to": "n19",
+          "label": "Нет",
+          "fromPort": "r",
+          "toPort": "t"
+        },
+        {
+          "id": "e18",
+          "from": "n18",
+          "to": "n20",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "l"
+        },
+        {
+          "id": "e19",
+          "from": "n19",
+          "to": "n20",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "r"
+        },
+        {
+          "id": "e20",
+          "from": "n20",
+          "to": "n21",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        }
+      ],
+      "example": "maximum"
+    },
+    {
+      "name": "Сумма от 1 до N",
+      "nodes": [
+        {
+          "id": "n22",
+          "type": "start",
+          "label": "Начало",
+          "x": 120,
+          "y": 0,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        },
+        {
+          "id": "n23",
+          "type": "io",
+          "label": "Ввод N",
+          "x": 120,
+          "y": 110,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n24",
+          "type": "process",
+          "label": "S ← 0\ni ← 1",
+          "x": 120,
+          "y": 270,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n25",
+          "type": "decision",
+          "label": "i ≤ N?",
+          "x": 120,
+          "y": 430,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n26",
+          "type": "process",
+          "label": "S ← S + i\ni ← i + 1",
+          "x": 120,
+          "y": 590,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n27",
+          "type": "io",
+          "label": "Вывод S",
+          "x": 390,
+          "y": 430,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n28",
+          "type": "start",
+          "label": "Конец",
+          "x": 390,
+          "y": 590,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        }
+      ],
+      "edges": [
+        {
+          "id": "e21",
+          "from": "n22",
+          "to": "n23",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e22",
+          "from": "n23",
+          "to": "n24",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e23",
+          "from": "n24",
+          "to": "n25",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e24",
+          "from": "n25",
+          "to": "n26",
+          "label": "Да",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e25",
+          "from": "n26",
+          "to": "n25",
+          "label": "",
+          "fromPort": "l",
+          "toPort": "l"
+        },
+        {
+          "id": "e26",
+          "from": "n25",
+          "to": "n27",
+          "label": "Нет",
+          "fromPort": "r",
+          "toPort": "l"
+        },
+        {
+          "id": "e27",
+          "from": "n27",
+          "to": "n28",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        }
+      ],
+      "example": "sum"
+    },
+    {
+      "name": "Факториал",
+      "nodes": [
+        {
+          "id": "n29",
+          "type": "start",
+          "label": "Начало",
+          "x": 120,
+          "y": 0,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        },
+        {
+          "id": "n30",
+          "type": "io",
+          "label": "Ввод N",
+          "x": 120,
+          "y": 110,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n31",
+          "type": "process",
+          "label": "P ← 1\ni ← 1",
+          "x": 120,
+          "y": 270,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n32",
+          "type": "decision",
+          "label": "i ≤ N?",
+          "x": 120,
+          "y": 430,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n33",
+          "type": "process",
+          "label": "P ← P × i\ni ← i + 1",
+          "x": 120,
+          "y": 590,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n34",
+          "type": "io",
+          "label": "Вывод P",
+          "x": 390,
+          "y": 430,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n35",
+          "type": "start",
+          "label": "Конец",
+          "x": 390,
+          "y": 590,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        }
+      ],
+      "edges": [
+        {
+          "id": "e28",
+          "from": "n29",
+          "to": "n30",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e29",
+          "from": "n30",
+          "to": "n31",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e30",
+          "from": "n31",
+          "to": "n32",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e31",
+          "from": "n32",
+          "to": "n33",
+          "label": "Да",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e32",
+          "from": "n33",
+          "to": "n32",
+          "label": "",
+          "fromPort": "l",
+          "toPort": "l"
+        },
+        {
+          "id": "e33",
+          "from": "n32",
+          "to": "n34",
+          "label": "Нет",
+          "fromPort": "r",
+          "toPort": "l"
+        },
+        {
+          "id": "e34",
+          "from": "n34",
+          "to": "n35",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        }
+      ],
+      "example": "factorial"
+    },
+    {
+      "name": "Алгоритм Евклида",
+      "nodes": [
+        {
+          "id": "n36",
+          "type": "start",
+          "label": "Начало",
+          "x": 120,
+          "y": 0,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        },
+        {
+          "id": "n37",
+          "type": "io",
+          "label": "Ввод a, b",
+          "x": 120,
+          "y": 110,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n38",
+          "type": "decision",
+          "label": "b ≠ 0?",
+          "x": 120,
+          "y": 270,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n39",
+          "type": "process",
+          "label": "r ← a mod b\na ← b\nb ← r",
+          "x": 120,
+          "y": 430,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n40",
+          "type": "io",
+          "label": "Вывод a",
+          "x": 390,
+          "y": 270,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n41",
+          "type": "start",
+          "label": "Конец",
+          "x": 390,
+          "y": 430,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        }
+      ],
+      "edges": [
+        {
+          "id": "e35",
+          "from": "n36",
+          "to": "n37",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e36",
+          "from": "n37",
+          "to": "n38",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e37",
+          "from": "n38",
+          "to": "n39",
+          "label": "Да",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e38",
+          "from": "n39",
+          "to": "n38",
+          "label": "",
+          "fromPort": "l",
+          "toPort": "l"
+        },
+        {
+          "id": "e39",
+          "from": "n38",
+          "to": "n40",
+          "label": "Нет",
+          "fromPort": "r",
+          "toPort": "l"
+        },
+        {
+          "id": "e40",
+          "from": "n40",
+          "to": "n41",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        }
+      ],
+      "example": "gcd"
+    },
+    {
+      "name": "Числа Фибоначчи",
+      "nodes": [
+        {
+          "id": "n42",
+          "type": "start",
+          "label": "Начало",
+          "x": 220,
+          "y": -108,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        },
+        {
+          "id": "n43",
+          "type": "io",
+          "label": "Ввод N",
+          "x": 220,
+          "y": 0,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n44",
+          "type": "process",
+          "label": "a ← 0, b ← 1\ni ← 0",
+          "x": 220,
+          "y": 164,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n45",
+          "type": "decision",
+          "label": "i < N?",
+          "x": 220,
+          "y": 328,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n46",
+          "type": "io",
+          "label": "Вывод a",
+          "x": 462,
+          "y": 328,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n47",
+          "type": "start",
+          "label": "Конец",
+          "x": 462,
+          "y": 492,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        },
+        {
+          "id": "n48",
+          "type": "process",
+          "label": "t ← a + b\na ← b, b ← t\ni ← i + 1",
+          "x": 220,
+          "y": 492,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        }
+      ],
+      "edges": [
+        {
+          "id": "e41",
+          "from": "n42",
+          "to": "n43",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e42",
+          "from": "n43",
+          "to": "n44",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e43",
+          "from": "n44",
+          "to": "n45",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e44",
+          "from": "n46",
+          "to": "n47",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e45",
+          "from": "n45",
+          "to": "n46",
+          "label": "Нет",
+          "fromPort": "r",
+          "toPort": "l"
+        },
+        {
+          "id": "e46",
+          "from": "n45",
+          "to": "n48",
+          "label": "Да",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e47",
+          "from": "n48",
+          "to": "n45",
+          "label": "",
+          "fromPort": "l",
+          "toPort": "l"
+        }
+      ],
+      "example": "fibonacci"
+    },
+    {
+      "name": "Сумма массива",
+      "nodes": [
+        {
+          "id": "n49",
+          "type": "start",
+          "label": "Начало",
+          "x": 220,
+          "y": -108,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        },
+        {
+          "id": "n50",
+          "type": "io",
+          "label": "Ввод A\nn ← длина A",
+          "x": 220,
+          "y": 0,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n51",
+          "type": "process",
+          "label": "S ← 0\ni ← 0",
+          "x": 220,
+          "y": 164,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n52",
+          "type": "decision",
+          "label": "i < n?",
+          "x": 220,
+          "y": 328,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n53",
+          "type": "io",
+          "label": "Вывод S",
+          "x": 462,
+          "y": 328,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n54",
+          "type": "start",
+          "label": "Конец",
+          "x": 462,
+          "y": 492,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        },
+        {
+          "id": "n55",
+          "type": "process",
+          "label": "S ← S + A[i]\ni ← i + 1",
+          "x": 220,
+          "y": 492,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        }
+      ],
+      "edges": [
+        {
+          "id": "e48",
+          "from": "n49",
+          "to": "n50",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e49",
+          "from": "n50",
+          "to": "n51",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e50",
+          "from": "n51",
+          "to": "n52",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e51",
+          "from": "n53",
+          "to": "n54",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e52",
+          "from": "n52",
+          "to": "n53",
+          "label": "Нет",
+          "fromPort": "r",
+          "toPort": "l"
+        },
+        {
+          "id": "e53",
+          "from": "n52",
+          "to": "n55",
+          "label": "Да",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e54",
+          "from": "n55",
+          "to": "n52",
+          "label": "",
+          "fromPort": "l",
+          "toPort": "l"
+        }
+      ],
+      "example": "array-sum"
+    },
+    {
+      "name": "Максимум массива",
+      "nodes": [
+        {
+          "id": "n56",
+          "type": "start",
+          "label": "Начало",
+          "x": 220,
+          "y": -108,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        },
+        {
+          "id": "n57",
+          "type": "io",
+          "label": "Ввод A\nn ← длина A",
+          "x": 220,
+          "y": 0,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n58",
+          "type": "process",
+          "label": "M ← A[0]\ni ← 1",
+          "x": 220,
+          "y": 164,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n59",
+          "type": "decision",
+          "label": "i < n?",
+          "x": 220,
+          "y": 328,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n60",
+          "type": "io",
+          "label": "Вывод M",
+          "x": 462,
+          "y": 328,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n61",
+          "type": "start",
+          "label": "Конец",
+          "x": 462,
+          "y": 492,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        },
+        {
+          "id": "n62",
+          "type": "decision",
+          "label": "A[i] > M?",
+          "x": 220,
+          "y": 492,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n63",
+          "type": "process",
+          "label": "M ← A[i]",
+          "x": 462,
+          "y": 656,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n64",
+          "type": "process",
+          "label": "i ← i + 1",
+          "x": 220,
+          "y": 656,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        }
+      ],
+      "edges": [
+        {
+          "id": "e55",
+          "from": "n56",
+          "to": "n57",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e56",
+          "from": "n57",
+          "to": "n58",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e57",
+          "from": "n58",
+          "to": "n59",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e58",
+          "from": "n60",
+          "to": "n61",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e59",
+          "from": "n59",
+          "to": "n60",
+          "label": "Нет",
+          "fromPort": "r",
+          "toPort": "l"
+        },
+        {
+          "id": "e60",
+          "from": "n59",
+          "to": "n62",
+          "label": "Да",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e61",
+          "from": "n62",
+          "to": "n63",
+          "label": "Да",
+          "fromPort": "r",
+          "toPort": "t"
+        },
+        {
+          "id": "e62",
+          "from": "n62",
+          "to": "n64",
+          "label": "Нет",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e63",
+          "from": "n63",
+          "to": "n64",
+          "label": "",
+          "fromPort": "l",
+          "toPort": "r"
+        },
+        {
+          "id": "e64",
+          "from": "n64",
+          "to": "n59",
+          "label": "",
+          "fromPort": "l",
+          "toPort": "l"
+        }
+      ],
+      "example": "array-max"
+    },
+    {
+      "name": "Линейный поиск",
+      "nodes": [
+        {
+          "id": "n65",
+          "type": "start",
+          "label": "Начало",
+          "x": 220,
+          "y": -108,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        },
+        {
+          "id": "n66",
+          "type": "io",
+          "label": "Ввод A, x\nn ← длина A",
+          "x": 220,
+          "y": 0,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n67",
+          "type": "process",
+          "label": "i ← 0\np ← −1",
+          "x": 220,
+          "y": 164,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n68",
+          "type": "decision",
+          "label": "i < n?",
+          "x": 220,
+          "y": 328,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n69",
+          "type": "decision",
+          "label": "A[i] = x?",
+          "x": 220,
+          "y": 492,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n70",
+          "type": "process",
+          "label": "p ← i",
+          "x": 462,
+          "y": 492,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n71",
+          "type": "process",
+          "label": "i ← i + 1",
+          "x": 220,
+          "y": 656,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n72",
+          "type": "io",
+          "label": "Вывод p",
+          "x": 704,
+          "y": 656,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n73",
+          "type": "start",
+          "label": "Конец",
+          "x": 704,
+          "y": 820,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        }
+      ],
+      "edges": [
+        {
+          "id": "e65",
+          "from": "n65",
+          "to": "n66",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e66",
+          "from": "n72",
+          "to": "n73",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e67",
+          "from": "n66",
+          "to": "n67",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e68",
+          "from": "n67",
+          "to": "n68",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e69",
+          "from": "n68",
+          "to": "n69",
+          "label": "Да",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e70",
+          "from": "n68",
+          "to": "n72",
+          "label": "Нет",
+          "fromPort": "r",
+          "toPort": "t"
+        },
+        {
+          "id": "e71",
+          "from": "n69",
+          "to": "n70",
+          "label": "Да",
+          "fromPort": "r",
+          "toPort": "l"
+        },
+        {
+          "id": "e72",
+          "from": "n69",
+          "to": "n71",
+          "label": "Нет",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e73",
+          "from": "n71",
+          "to": "n68",
+          "label": "",
+          "fromPort": "l",
+          "toPort": "l"
+        },
+        {
+          "id": "e74",
+          "from": "n70",
+          "to": "n72",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "l"
+        }
+      ],
+      "example": "linear-search"
+    },
+    {
+      "name": "Двоичный поиск",
+      "nodes": [
+        {
+          "id": "n74",
+          "type": "start",
+          "label": "Начало",
+          "x": 220,
+          "y": -108,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        },
+        {
+          "id": "n75",
+          "type": "io",
+          "label": "Ввод A, x\nn ← длина A",
+          "x": 220,
+          "y": 0,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n76",
+          "type": "process",
+          "label": "L ← 0, R ← n − 1\np ← −1",
+          "x": 220,
+          "y": 164,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n77",
+          "type": "decision",
+          "label": "L ≤ R?",
+          "x": 220,
+          "y": 328,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n78",
+          "type": "process",
+          "label": "m ← ⌊(L + R) / 2⌋",
+          "x": 220,
+          "y": 492,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n79",
+          "type": "decision",
+          "label": "A[m] = x?",
+          "x": 220,
+          "y": 656,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n80",
+          "type": "process",
+          "label": "p ← m",
+          "x": 462,
+          "y": 656,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n81",
+          "type": "decision",
+          "label": "A[m] < x?",
+          "x": 220,
+          "y": 820,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n82",
+          "type": "process",
+          "label": "L ← m + 1",
+          "x": 462,
+          "y": 984,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n83",
+          "type": "process",
+          "label": "R ← m − 1",
+          "x": 220,
+          "y": 984,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n84",
+          "type": "connector",
+          "label": "",
+          "x": 268,
+          "y": 1148,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "id": "n85",
+          "type": "io",
+          "label": "Вывод p",
+          "x": 704,
+          "y": 820,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n86",
+          "type": "start",
+          "label": "Конец",
+          "x": 704,
+          "y": 984,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        }
+      ],
+      "edges": [
+        {
+          "id": "e75",
+          "from": "n74",
+          "to": "n75",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e76",
+          "from": "n85",
+          "to": "n86",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e77",
+          "from": "n75",
+          "to": "n76",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e78",
+          "from": "n76",
+          "to": "n77",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e79",
+          "from": "n77",
+          "to": "n78",
+          "label": "Да",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e80",
+          "from": "n77",
+          "to": "n85",
+          "label": "Нет",
+          "fromPort": "r",
+          "toPort": "t"
+        },
+        {
+          "id": "e81",
+          "from": "n78",
+          "to": "n79",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e82",
+          "from": "n79",
+          "to": "n80",
+          "label": "Да",
+          "fromPort": "r",
+          "toPort": "l"
+        },
+        {
+          "id": "e83",
+          "from": "n80",
+          "to": "n85",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "l"
+        },
+        {
+          "id": "e84",
+          "from": "n79",
+          "to": "n81",
+          "label": "Нет",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e85",
+          "from": "n81",
+          "to": "n82",
+          "label": "Да",
+          "fromPort": "r",
+          "toPort": "t"
+        },
+        {
+          "id": "e86",
+          "from": "n81",
+          "to": "n83",
+          "label": "Нет",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e87",
+          "from": "n82",
+          "to": "n84",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "r"
+        },
+        {
+          "id": "e88",
+          "from": "n83",
+          "to": "n84",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e89",
+          "from": "n84",
+          "to": "n77",
+          "label": "",
+          "fromPort": "l",
+          "toPort": "l"
+        }
+      ],
+      "example": "binary-search"
+    },
+    {
+      "name": "Сортировка пузырьком",
+      "nodes": [
+        {
+          "id": "n87",
+          "type": "start",
+          "label": "Начало",
+          "x": 220,
+          "y": -108,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        },
+        {
+          "id": "n88",
+          "type": "io",
+          "label": "Ввод A\nn ← длина A",
+          "x": 220,
+          "y": 0,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n89",
+          "type": "process",
+          "label": "k ← n − 1",
+          "x": 220,
+          "y": 164,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n90",
+          "type": "decision",
+          "label": "k > 0?",
+          "x": 220,
+          "y": 328,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n91",
+          "type": "process",
+          "label": "i ← 0",
+          "x": 220,
+          "y": 492,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n92",
+          "type": "decision",
+          "label": "i < k?",
+          "x": 220,
+          "y": 656,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n93",
+          "type": "decision",
+          "label": "A[i] >\nA[i + 1]?",
+          "x": 220,
+          "y": 820,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n94",
+          "type": "process",
+          "label": "Обмен A[i]\nи A[i + 1]",
+          "x": 462,
+          "y": 820,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n95",
+          "type": "process",
+          "label": "i ← i + 1",
+          "x": 220,
+          "y": 984,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n96",
+          "type": "process",
+          "label": "k ← k − 1",
+          "x": 462,
+          "y": 656,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n97",
+          "type": "io",
+          "label": "Вывод A",
+          "x": -22,
+          "y": 328,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "h": 96,
+          "w": 144
+        },
+        {
+          "id": "n98",
+          "type": "start",
+          "label": "Конец",
+          "x": -22,
+          "y": 492,
+          "color": "#000000",
+          "fontSize": 15,
+          "paramA": 96,
+          "w": 144,
+          "h": 48
+        }
+      ],
+      "edges": [
+        {
+          "id": "e90",
+          "from": "n87",
+          "to": "n88",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e91",
+          "from": "n88",
+          "to": "n89",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e92",
+          "from": "n89",
+          "to": "n90",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e93",
+          "from": "n90",
+          "to": "n91",
+          "label": "Да",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e94",
+          "from": "n97",
+          "to": "n98",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e95",
+          "from": "n90",
+          "to": "n97",
+          "label": "Нет",
+          "fromPort": "l",
+          "toPort": "r"
+        },
+        {
+          "id": "e96",
+          "from": "n91",
+          "to": "n92",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e97",
+          "from": "n92",
+          "to": "n96",
+          "label": "Нет",
+          "fromPort": "r",
+          "toPort": "l"
+        },
+        {
+          "id": "e98",
+          "from": "n96",
+          "to": "n90",
+          "label": "",
+          "fromPort": "t",
+          "toPort": "r"
+        },
+        {
+          "id": "e99",
+          "from": "n92",
+          "to": "n93",
+          "label": "Да",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e100",
+          "from": "n93",
+          "to": "n94",
+          "label": "Да",
+          "fromPort": "r",
+          "toPort": "l"
+        },
+        {
+          "id": "e101",
+          "from": "n93",
+          "to": "n95",
+          "label": "Нет",
+          "fromPort": "b",
+          "toPort": "t"
+        },
+        {
+          "id": "e102",
+          "from": "n94",
+          "to": "n95",
+          "label": "",
+          "fromPort": "b",
+          "toPort": "r"
+        },
+        {
+          "id": "e103",
+          "from": "n95",
+          "to": "n92",
+          "label": "",
+          "fromPort": "l",
+          "toPort": "l"
+        }
+      ],
+      "example": "bubble-sort"
+    }
+  ]
+}
