@@ -368,6 +368,7 @@
     <!-- TAB: Свойства -->
     <div id="panelProps" class="flex flex-col flex-1">
       <div id="propsEmpty" class="px-3.5 py-5 font-mono text-[11px] dark:text-gray-500 text-gray-400 leading-relaxed">
+        <a id="lessonLink" target="_blank" rel="noopener" hidden>Разбор исходной схемы ↗</a>
         <strong>Как начать</strong>
         <p>Выберите фигуру на панели или перетащите её на лист.</p>
         <p>Чтобы провести стрелку, потяните от точки на краю блока к другому блоку.</p>
@@ -375,6 +376,11 @@
         <p>Для выравнивания выделите блоки рамкой или с Shift.</p>
         <button id="startBlank">＋ Новый пустой лист</button>
         <button id="openSaved">Открыть JSON</button>
+        <div class="template-picker">
+          <label for="templateName">Готовая схема</label>
+          <select id="templateName"></select>
+          <button id="openTemplate">Добавить на новый лист</button>
+        </div>
         <a href="/examples/symbols/" target="_blank" rel="noopener">Обозначения фигур →</a>
         <a href="/examples/" target="_blank" rel="noopener">Примеры с решениями →</a>
       </div>
@@ -5074,7 +5080,7 @@ document.getElementById('btnSaveProject').addEventListener('click', () => {
   downloadJson('gostflow-project.json', {
     format: 'gostflow-project', version: 1,
     activeIndex: sheets.findIndex(sheet => sheet.id === activeSheetId),
-    sheets: sheets.map(({name, nodes, edges}) => ({name, nodes, edges}))
+    sheets: sheets.map(({name, nodes, edges, example}) => ({name, nodes, edges, example}))
   });
 });
 const importDialog = document.getElementById('importModal');
@@ -5226,7 +5232,9 @@ function readProject(data) {
   return data.sheets.map((sheet, i) => {
     try {
       if (typeof sheet?.name !== 'string' || !sheet.name.trim()) throw new Error('Нет названия листа');
-      return {name: sheet.name, ...readDiagram(sheet)};
+      const example = typeof sheet.example === 'string' && Object.hasOwn(exampleNames, sheet.example)
+        ? sheet.example : undefined;
+      return {name: sheet.name, ...readDiagram(sheet), example};
     } catch (error) {
       throw new Error('Лист ' + (i + 1) + '. ' + error.message);
     }
@@ -5267,6 +5275,8 @@ document.getElementById('btnImportApply').addEventListener('click', () => {
       try {
         restoreState(incoming[0]);
         fitDiagram();
+        delete sheets.find(sheet => sheet.id === activeSheetId).example;
+        renderSheetTabs();
       } catch (error) {
         restoreState(previous);
         throw error;
@@ -5311,21 +5321,22 @@ function loadDemo() {
 }
 
 // Only built-in diagrams can be opened from a link. No input is executed or fetched.
+const exampleNames = {
+  rectangle: 'Площадь прямоугольника',
+  maximum: 'Максимум двух чисел',
+  sum: 'Сумма от 1 до N',
+  factorial: 'Факториал',
+  gcd: 'Алгоритм Евклида',
+  fibonacci: 'Числа Фибоначчи',
+  'array-sum': 'Сумма массива',
+  'array-max': 'Максимум массива',
+  'linear-search': 'Линейный поиск',
+  'binary-search': 'Двоичный поиск',
+  'bubble-sort': 'Сортировка пузырьком'
+};
+
 function loadExample(key) {
-  const name = {
-    rectangle: 'Площадь прямоугольника',
-    maximum: 'Максимум двух чисел',
-    sum: 'Сумма от 1 до N',
-    factorial: 'Факториал',
-    gcd: 'Алгоритм Евклида',
-    fibonacci: 'Числа Фибоначчи',
-    'array-sum': 'Сумма массива',
-    'array-max': 'Максимум массива',
-    'linear-search': 'Линейный поиск',
-    'binary-search': 'Двоичный поиск',
-    'bubble-sort': 'Сортировка пузырьком'
-  };
-  if (!Object.hasOwn(name, key)) {
+  if (!Object.hasOwn(exampleNames, key)) {
     loadDemo();
     return 'Лист 1';
   }
@@ -5423,7 +5434,7 @@ function loadExample(key) {
       }
     }
     saveHistory();
-    return name[key];
+    return exampleNames[key];
   }
 
   const start = block('start', 'Начало', 0);
@@ -5464,10 +5475,11 @@ function loadExample(key) {
   const result = nodes.find(n => n.id === output);
   link(output, block('start', 'Конец', result.y + 160, result.x));
   saveHistory();
-  return name[key];
+  return exampleNames[key];
 }
 
-const initialSheetName = loadExample(new URLSearchParams(location.search).get('example'));
+const initialExample = new URLSearchParams(location.search).get('example');
+const initialSheetName = loadExample(initialExample);
 setDiagramStyle('gost');
 fitDiagram();
 updateStatus();
@@ -5476,7 +5488,7 @@ updateStatus();
 // SHEETS (Excel-like tabs)
 // ============================================================
 let sheets = [
-  { id: 's1', name: initialSheetName, nodes: JSON.parse(JSON.stringify(nodes)), edges: JSON.parse(JSON.stringify(edges)) }
+  { id: 's1', name: initialSheetName, example: Object.hasOwn(exampleNames, initialExample) ? initialExample : undefined, nodes: JSON.parse(JSON.stringify(nodes)), edges: JSON.parse(JSON.stringify(edges)) }
 ];
 let activeSheetId = 's1';
 let sheetIdCounter = 2;
@@ -5600,6 +5612,11 @@ function renderSheetTabs() {
     container.appendChild(tab);
   });
 
+  const lesson = document.getElementById('lessonLink');
+  const example = sheets.find(sheet => sheet.id === activeSheetId)?.example;
+  lesson.hidden = !example;
+  if (example) lesson.href = '/examples/' + example + '/';
+  else lesson.removeAttribute('href');
   const current = container.querySelector('[aria-current="page"]');
   if (current) current.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 
@@ -5698,6 +5715,7 @@ function duplicateSheet(id) {
   sheets.splice(srcIdx + 1, 0, {
     id: newId,
     name: newName,
+    example: src.example,
     view: src.view && { ...src.view },
     nodes: JSON.parse(JSON.stringify(src.nodes)),
     edges: JSON.parse(JSON.stringify(src.edges)),
@@ -6012,6 +6030,19 @@ document.getElementById('btnAddCustomPoint').addEventListener('click', () => {
   render(); updateProps();
 });
 
+const templateName = document.getElementById('templateName');
+for (const [key, name] of Object.entries(exampleNames)) templateName.add(new Option(name, key));
+if (Object.hasOwn(exampleNames, initialExample)) templateName.value = initialExample;
+document.getElementById('openTemplate').addEventListener('click', () => {
+  const key = templateName.value;
+  if (!Object.hasOwn(exampleNames, key)) return;
+  closeMobilePanels();
+  addSheet();
+  const sheet = sheets.find(sheet => sheet.id === activeSheetId);
+  sheet.example = key;
+  sheet.name = loadExample(key);
+  render(); updateProps(); fitDiagram(); renderSheetTabs();
+});
 document.getElementById('btnAddSheet').addEventListener('click', addSheet);
 document.getElementById('startBlank').addEventListener('click', () => {
   closeMobilePanels();

@@ -1324,3 +1324,11 @@ html:not(.dark) #statusBar > div:not(#sheetsStrip), html:not(.dark) #propsEmpty 
 #arrange svg { width: 23px; margin: 0 auto 4px; display: block; }
 .dark #arrange { color: #d3deef; }
 .dark #arrange button { color: #75eac0; background: #11332f; }
+
+#propsEmpty #lessonLink { margin: 0 0 14px; padding: 8px; border: 1px solid #009d7966; border-radius: 8px; text-align: center; }
+#propsEmpty #lessonLink[hidden] { display: none; }
+.template-picker { border-block: 1px solid #8899af44; margin-top: 16px; padding: 14px 0; }
+.template-picker label { font-weight: 600; }
+.template-picker select { display: block; width: 100%; margin-top: 7px; padding: 7px 4px; background: transparent; border: 1px solid #8899af66; border-radius: 6px; cursor: pointer; }
+.dark .template-picker select { color-scheme: dark; }
+#propsEmpty #openTemplate { margin-top: 6px; }
