@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Блок-схема двоичного поиска в массиве — ГОСТФлоу</title>
+  <meta name="description" content="Как работает бинарный поиск. Проследим изменения левой и правой границ и разберём случай, когда искомого числа нет.">
+  <link rel="canonical" href="https://gostflow.sherhn.space/examples/binary-search/">
+  <link rel="icon" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/examples/library.css">
+  <meta property="og:title" content="Блок-схема двоичного поиска в массиве">
+  <meta property="og:description" content="Как работает бинарный поиск. Проследим изменения левой и правой границ и разберём случай, когда искомого числа нет.">
+  <meta property="og:url" content="https://gostflow.sherhn.space/examples/binary-search/">
+  <meta property="og:image" content="https://gostflow.sherhn.space/og-image.png">
+  <meta property="og:type" content="article">
+</head>
+<body>
+<header><nav><a class="brand" href="/">ГОСТ<span>Флоу</span></a>
+  <a href="/examples/">Примеры</a><a href="/">Редактор →</a></nav></header>
+<main>
+<div class="lesson">
+  <div class="summary">
+    <a class="tag" href="/examples/">← Все примеры</a>
+    <h1>Блок-схема двоичного поиска в массиве</h1>
+    <p>Массив A длины n должен быть отсортирован по неубыванию. Введите его в первой строке, число x во второй. Результат — индекс одного из совпадений, начиная с нуля, либо −1.</p>
+    <div class="actions"><a class="edit" href="/?example=binary-search">Открыть в редакторе →</a>
+      <a href="diagram.svg" download="binary-search.svg">Скачать SVG ↓</a></div>
+  </div>
+  <figure><a href="diagram.svg" aria-label="Увеличить схему"><img src="diagram.svg" alt="Блок-схема двоичного поиска в массиве"></a>
+    <figcaption>Нажмите на схему, чтобы увеличить</figcaption></figure>
+  <section>
+    <h2>Как читать схему</h2>
+    <ol><li>Начните с отрезка от L = 0 до R = n − 1 включительно. Пока L ≤ R, найдите середину m, округляя вниз.</li><li>Если A[m] равно x, верните m. Если A[m] меньше x, передвиньте L на m + 1. Иначе перенесите R на m − 1.</li><li>Вернитесь к проверке границ. Если L &gt; R, отрезок пуст и p остаётся равным −1.</li></ol>
+    <aside><strong>Проверка вручную</strong><p>В массиве [1, 3, 6, 8, 12, 15, 21] ищем 12. Индекс 3 даёт 8, оставляем индексы 4–6. Индекс 5 даёт 15, остаётся только индекс 4. Там и стоит 12.</p></aside>
+    <h2>Код на Python</h2>
+    <pre><code>a = list(map(int, input().split()))
+x = int(input())
+left, right, p = 0, len(a) - 1, -1
+while left &lt;= right:
+    m = (left + right) // 2
+    if a[m] == x:
+        p = m
+        break
+    if a[m] &lt; x:
+        left = m + 1
+    else:
+        right = m - 1
+print(p)</code></pre>
+    <div class="io"><span>Ввод <code>1 3 6 8 12 15 21
+12</code></span><span>Вывод <code>4</code></span></div>
+    <p>Важно исключать уже проверенную середину. Замена L = m + 1 на L = m может зациклить поиск. Число сравнений растёт логарифмически, если массив уже отсортирован.</p>
+    <a class="next" href="/examples/bubble-sort/">Дальше · Сортировка пузырьком →</a>
+  </section>
+</div>
+</main>
+<footer><a href="/examples/">Все блок-схемы</a><a href="/ai-flowchart-guide">Как создать схему с ИИ →</a></footer>
+</body>
+</html>
