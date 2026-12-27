@@ -1312,3 +1312,15 @@ html:not(.dark) #statusBar > div:not(#sheetsStrip), html:not(.dark) #propsEmpty 
   .sheet-options { min-height: 30px; min-width: 30px; }
   #sheetCtxMenu button { min-height: 41px; font-size: 14px; }
 }
+
+#arrange { padding: 18px 12px; color: #23344b; font: 13px/1.5 system-ui, sans-serif; }
+#arrange strong { font-size: 15px; }
+#arrange p { margin: 20px 0 8px; }
+#arrange .align-row { display: flex; gap: 5px; }
+#arrange button { width: 100%; padding: 8px 0; border-radius: 7px; background: #e6f7ef; color: #00684f; font: 600 12px system-ui, sans-serif; cursor: pointer; }
+#arrange > button + button { margin-top: 6px; }
+#arrange button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px currentColor; }
+#arrange button:disabled { opacity: .46; cursor: default; }
+#arrange svg { width: 23px; margin: 0 auto 4px; display: block; }
+.dark #arrange { color: #d3deef; }
+.dark #arrange button { color: #75eac0; background: #11332f; }

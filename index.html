@@ -372,10 +372,49 @@
         <p>Выберите фигуру на панели или перетащите её на лист.</p>
         <p>Чтобы провести стрелку, потяните от точки на краю блока к другому блоку.</p>
         <p>Нажмите на блок или стрелку, чтобы изменить подпись.</p>
+        <p>Для выравнивания выделите блоки рамкой или с Shift.</p>
         <button id="startBlank">＋ Новый пустой лист</button>
         <button id="openSaved">Открыть JSON</button>
         <a href="/examples/symbols/" target="_blank" rel="noopener">Обозначения фигур →</a>
         <a href="/examples/" target="_blank" rel="noopener">Примеры с решениями →</a>
+      </div>
+
+      <div id="arrange" hidden>
+        <strong>Выбрано блоков <span id="groupCount"></span></strong>
+        <p>Выровнять по вертикали</p>
+        <div class="align-row">
+          <button data-axis="x" data-mode="start" title="По левому краю" aria-label="По левому краю">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><path stroke="currentColor" d="M3 1v22"/><rect x="3" y="5" width="16" height="5" rx="1"/><rect x="3" y="14" width="10" height="5" rx="1"/></g></svg>
+            Слева
+          </button>
+          <button data-axis="x" data-mode="center" title="По центру по горизонтали" aria-label="По центру по горизонтали">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><path stroke="currentColor" d="M12 1v22"/><rect x="4" y="5" width="16" height="5" rx="1"/><rect x="7" y="14" width="10" height="5" rx="1"/></g></svg>
+            Центр
+          </button>
+          <button data-axis="x" data-mode="end" title="По правому краю" aria-label="По правому краю">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><path stroke="currentColor" d="M21 1v22"/><rect x="5" y="5" width="16" height="5" rx="1"/><rect x="11" y="14" width="10" height="5" rx="1"/></g></svg>
+            Справа
+          </button>
+        </div>
+        <p>Выровнять по горизонтали</p>
+        <div class="align-row">
+          <button data-axis="y" data-mode="start" title="По верхнему краю" aria-label="По верхнему краю">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(90 12 12)" fill="currentColor"><path stroke="currentColor" d="M3 1v22"/><rect x="3" y="5" width="16" height="5" rx="1"/><rect x="3" y="14" width="10" height="5" rx="1"/></g></svg>
+            Сверху
+          </button>
+          <button data-axis="y" data-mode="center" title="По центру по вертикали" aria-label="По центру по вертикали">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(90 12 12)" fill="currentColor"><path stroke="currentColor" d="M12 1v22"/><rect x="4" y="5" width="16" height="5" rx="1"/><rect x="7" y="14" width="10" height="5" rx="1"/></g></svg>
+            Центр
+          </button>
+          <button data-axis="y" data-mode="end" title="По нижнему краю" aria-label="По нижнему краю">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(90 12 12)" fill="currentColor"><path stroke="currentColor" d="M21 1v22"/><rect x="5" y="5" width="16" height="5" rx="1"/><rect x="11" y="14" width="10" height="5" rx="1"/></g></svg>
+            Снизу
+          </button>
+        </div>
+        <p>Одинаковые промежутки</p>
+        <button data-axis="x" data-mode="space">↔ По горизонтали</button>
+        <button data-axis="y" data-mode="space">↕ По вертикали</button>
+        <p class="group-tip">Для распределения выберите три блока или больше.</p>
       </div>
 
       <div id="propsBody" class="px-3.5 py-3.5 flex flex-col gap-3" style="display:none">
@@ -3003,10 +3042,75 @@ document.getElementById('paletteDrawPath').addEventListener('click', () => {
 // ============================================================
 // PROPERTIES PANEL
 // ============================================================
+// Move only the selected blocks, with attached endpoints following their blocks.
+const arrange = document.getElementById('arrange');
+function arrangeSelection(axis, mode) {
+  const size = axis === 'x' ? 'w' : 'h';
+  const group = nodes.filter(node => selectedIds.has(node.id));
+  if (group.length < (mode === 'space' ? 3 : 2)) return;
+  const min = Math.min(...group.map(node => node[axis]));
+  const max = Math.max(...group.map(node => node[axis] + node[size]));
+  const movement = new Map();
+  if (mode === 'space') {
+    group.sort((a, b) => a[axis] - b[axis]);
+    const gap = (max - min - group.reduce((sum, node) => sum + node[size], 0)) / (group.length - 1);
+    if (gap < 0) {
+      showToast('Раздвиньте крайние блоки, чтобы хватило места');
+      return;
+    }
+    let position = min;
+    for (const node of group) {
+      movement.set(node.id, position - node[axis]);
+      position += node[size] + gap;
+    }
+  } else {
+    for (const node of group) {
+      const position = mode === 'start' ? min : mode === 'end' ? max - node[size] : (min + max - node[size]) / 2;
+      movement.set(node.id, position - node[axis]);
+    }
+  }
+  if (![...movement.values()].some(delta => Math.abs(delta) > 1e-6)) return;
+  saveHistory();
+  group.forEach(node => { node[axis] += movement.get(node.id); });
+  for (const edge of edges) {
+    const from = movement.get(edge.from) || 0, to = movement.get(edge.to) || 0;
+    if (!from && !to) continue;
+    if (edge.segOffsets) {
+      if (from) delete edge.segOffsets.stub_src_offset;
+      if (to) delete edge.segOffsets.stub_dst_offset;
+    }
+    if (axis === 'x') {
+      if (Number.isFinite(edge.fromPortX)) edge.fromPortX += from;
+      if (Number.isFinite(edge.toPortX)) edge.toPortX += to;
+    }
+    if (edge.customWaypoints) {
+      const coord = axis === 'x' ? 0 : 1;
+      const points = edge.customWaypoints;
+      points[0][coord] += from;
+      points.at(-1)[coord] += to;
+      if (from === to) points.slice(1, -1).forEach(point => { point[coord] += from; });
+    }
+  }
+  render(); updateProps(); updateStatus();
+}
+arrange.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (button) arrangeSelection(button.dataset.axis, button.dataset.mode);
+});
+
 function updateProps() {
   const el = nodes.find(n=>n.id===selectedId) || edges.find(e=>e.id===selectedId);
   const empty = document.getElementById('propsEmpty');
   const body = document.getElementById('propsBody');
+  const count = nodes.filter(node => selectedIds.has(node.id)).length;
+  arrange.hidden = count < 2;
+  if (!arrange.hidden) {
+    empty.style.display = body.style.display = 'none';
+    document.getElementById('groupCount').textContent = count;
+    arrange.querySelectorAll('[data-mode=space]').forEach(button => { button.disabled = count < 3; });
+    arrange.querySelector('.group-tip').hidden = count >= 3;
+    return;
+  }
   if (!el) { empty.style.display=''; body.style.display='none'; return; }
   empty.style.display='none'; body.style.display='flex';
 
@@ -4053,7 +4157,7 @@ svg.addEventListener('mouseup', e => {
   if (selectionStart) {
     selectionStart = null;
     selectionRect = null;
-    render();
+    render(); updateProps();
   }
 
   // End group drag
