@@ -599,11 +599,13 @@
 <dialog id="importModal" aria-label="Импорт JSON">
   <div class="dark:bg-dark-panel bg-white dark:border-dark-border border-light-border border rounded-xl p-6 min-w-[360px] max-w-[90vw]">
     <h3 class="text-base font-semibold mb-4 dark:text-gray-100 text-gray-800">Импорт JSON</h3>
-    <p>Выберите файл или вставьте JSON. Одна схема заменит текущий лист. Листы проекта добавятся рядом с открытыми.</p>
+    <p>Выберите файл или вставьте JSON. Листы проекта добавятся рядом с открытыми.</p>
     <input id="importFile" type="file" accept=".json,application/json" aria-label="Файл схемы JSON">
     <p id="fileStatus" role="status">Файл читается только на вашем устройстве.</p>
     <textarea id="importText" aria-label="Текст схемы в JSON" placeholder='{"nodes":[...],"edges":[]}'
       class="w-full h-48 dark:bg-dark-bg bg-light-bg dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 p-2.5 rounded-md font-mono text-[11px] resize-none outline-none focus:border-accent"></textarea>
+    <label id="importDestination"><input type="checkbox" id="importNewSheet"> Открыть схему на новом листе</label>
+    <p id="importSummary" role="status"></p>
     <p>Ctrl+Enter / ⌘Enter — импорт · Esc — отмена</p>
     <div class="flex gap-2 mt-3.5 justify-end">
       <button id="btnImportCancel" class="font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent">Отмена</button>
@@ -4976,7 +4978,26 @@ const fileInput = document.getElementById('importFile');
 const importField = document.getElementById('importText');
 const importAction = document.getElementById('btnImportApply');
 const fileStatus = document.getElementById('fileStatus');
+const importNewSheet = document.getElementById('importNewSheet');
+const destination = document.getElementById('importDestination');
+const summary = document.getElementById('importSummary');
 let readVersion = 0;
+
+function previewImport() {
+  let data;
+  try { data = JSON.parse(importField.value); } catch { /* Pasting or typing partial JSON */ }
+  const project = data?.format === 'gostflow-project';
+  destination.hidden = project;
+  const list = project ? data.sheets : [data];
+  const valid = Array.isArray(list) && list.length && list.every(sheet =>
+    Array.isArray(sheet?.nodes) && Array.isArray(sheet.edges ?? []));
+  const counts = valid ? 'Блоков ' + list.reduce((n, s) => n + s.nodes.length, 0) +
+    ', связей ' + list.reduce((n, s) => n + (s.edges?.length ?? 0), 0) + '. ' : '';
+  const effect = project ? (valid ? 'Добавится листов — ' + list.length + '.' : 'Проверьте структуру проекта.')
+    : importNewSheet.checked ? 'Текущий лист сохранится.' : 'Схема заменит содержимое текущего листа.';
+  summary.textContent = counts + effect;
+}
+importNewSheet.addEventListener('change', previewImport);
 
 function resetFileRead() {
   readVersion++;
@@ -4988,10 +5009,12 @@ function resetFileRead() {
 document.getElementById('btnImportJSON').addEventListener('click', () => {
   resetFileRead();
   importField.value = '';
+  importNewSheet.checked = false;
+  previewImport();
   importDialog.showModal();
   importField.focus();
 });
-importField.addEventListener('input', resetFileRead);
+importField.addEventListener('input', () => { resetFileRead(); previewImport(); });
 importDialog.addEventListener('close', () => {
   resetFileRead();
   importField.value = '';
@@ -5002,13 +5025,16 @@ fileInput.addEventListener('change', async () => {
   const version = ++readVersion;
   importAction.disabled = true;
   fileStatus.textContent = 'Чтение файла…';
+  importField.value = '';
+  previewImport();
   try {
     if (file.size > 5 * 1024 * 1024) throw new Error('Выберите JSON до 5 МБ или вставьте текст.');
     const text = await file.text();
     if (version !== readVersion || !importDialog.open) return;
     JSON.parse(text);
     importField.value = text;
-    fileStatus.textContent = 'Файл готов. Нажмите «Импорт», чтобы применить схему.';
+    fileStatus.textContent = 'Файл прочитан на вашем устройстве.';
+    previewImport();
     importAction.disabled = false;
   } catch (error) {
     if (version !== readVersion) return;
@@ -5129,6 +5155,8 @@ document.getElementById('btnImportApply').addEventListener('click', () => {
     }
     if (project) {
       appendSheets(incoming, data.activeIndex);
+    } else if (importNewSheet.checked) {
+      appendSheets([{name: 'Лист ' + (sheets.length + 1), ...incoming[0]}], 0);
     } else {
       const previous = cloneState();
       saveHistory();

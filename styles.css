@@ -1297,3 +1297,7 @@ html:not(.dark) #statusBar > div:not(#sheetsStrip), html:not(.dark) #propsEmpty 
 .dark #btnSaveProject { background: #11332f; color: #75eac0; }
 #btnSaveProject:hover { text-decoration: underline; }
 @media (max-width: 768px) { #btnSaveProject { height: 34px; } }
+
+#importDestination { font: 600 14px/2 system-ui, sans-serif; cursor: pointer; }
+#importDestination input { vertical-align: middle; margin: 0 4px 2px 0; }
+#importSummary { font-weight: 600; }
