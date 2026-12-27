@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Блок-схема вычисления площади прямоугольника — ГОСТФлоу</title>
+  <meta name="description" content="Как показать ввод, вычисление и вывод на одной схеме. Найдём площадь прямоугольника по длинам двух сторон.">
+  <link rel="canonical" href="https://gostflow.sherhn.space/examples/rectangle/">
+  <link rel="icon" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/examples/library.css">
+  <meta property="og:title" content="Блок-схема вычисления площади прямоугольника">
+  <meta property="og:description" content="Как показать ввод, вычисление и вывод на одной схеме. Найдём площадь прямоугольника по длинам двух сторон.">
+  <meta property="og:url" content="https://gostflow.sherhn.space/examples/rectangle/">
+  <meta property="og:image" content="https://gostflow.sherhn.space/og-image.png">
+  <meta property="og:type" content="article">
+</head>
+<body>
+<header><nav><a class="brand" href="/">ГОСТ<span>Флоу</span></a>
+  <a href="/examples/">Примеры</a><a href="/">Редактор →</a></nav></header>
+<main>
+<div class="lesson">
+  <div class="summary">
+    <a class="tag" href="/examples/">← Все примеры</a>
+    <h1>Блок-схема вычисления площади прямоугольника</h1>
+    <p>Даны положительные длины a и b в одних единицах. Нужно получить площадь S. Все действия выполняются по одному разу, поэтому здесь нет развилок.</p>
+    <div class="actions"><a class="edit" href="/?example=rectangle">Открыть в редакторе →</a>
+      <a href="diagram.svg" download="rectangle.svg">Скачать SVG ↓</a></div>
+  </div>
+  <figure><a href="diagram.svg" aria-label="Увеличить схему"><img src="diagram.svg" alt="Блок-схема вычисления площади прямоугольника"></a>
+    <figcaption>Нажмите на схему, чтобы увеличить</figcaption></figure>
+  <section>
+    <h2>Как читать схему</h2>
+    <ol><li>В параллелограмме запишите ввод двух сторон a и b.</li><li>В прямоугольнике перемножьте стороны и присвойте результат S. Стрелка ← означает присваивание.</li><li>Выведите S в квадратных единицах. Соедините блок вывода с концом алгоритма.</li></ol>
+    <aside><strong>Проверка вручную</strong><p>Для сторон 3 см и 8 см получим S = 3 × 8 = 24 см². Если поменять стороны местами, ответ останется тем же.</p></aside>
+    <h2>Код на Python</h2>
+    <pre><code>a, b = map(float, input().split())
+s = a * b
+print(s)</code></pre>
+    <div class="io"><span>Ввод <code>3 8</code></span><span>Вывод <code>24.0</code></span></div>
+    <p>Периметр и площадь легко перепутать. Для периметра замените формулу на P ← 2 × (a + b) и поменяйте переменную в выводе на P.</p>
+    <a class="next" href="/examples/maximum/">Дальше · Максимум двух чисел →</a>
+  </section>
+</div>
+</main>
+<footer><a href="/examples/">Все блок-схемы</a><a href="/ai-flowchart-guide">Как создать схему с ИИ →</a></footer>
+</body>
+</html>

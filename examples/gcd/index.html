@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Блок-схема алгоритма Евклида для поиска НОД — ГОСТФлоу</title>
+  <meta name="description" content="Как найти наибольший общий делитель с помощью остатка от деления. Проследим вычисление НОД для 48 и 18.">
+  <link rel="canonical" href="https://gostflow.sherhn.space/examples/gcd/">
+  <link rel="icon" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/examples/library.css">
+  <meta property="og:title" content="Блок-схема алгоритма Евклида для поиска НОД">
+  <meta property="og:description" content="Как найти наибольший общий делитель с помощью остатка от деления. Проследим вычисление НОД для 48 и 18.">
+  <meta property="og:url" content="https://gostflow.sherhn.space/examples/gcd/">
+  <meta property="og:image" content="https://gostflow.sherhn.space/og-image.png">
+  <meta property="og:type" content="article">
+</head>
+<body>
+<header><nav><a class="brand" href="/">ГОСТ<span>Флоу</span></a>
+  <a href="/examples/">Примеры</a><a href="/">Редактор →</a></nav></header>
+<main>
+<div class="lesson">
+  <div class="summary">
+    <a class="tag" href="/examples/">← Все примеры</a>
+    <h1>Блок-схема алгоритма Евклида для поиска НОД</h1>
+    <p>Возьмём два неотрицательных целых числа, хотя бы одно из которых положительно. Общие делители a и b совпадают с общими делителями b и остатка от деления a на b.</p>
+    <div class="actions"><a class="edit" href="/?example=gcd">Открыть в редакторе →</a>
+      <a href="diagram.svg" download="gcd.svg">Скачать SVG ↓</a></div>
+  </div>
+  <figure><a href="diagram.svg" aria-label="Увеличить схему"><img src="diagram.svg" alt="Блок-схема алгоритма Евклида для поиска НОД"></a>
+    <figcaption>Нажмите на схему, чтобы увеличить</figcaption></figure>
+  <section>
+    <h2>Как читать схему</h2>
+    <ol><li>Проверьте b ≠ 0 до вычисления остатка, чтобы исключить деление на ноль.</li><li>Вычислите r ← a mod b. Затем перенесите b в a, а сохранённый остаток r в b.</li><li>Повторяйте проверку. Остаток меньше прежнего делителя, поэтому b в итоге станет нулём. Ответ окажется в a.</li></ol>
+    <aside><strong>Проверка вручную</strong><p>Пары (a, b) меняются так: (48, 18) → (18, 12) → (12, 6) → (6, 0). Последний ненулевой делитель равен 6.</p></aside>
+    <h2>Код на Python</h2>
+    <pre><code>a, b = map(int, input().split())
+while b != 0:
+    r = a % b
+    a = b
+    b = r
+print(a)</code></pre>
+    <div class="io"><span>Ввод <code>48 18</code></span><span>Вывод <code>6</code></span></div>
+    <p>Если на входе 0 и 7, после первого шага получится пара (7, 0). Если сразу ввести 7 и 0, шагов не будет. Оба варианта дают НОД 7.</p>
+    <a class="next" href="/examples/rectangle/">Дальше · Площадь прямоугольника →</a>
+  </section>
+</div>
+</main>
+<footer><a href="/examples/">Все блок-схемы</a><a href="/ai-flowchart-guide">Как создать схему с ИИ →</a></footer>
+</body>
+</html>

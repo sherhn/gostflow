@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Блок-схема поиска максимума двух чисел — ГОСТФлоу</title>
+  <meta name="description" content="Как построить развилку «Да / Нет» и свести две ветви к одному выводу. Разберём и случай равных чисел.">
+  <link rel="canonical" href="https://gostflow.sherhn.space/examples/maximum/">
+  <link rel="icon" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/examples/library.css">
+  <meta property="og:title" content="Блок-схема поиска максимума двух чисел">
+  <meta property="og:description" content="Как построить развилку «Да / Нет» и свести две ветви к одному выводу. Разберём и случай равных чисел.">
+  <meta property="og:url" content="https://gostflow.sherhn.space/examples/maximum/">
+  <meta property="og:image" content="https://gostflow.sherhn.space/og-image.png">
+  <meta property="og:type" content="article">
+</head>
+<body>
+<header><nav><a class="brand" href="/">ГОСТ<span>Флоу</span></a>
+  <a href="/examples/">Примеры</a><a href="/">Редактор →</a></nav></header>
+<main>
+<div class="lesson">
+  <div class="summary">
+    <a class="tag" href="/examples/">← Все примеры</a>
+    <h1>Блок-схема поиска максимума двух чисел</h1>
+    <p>Даны числа a и b. Нужно вывести большее из них. Условие в ромбе определяет, какое значение попадёт в переменную M.</p>
+    <div class="actions"><a class="edit" href="/?example=maximum">Открыть в редакторе →</a>
+      <a href="diagram.svg" download="maximum.svg">Скачать SVG ↓</a></div>
+  </div>
+  <figure><a href="diagram.svg" aria-label="Увеличить схему"><img src="diagram.svg" alt="Блок-схема поиска максимума двух чисел"></a>
+    <figcaption>Нажмите на схему, чтобы увеличить</figcaption></figure>
+  <section>
+    <h2>Как читать схему</h2>
+    <ol><li>Введите оба числа и проверьте a ≥ b.</li><li>По ветви «Да» присвойте M значение a. По ветви «Нет» присвойте M значение b.</li><li>Обе ветви ведут к выводу M. За один запуск выполняется только одно присваивание.</li></ol>
+    <aside><strong>Проверка вручную</strong><p>Для 4 и 9 проверка 4 ≥ 9 ложна. Идём вправо по ветви «Нет» и выводим 9. Для 7 и 7 идём влево и получаем 7.</p></aside>
+    <h2>Код на Python</h2>
+    <pre><code>a, b = map(int, input().split())
+if a &gt;= b:
+    m = a
+else:
+    m = b
+print(m)</code></pre>
+    <div class="io"><span>Ввод <code>4 9</code></span><span>Вывод <code>9</code></span></div>
+    <p>Чтобы найти минимум, достаточно поменять знак ≥ на ≤. Ветви и блок вывода останутся на своих местах.</p>
+    <a class="next" href="/examples/sum/">Дальше · Сумма от 1 до N →</a>
+  </section>
+</div>
+</main>
+<footer><a href="/examples/">Все блок-схемы</a><a href="/ai-flowchart-guide">Как создать схему с ИИ →</a></footer>
+</body>
+</html>

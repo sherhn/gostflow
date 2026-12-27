@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 -30 204 698" width="204" height="698">
+<defs>
+<marker id="arrowhead-gost" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="0 0, 10 3.5, 0 7" fill="#000000">
+</polygon>
+</marker>
+</defs>
+<g>
+<path d="M192,48 L192,76 L192,82 L192,110" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)">
+</path>
+<path d="M192,206 L192,234 L192,242 L192,270" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)">
+</path>
+<path d="M192,366 L192,394 L192,402 L192,430" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)">
+</path>
+<path d="M192,526 L192,554 L192,562 L192,590" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)">
+</path>
+<g>
+<rect rx="24" ry="24" x="120" y="0" width="144" height="48" fill="#ffffff" stroke="#000000" stroke-width="2">
+</rect>
+<text x="192" y="24" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Начало</text>
+</g>
+<g>
+<polygon points="144,110 264,110 240,206 120,206" fill="#ffffff" stroke="#000000" stroke-width="2">
+</polygon>
+<text x="192" y="158" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Ввод a, b</text>
+</g>
+<g>
+<rect rx="0" x="120" y="270" width="144" height="96" fill="#ffffff" stroke="#000000" stroke-width="2">
+</rect>
+<text x="192" y="318" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">S ← a × b</text>
+</g>
+<g>
+<polygon points="144,430 264,430 240,526 120,526" fill="#ffffff" stroke="#000000" stroke-width="2">
+</polygon>
+<text x="192" y="478" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Вывод S</text>
+</g>
+<g>
+<rect rx="24" ry="24" x="120" y="590" width="144" height="48" fill="#ffffff" stroke="#000000" stroke-width="2">
+</rect>
+<text x="192" y="614" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Конец</text>
+</g>
+</g>
+</svg>

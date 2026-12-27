@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Блок-схема суммы чисел от 1 до N — ГОСТФлоу</title>
+  <meta name="description" content="Как изобразить цикл while со счётчиком и накопителем. Проследим, как на каждом шаге меняется сумма.">
+  <link rel="canonical" href="https://gostflow.sherhn.space/examples/sum/">
+  <link rel="icon" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/examples/library.css">
+  <meta property="og:title" content="Блок-схема суммы чисел от 1 до N">
+  <meta property="og:description" content="Как изобразить цикл while со счётчиком и накопителем. Проследим, как на каждом шаге меняется сумма.">
+  <meta property="og:url" content="https://gostflow.sherhn.space/examples/sum/">
+  <meta property="og:image" content="https://gostflow.sherhn.space/og-image.png">
+  <meta property="og:type" content="article">
+</head>
+<body>
+<header><nav><a class="brand" href="/">ГОСТ<span>Флоу</span></a>
+  <a href="/examples/">Примеры</a><a href="/">Редактор →</a></nav></header>
+<main>
+<div class="lesson">
+  <div class="summary">
+    <a class="tag" href="/examples/">← Все примеры</a>
+    <h1>Блок-схема суммы чисел от 1 до N</h1>
+    <p>Для целого N ≥ 0 сложим все натуральные числа от 1 до N включительно. Условие проверяется перед каждой итерацией.</p>
+    <div class="actions"><a class="edit" href="/?example=sum">Открыть в редакторе →</a>
+      <a href="diagram.svg" download="sum.svg">Скачать SVG ↓</a></div>
+  </div>
+  <figure><a href="diagram.svg" aria-label="Увеличить схему"><img src="diagram.svg" alt="Блок-схема суммы чисел от 1 до N"></a>
+    <figcaption>Нажмите на схему, чтобы увеличить</figcaption></figure>
+  <section>
+    <h2>Как читать схему</h2>
+    <ol><li>Начните с S = 0 и i = 1. В S хранится сумма уже обработанных чисел.</li><li>Пока i ≤ N, прибавляйте i к S и увеличивайте i на единицу. Обратная стрелка ведёт к условию.</li><li>Когда i станет больше N, перейдите по ветви «Нет» к выводу S.</li></ol>
+    <aside><strong>Проверка вручную</strong><p>При N = 4 сумма меняется так: 0 → 1 → 3 → 6 → 10. При i = 5 условие ложно. Проверка по формуле N × (N + 1) / 2 тоже даёт 10.</p></aside>
+    <h2>Код на Python</h2>
+    <pre><code>n = int(input())
+s, i = 0, 1
+while i &lt;= n:
+    s += i
+    i += 1
+print(s)</code></pre>
+    <div class="io"><span>Ввод <code>4</code></span><span>Вывод <code>10</code></span></div>
+    <p>При N = 0 тело цикла не выполняется и ответ равен нулю. Если заменить ≤ на &lt;, последнее слагаемое потеряется.</p>
+    <a class="next" href="/examples/factorial/">Дальше · Факториал числа →</a>
+  </section>
+</div>
+</main>
+<footer><a href="/examples/">Все блок-схемы</a><a href="/ai-flowchart-guide">Как создать схему с ИИ →</a></footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Блок-схема вычисления факториала числа — ГОСТФлоу</title>
+  <meta name="description" content="Как вычислить N! циклом без рекурсии. Покажем, почему произведение начинается с единицы и что происходит при N = 0.">
+  <link rel="canonical" href="https://gostflow.sherhn.space/examples/factorial/">
+  <link rel="icon" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/examples/library.css">
+  <meta property="og:title" content="Блок-схема вычисления факториала числа">
+  <meta property="og:description" content="Как вычислить N! циклом без рекурсии. Покажем, почему произведение начинается с единицы и что происходит при N = 0.">
+  <meta property="og:url" content="https://gostflow.sherhn.space/examples/factorial/">
+  <meta property="og:image" content="https://gostflow.sherhn.space/og-image.png">
+  <meta property="og:type" content="article">
+</head>
+<body>
+<header><nav><a class="brand" href="/">ГОСТ<span>Флоу</span></a>
+  <a href="/examples/">Примеры</a><a href="/">Редактор →</a></nav></header>
+<main>
+<div class="lesson">
+  <div class="summary">
+    <a class="tag" href="/examples/">← Все примеры</a>
+    <h1>Блок-схема вычисления факториала числа</h1>
+    <p>Факториал неотрицательного целого числа N равен произведению целых чисел от 1 до N. В переменной P хранится промежуточный результат.</p>
+    <div class="actions"><a class="edit" href="/?example=factorial">Открыть в редакторе →</a>
+      <a href="diagram.svg" download="factorial.svg">Скачать SVG ↓</a></div>
+  </div>
+  <figure><a href="diagram.svg" aria-label="Увеличить схему"><img src="diagram.svg" alt="Блок-схема вычисления факториала числа"></a>
+    <figcaption>Нажмите на схему, чтобы увеличить</figcaption></figure>
+  <section>
+    <h2>Как читать схему</h2>
+    <ol><li>Установите P = 1 и i = 1. Если начать с нуля, все последующие произведения будут нулевыми.</li><li>При i ≤ N умножьте P на i и только после этого увеличьте i на единицу.</li><li>Вернитесь к проверке. Когда i &gt; N, выведите P.</li></ol>
+    <aside><strong>Проверка вручную</strong><p>При N = 5 значения P после умножений равны 1, 2, 6, 24 и 120. После пятого шага i = 6, поэтому цикл заканчивается.</p></aside>
+    <h2>Код на Python</h2>
+    <pre><code>n = int(input())
+p, i = 1, 1
+while i &lt;= n:
+    p *= i
+    i += 1
+print(p)</code></pre>
+    <div class="io"><span>Ввод <code>5</code></span><span>Вывод <code>120</code></span></div>
+    <p>Для 0! условие 1 ≤ 0 сразу ложно. Начальное значение P остаётся равным 1. Для отрицательных целых эта схема не применяется.</p>
+    <a class="next" href="/examples/gcd/">Дальше · НОД двух чисел →</a>
+  </section>
+</div>
+</main>
+<footer><a href="/examples/">Все блок-схемы</a><a href="/ai-flowchart-guide">Как создать схему с ИИ →</a></footer>
+</body>
+</html>
