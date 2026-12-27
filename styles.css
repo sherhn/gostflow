@@ -1276,3 +1276,8 @@ html:not(.dark) #statusBar > div:not(#sheetsStrip), html:not(.dark) #propsEmpty 
 .dark #propsEmpty { color: #b6c4d9; }
 .dark #propsEmpty strong { color: white; }
 .dark #propsEmpty a { color: #75eac0; }
+
+/* Only the editor gets a high-contrast palette. Standalone exports stay black on white. */
+.canvas-dots-gost-dark path[data-kind="edge"][stroke="#000000"] { stroke: #dee6f4; }
+.canvas-dots-gost-dark #arrowhead-gost polygon { fill: #dee6f4; }
+.canvas-dots-gost-dark text[data-kind="edge"] { fill: #f1f5ff; stroke: #252830; }
