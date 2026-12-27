@@ -1033,13 +1033,9 @@ function cloneState() {
   return { nodes: JSON.parse(JSON.stringify(nodes)), edges: JSON.parse(JSON.stringify(edges)) };
 }
 function saveHistory() {
-  // Trim redo future
-  history = history.slice(0, historyIndex + 1);
   const snap = cloneState();
-  // Skip duplicate of current top
-  if (history.length > 0) {
-    if (JSON.stringify(history[history.length - 1]) === JSON.stringify(snap)) return;
-  }
+  if (JSON.stringify(history[historyIndex]) === JSON.stringify(snap)) return;
+  history = history.slice(0, historyIndex + 1);
   history.push(snap);
   if (history.length > 80) history.shift();
   historyIndex = history.length - 1;
@@ -1051,10 +1047,16 @@ function restoreState(state) {
   connectingFrom = null;
   render(); updateProps(); updateStatus();
 }
+// Most editing commands record the state immediately BEFORE the edit.
+// Capture the pending result once so undo and redo move exactly one step.
 function undo() {
+  if (historyIndex < 0) return;
+  saveHistory();
   if (historyIndex > 0) { historyIndex--; restoreState(history[historyIndex]); }
 }
 function redo() {
+  if (historyIndex < 0 || historyIndex === history.length - 1) return;
+  if (JSON.stringify(history[historyIndex]) !== JSON.stringify(cloneState())) return;
   if (historyIndex < history.length - 1) { historyIndex++; restoreState(history[historyIndex]); }
 }
 
