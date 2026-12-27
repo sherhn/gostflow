@@ -197,3 +197,20 @@ pre { background: #102b29; color: #bffce0; font-size: .96rem; border-radius: 14p
   .neighbors a { padding: .8rem; }
 }
 @media print { .next.sequence { display: none; } }
+
+html:has(.viewer[open]) { overflow: hidden; }
+.viewer { width: min(94vw, 1080px); height: 94dvh; padding: 0; border: 0; border-radius: 16px; background: white; }
+.viewer::backdrop { background: rgb(7 20 24 / 75%); }
+.viewer[open] { display: flex; flex-direction: column; }
+.viewer-toolbar { display: flex; gap: .45rem; padding: .65rem; background: var(--paper); border-bottom: 1px solid var(--line); }
+.viewer button { border: 0; font: 600 .93rem system-ui; padding: .6rem; color: var(--accent); background: var(--wash); min-width: 40px; min-height: 40px; border-radius: 7px; cursor: pointer; }
+.viewer button:disabled { opacity: .5; cursor: default; }
+.viewer button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px currentColor; }
+.viewer .dismiss { margin-left: auto; }
+.viewport { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.viewport img { display: block; object-fit: contain; }
+@media (max-width: 400px) {
+  .viewer-toolbar { gap: .3rem; padding: .45rem; }
+  .viewer button { font-size: .82rem; padding: .35rem; }
+}
+@media print { .viewer[open] { display: none; } }
