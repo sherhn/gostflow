@@ -5491,6 +5491,8 @@ function renderSheetTabs() {
 function saveCurrentSheet() {
   const sheet = sheets.find(s => s.id === activeSheetId);
   if (!sheet) return;
+  sheet.history = history;
+  sheet.historyIndex = historyIndex;
   sheet.view = { x: pan.x, y: pan.y, zoom };
   sheet.nodes = JSON.parse(JSON.stringify(nodes));
   sheet.edges = JSON.parse(JSON.stringify(edges));
@@ -5517,7 +5519,8 @@ function activateSheet(sheet) {
   nodes = JSON.parse(JSON.stringify(sheet.nodes));
   edges = JSON.parse(JSON.stringify(sheet.edges));
   selectedId = null; selectedIds.clear();
-  history = []; historyIndex = -1;
+  history = sheet.history ?? [];
+  historyIndex = sheet.historyIndex ?? -1;
   render(); updateProps(); updateStatus();
   if (!sheet.view) fitDiagram();
   renderSheetTabs();
@@ -5528,13 +5531,7 @@ function addSheet() {
   const id = 's' + (sheetIdCounter++);
   const name = 'Лист ' + (sheets.length + 1);
   sheets.push({ id, name, nodes: [], edges: [] });
-  activeSheetId = id;
-  restoreSheetView(sheets[sheets.length - 1]);
-  nodes = []; edges = [];
-  selectedId = null; selectedIds.clear();
-  history = []; historyIndex = -1;
-  render(); updateProps(); updateStatus();
-  renderSheetTabs();
+  activateSheet(sheets[sheets.length - 1]);
   // Scroll to end
   setTimeout(() => {
     const c = document.getElementById('sheetTabsContainer');
@@ -5569,16 +5566,11 @@ function duplicateSheet(id) {
   sheets.splice(srcIdx + 1, 0, {
     id: newId,
     name: newName,
+    view: src.view && { ...src.view },
     nodes: JSON.parse(JSON.stringify(src.nodes)),
     edges: JSON.parse(JSON.stringify(src.edges)),
   });
-  activeSheetId = newId;
-  nodes = JSON.parse(JSON.stringify(src.nodes));
-  edges = JSON.parse(JSON.stringify(src.edges));
-  selectedId = null; selectedIds.clear();
-  history = []; historyIndex = -1;
-  render(); updateProps(); updateStatus();
-  renderSheetTabs();
+  activateSheet(sheets[srcIdx + 1]);
   setTimeout(() => {
     const tab = document.querySelector(`[data-sheet-id="${newId}"]`);
     if (tab) tab.scrollIntoView({ inline: 'nearest' });
