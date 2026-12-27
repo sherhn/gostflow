@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Блок-схема вычисления N-го числа Фибоначчи — ГОСТФлоу</title>
+  <meta name="description" content="Вычислим F(N) через два соседних числа. Как работает цикл без рекурсии и почему важно сохранить сумму до замены переменных.">
+  <link rel="canonical" href="https://gostflow.sherhn.space/examples/fibonacci/">
+  <link rel="icon" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/examples/library.css">
+  <meta property="og:title" content="Блок-схема вычисления N-го числа Фибоначчи">
+  <meta property="og:description" content="Вычислим F(N) через два соседних числа. Как работает цикл без рекурсии и почему важно сохранить сумму до замены переменных.">
+  <meta property="og:url" content="https://gostflow.sherhn.space/examples/fibonacci/">
+  <meta property="og:image" content="https://gostflow.sherhn.space/og-image.png">
+  <meta property="og:type" content="article">
+</head>
+<body>
+<header><nav><a class="brand" href="/">ГОСТ<span>Флоу</span></a>
+  <a href="/examples/">Примеры</a><a href="/">Редактор →</a></nav></header>
+<main>
+<div class="lesson">
+  <div class="summary">
+    <a class="tag" href="/examples/">← Все примеры</a>
+    <h1>Блок-схема вычисления N-го числа Фибоначчи</h1>
+    <p>Нумеруем члены ряда с нуля. F(0) = 0, F(1) = 1. Каждый следующий член равен сумме двух предыдущих. Найдём F(N) для целого N ≥ 0.</p>
+    <div class="actions"><a class="edit" href="/?example=fibonacci">Открыть в редакторе →</a>
+      <a href="diagram.svg" download="fibonacci.svg">Скачать SVG ↓</a></div>
+  </div>
+  <figure><a href="diagram.svg" aria-label="Увеличить схему"><img src="diagram.svg" alt="Блок-схема вычисления N-го числа Фибоначчи"></a>
+    <figcaption>Нажмите на схему, чтобы увеличить</figcaption></figure>
+  <section>
+    <h2>Как читать схему</h2>
+    <ol><li>В начале a = 0, b = 1. Счётчик i показывает индекс числа, которое сейчас хранится в a.</li><li>Пока i &lt; N, вычислите t = a + b. Сдвиньте пару на один шаг: перенесите b в a, затем t в b. Увеличьте i на единицу.</li><li>Когда счётчик дойдёт до N, выведите a. В b уже находится следующее число ряда.</li></ol>
+    <aside><strong>Проверка вручную</strong><p>Для N = 6 пары меняются так: (0, 1) → (1, 1) → (1, 2) → (2, 3) → (3, 5) → (5, 8) → (8, 13). Шесть переходов дают ответ 8.</p></aside>
+    <h2>Код на Python</h2>
+    <pre><code>n = int(input())
+a, b, i = 0, 1, 0
+while i &lt; n:
+    t = a + b
+    a = b
+    b = t
+    i += 1
+print(a)</code></pre>
+    <div class="io"><span>Ввод <code>6</code></span><span>Вывод <code>8</code></span></div>
+    <p>При N = 0 цикл пропускается и программа сразу возвращает 0. Если в условии поставить ≤ вместо &lt;, получится F(N + 1).</p>
+    <a class="next" href="/examples/array-sum/">Дальше · Сумма элементов массива →</a>
+  </section>
+</div>
+</main>
+<footer><a href="/examples/">Все блок-схемы</a><a href="/ai-flowchart-guide">Как создать схему с ИИ →</a></footer>
+</body>
+</html>
