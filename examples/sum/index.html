@@ -25,14 +25,15 @@
     <p>Для целого N ≥ 0 сложим все натуральные числа от 1 до N включительно. Условие проверяется перед каждой итерацией.</p>
     <div class="actions"><a class="edit" href="/?example=sum">Открыть в редакторе →</a>
       <a href="diagram.svg" download="sum.svg">Скачать SVG ↓</a></div>
+    <div class="jump"><a href="#steps">Пояснение</a><a href="#practice">Тренажёр</a><a href="#code">Код</a><button type="button" class="print" hidden>Распечатать</button></div>
   </div>
   <figure><a href="diagram.svg" aria-label="Увеличить схему"><img src="diagram.svg" alt="Блок-схема суммы чисел от 1 до N"></a>
     <figcaption>Нажмите на схему, чтобы увеличить</figcaption></figure>
   <section>
-    <h2>Как читать схему</h2>
+    <h2 id="steps">Как читать схему</h2>
     <ol><li>Начните с S = 0 и i = 1. В S хранится сумма уже обработанных чисел.</li><li>Пока i ≤ N, прибавляйте i к S и увеличивайте i на единицу. Обратная стрелка ведёт к условию.</li><li>Когда i станет больше N, перейдите по ветви «Нет» к выводу S.</li></ol>
     <aside><strong>Проверка вручную</strong><p>При N = 4 сумма меняется так: 0 → 1 → 3 → 6 → 10. При i = 5 условие ложно. Проверка по формуле N × (N + 1) / 2 тоже даёт 10.</p></aside>
-    <div hidden class="practice" data-practice="sum">
+    <div id="practice" hidden class="practice" data-practice="sum">
       <h2>Проверьте на своих числах</h2>
       <p>Введите целые числа от 0 до 30. Шаги обновятся сразу.</p>
       <div class="io"><label>N <input type="number" min="0" max="30" value="4" required autocomplete="off"></label><button type="button">Сбросить</button></div>
@@ -40,7 +41,7 @@
       <ol></ol>
     </div>
     <script defer src="/examples/practice.js"></script>
-    <h2>Код на Python и C++</h2>
+    <h2 id="code">Код на Python и C++</h2>
     <div class="code-kit">
     <h3>Python</h3>
     <pre><code>n = int(input())

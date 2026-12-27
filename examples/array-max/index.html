@@ -25,14 +25,15 @@
     <p>Дан непустой массив A из n целых чисел. Нужно вывести наибольшее значение. Сортировать массив для этого не требуется.</p>
     <div class="actions"><a class="edit" href="/?example=array-max">Открыть в редакторе →</a>
       <a href="diagram.svg" download="array-max.svg">Скачать SVG ↓</a></div>
+    <div class="jump"><a href="#steps">Пояснение</a><a href="#practice">Тренажёр</a><a href="#code">Код</a><button type="button" class="print" hidden>Распечатать</button></div>
   </div>
   <figure><a href="diagram.svg" aria-label="Увеличить схему"><img src="diagram.svg" alt="Блок-схема поиска максимального элемента массива"></a>
     <figcaption>Нажмите на схему, чтобы увеличить</figcaption></figure>
   <section>
-    <h2>Как читать схему</h2>
+    <h2 id="steps">Как читать схему</h2>
     <ol><li>Запишите первый элемент A[0] в M. Начните со второго элемента, то есть с i = 1.</li><li>Для каждого i &lt; n сравните A[i] с M. Если A[i] больше, замените M. Увеличьте i в любом случае.</li><li>После выхода из цикла M содержит максимум всех просмотренных элементов.</li></ol>
     <aside><strong>Проверка вручную</strong><p>На входе [−8, −3, −11, −2, −5]. Сначала M = −8, затем −3. Число −11 меньше. На четвёртом элементе M становится −2 и до конца больше не меняется.</p></aside>
-    <div hidden class="practice" data-trace="array-max" id="trace">
+    <div id="practice" hidden class="practice" data-trace="array-max">
       <h2>Пройдите алгоритм по шагам</h2>
       <p>Введите до 10 целых чисел через пробел. Индексы указаны над значениями.</p>
       <div class="io"><label>Массив <input name="values" maxlength="60" value="-8 -3 -11 -2 -5" autocomplete="off" spellcheck="false"></label>
@@ -49,7 +50,7 @@
       </div>
     </div>
     <script defer src="/examples/trace.js"></script>
-    <h2>Код на Python и C++</h2>
+    <h2 id="code">Код на Python и C++</h2>
     <div class="code-kit">
     <h3>Python</h3>
     <pre><code>a = list(map(int, input().split()))

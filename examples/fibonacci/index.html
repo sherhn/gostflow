@@ -25,14 +25,15 @@
     <p>Нумеруем члены ряда с нуля. F(0) = 0, F(1) = 1. Каждый следующий член равен сумме двух предыдущих. Найдём F(N) для целого N ≥ 0.</p>
     <div class="actions"><a class="edit" href="/?example=fibonacci">Открыть в редакторе →</a>
       <a href="diagram.svg" download="fibonacci.svg">Скачать SVG ↓</a></div>
+    <div class="jump"><a href="#steps">Пояснение</a><a href="#practice">Тренажёр</a><a href="#code">Код</a><button type="button" class="print" hidden>Распечатать</button></div>
   </div>
   <figure><a href="diagram.svg" aria-label="Увеличить схему"><img src="diagram.svg" alt="Блок-схема вычисления N-го числа Фибоначчи"></a>
     <figcaption>Нажмите на схему, чтобы увеличить</figcaption></figure>
   <section>
-    <h2>Как читать схему</h2>
+    <h2 id="steps">Как читать схему</h2>
     <ol><li>В начале a = 0, b = 1. Счётчик i показывает индекс числа, которое сейчас хранится в a.</li><li>Пока i &lt; N, вычислите t = a + b. Сдвиньте пару на один шаг: перенесите b в a, затем t в b. Увеличьте i на единицу.</li><li>Когда счётчик дойдёт до N, выведите a. В b уже находится следующее число ряда.</li></ol>
     <aside><strong>Проверка вручную</strong><p>Для N = 6 пары меняются так: (0, 1) → (1, 1) → (1, 2) → (2, 3) → (3, 5) → (5, 8) → (8, 13). Шесть переходов дают ответ 8.</p></aside>
-    <div hidden class="practice" data-practice="fibonacci">
+    <div id="practice" hidden class="practice" data-practice="fibonacci">
       <h2>Проверьте на своём числе</h2>
       <p>Введите целое N от 0 до 30.</p>
       <div class="io"><label>N <input type="number" min="0" max="30" value="6" required autocomplete="off"></label><button type="button">Сбросить</button></div>
@@ -40,7 +41,7 @@
       <ol></ol>
     </div>
     <script defer src="/examples/practice.js"></script>
-    <h2>Код на Python и C++</h2>
+    <h2 id="code">Код на Python и C++</h2>
     <div class="code-kit">
     <h3>Python</h3>
     <pre><code>n = int(input())

@@ -47,3 +47,7 @@
   kit.prepend(tabs);
   select(0);
 })();
+
+const printButton = document.querySelector('.print');
+printButton.hidden = false;
+printButton.addEventListener('click', () => window.print());

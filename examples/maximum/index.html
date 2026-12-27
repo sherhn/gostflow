@@ -25,14 +25,15 @@
     <p>Даны числа a и b. Нужно вывести большее из них. Условие в ромбе определяет, какое значение попадёт в переменную M.</p>
     <div class="actions"><a class="edit" href="/?example=maximum">Открыть в редакторе →</a>
       <a href="diagram.svg" download="maximum.svg">Скачать SVG ↓</a></div>
+    <div class="jump"><a href="#steps">Пояснение</a><a href="#practice">Тренажёр</a><a href="#code">Код</a><button type="button" class="print" hidden>Распечатать</button></div>
   </div>
   <figure><a href="diagram.svg" aria-label="Увеличить схему"><img src="diagram.svg" alt="Блок-схема поиска максимума двух чисел"></a>
     <figcaption>Нажмите на схему, чтобы увеличить</figcaption></figure>
   <section>
-    <h2>Как читать схему</h2>
+    <h2 id="steps">Как читать схему</h2>
     <ol><li>Введите оба числа и проверьте a ≥ b.</li><li>По ветви «Да» присвойте M значение a. По ветви «Нет» присвойте M значение b.</li><li>Обе ветви ведут к выводу M. За один запуск выполняется только одно присваивание.</li></ol>
     <aside><strong>Проверка вручную</strong><p>Для 4 и 9 проверка 4 ≥ 9 ложна. Идём вправо по ветви «Нет» и выводим 9. Для 7 и 7 идём влево и получаем 7.</p></aside>
-    <div hidden class="practice" data-practice="maximum">
+    <div id="practice" hidden class="practice" data-practice="maximum">
       <h2>Проверьте на своих числах</h2>
       <p>Введите целые числа от -999 до 999. Шаги обновятся сразу.</p>
       <div class="io"><label>a <input type="number" min="-999" max="999" value="4" required autocomplete="off"></label><label>b <input type="number" min="-999" max="999" value="9" required autocomplete="off"></label><button type="button">Сбросить</button></div>
@@ -40,7 +41,7 @@
       <ol></ol>
     </div>
     <script defer src="/examples/practice.js"></script>
-    <h2>Код на Python и C++</h2>
+    <h2 id="code">Код на Python и C++</h2>
     <div class="code-kit">
     <h3>Python</h3>
     <pre><code>a, b = map(int, input().split())

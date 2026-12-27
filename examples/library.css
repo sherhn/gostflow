@@ -119,3 +119,19 @@ pre { background: #102b29; color: #bffce0; font-size: .96rem; border-radius: 14p
 .languages .copy { margin-left: auto; border: 1px solid #47726b; padding-inline: .5rem; }
 .languages button:hover { text-decoration: underline; }
 .copy-status:not(:empty) { display: block; color: var(--accent); margin: 0 0 1rem; font-size: .94rem; }
+
+.jump { display: flex; flex-wrap: wrap; gap: .75rem 1.1rem; margin-top: 1rem; font-size: .9rem; }
+.jump button { color: var(--accent); font: inherit; font-weight: 650; padding: 0; border: 0; background: none; cursor: pointer; }
+.jump button:hover { text-decoration: underline; }
+#practice, #steps, #code { scroll-margin-top: 1rem; }
+@media print {
+  :root { background: white; --paper: white; --ink: black; --muted: black; --line: gray; }
+  .lesson { display: block; margin: 0; }
+  .summary h1 { font-size: 19pt; }
+  .jump, .summary > a, figcaption, .languages, .practice, .copy-status { display: none !important; }
+  .lesson figure { width: 100%; margin-top: .5cm; background: white; border: none; }
+  .lesson figure img { height: 19cm; }
+  .lesson section { break-before: page; }
+  .code-kit pre { break-inside: avoid; overflow: visible; font-size: 10pt; padding: 0; white-space: pre-wrap; }
+  .code-kit h3:has(+ pre:not([hidden])) { display: block; }
+}

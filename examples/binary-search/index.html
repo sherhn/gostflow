@@ -25,14 +25,15 @@
     <p>Массив A длины n должен быть отсортирован по неубыванию. Введите его в первой строке, число x во второй. Результат — индекс одного из совпадений, начиная с нуля, либо −1.</p>
     <div class="actions"><a class="edit" href="/?example=binary-search">Открыть в редакторе →</a>
       <a href="diagram.svg" download="binary-search.svg">Скачать SVG ↓</a></div>
+    <div class="jump"><a href="#steps">Пояснение</a><a href="#practice">Тренажёр</a><a href="#code">Код</a><button type="button" class="print" hidden>Распечатать</button></div>
   </div>
   <figure><a href="diagram.svg" aria-label="Увеличить схему"><img src="diagram.svg" alt="Блок-схема двоичного поиска в массиве"></a>
     <figcaption>Нажмите на схему, чтобы увеличить</figcaption></figure>
   <section>
-    <h2>Как читать схему</h2>
+    <h2 id="steps">Как читать схему</h2>
     <ol><li>Начните с отрезка от L = 0 до R = n − 1 включительно. Пока L ≤ R, найдите середину m, округляя вниз.</li><li>Если A[m] равно x, верните m. Если A[m] меньше x, передвиньте L на m + 1. Иначе перенесите R на m − 1.</li><li>Вернитесь к проверке границ. Если L &gt; R, отрезок пуст и p остаётся равным −1.</li></ol>
     <aside><strong>Проверка вручную</strong><p>В массиве [1, 3, 6, 8, 12, 15, 21] ищем 12. Индекс 3 даёт 8, оставляем индексы 4–6. Индекс 5 даёт 15, остаётся только индекс 4. Там и стоит 12.</p></aside>
-    <div hidden class="practice" data-trace="binary-search" id="trace">
+    <div id="practice" hidden class="practice" data-trace="binary-search">
       <h2>Пройдите алгоритм по шагам</h2>
       <p>Введите до 10 целых чисел через пробел. Индексы указаны над значениями.</p>
       <div class="io"><label>Массив <input name="values" maxlength="60" value="1 3 6 8 12 15 21" autocomplete="off" spellcheck="false"></label><label>x <input type="number" name="target" min="-999" max="999" required value="12" autocomplete="off"></label>
@@ -49,7 +50,7 @@
       </div>
     </div>
     <script defer src="/examples/trace.js"></script>
-    <h2>Код на Python и C++</h2>
+    <h2 id="code">Код на Python и C++</h2>
     <div class="code-kit">
     <h3>Python</h3>
     <pre><code>a = list(map(int, input().split()))
