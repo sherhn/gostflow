@@ -40,10 +40,24 @@
       <ol></ol>
     </div>
     <script defer src="/examples/practice.js"></script>
-    <h2>Код на Python</h2>
+    <h2>Код на Python и C++</h2>
+    <div class="code-kit">
+    <h3>Python</h3>
     <pre><code>a, b = map(float, input().split())
 s = a * b
 print(s)</code></pre>
+    <h3>C++17</h3>
+    <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double a, b;
+    if (!(cin &gt;&gt; a &gt;&gt; b)) return 1;
+    double s = a * b;
+    cout &lt;&lt; s;
+}</code></pre>
+    </div>
+    <script defer src="/examples/code.js"></script>
     <div class="io"><span>Ввод <code>3 8</code></span><span>Вывод <code>24.0</code></span></div>
     <p>Периметр и площадь легко перепутать. Для периметра замените формулу на P ← 2 × (a + b) и поменяйте переменную в выводе на P.</p>
     <a class="next" href="/examples/maximum/">Дальше · Максимум двух чисел →</a>

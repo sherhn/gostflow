@@ -49,13 +49,40 @@
       </div>
     </div>
     <script defer src="/examples/trace.js"></script>
-    <h2>Код на Python</h2>
+    <h2>Код на Python и C++</h2>
+    <div class="code-kit">
+    <h3>Python</h3>
     <pre><code>a = list(map(int, input().split()))
 s, i = 0, 0
 while i &lt; len(a):
     s += a[i]
     i += 1
 print(s)</code></pre>
+    <h3>C++17</h3>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    string line;
+    getline(cin, line);
+    istringstream input(line);
+    vector&lt;int&gt; a;
+    int value;
+    while (input &gt;&gt; value) a.push_back(value);
+    int n = static_cast&lt;int&gt;(a.size());
+    long long s = 0;
+    int i = 0;
+    while (i &lt; n) {
+        s += a[i];
+        ++i;
+    }
+    cout &lt;&lt; s;
+}</code></pre>
+    </div>
+    <script defer src="/examples/code.js"></script>
     <div class="io"><span>Ввод <code>4 -2 7 0 3</code></span><span>Вывод <code>12</code></span></div>
     <p>Чтобы найти среднее арифметическое, после цикла разделите S на n. Сначала проверьте, что массив не пуст, иначе делить на n нельзя.</p>
     <a class="next" href="/examples/array-max/">Дальше · Максимум массива →</a>

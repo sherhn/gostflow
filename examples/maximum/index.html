@@ -40,13 +40,29 @@
       <ol></ol>
     </div>
     <script defer src="/examples/practice.js"></script>
-    <h2>Код на Python</h2>
+    <h2>Код на Python и C++</h2>
+    <div class="code-kit">
+    <h3>Python</h3>
     <pre><code>a, b = map(int, input().split())
 if a &gt;= b:
     m = a
 else:
     m = b
 print(m)</code></pre>
+    <h3>C++17</h3>
+    <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a, b;
+    if (!(cin &gt;&gt; a &gt;&gt; b)) return 1;
+    int m;
+    if (a &gt;= b) m = a;
+    else m = b;
+    cout &lt;&lt; m;
+}</code></pre>
+    </div>
+    <script defer src="/examples/code.js"></script>
     <div class="io"><span>Ввод <code>4 9</code></span><span>Вывод <code>9</code></span></div>
     <p>Чтобы найти минимум, достаточно поменять знак ≥ на ≤. Ветви и блок вывода останутся на своих местах.</p>
     <a class="next" href="/examples/sum/">Дальше · Сумма от 1 до N →</a>

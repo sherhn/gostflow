@@ -49,7 +49,9 @@
       </div>
     </div>
     <script defer src="/examples/trace.js"></script>
-    <h2>Код на Python</h2>
+    <h2>Код на Python и C++</h2>
+    <div class="code-kit">
+    <h3>Python</h3>
     <pre><code>a = list(map(int, input().split()))
 m, i = a[0], 1
 while i &lt; len(a):
@@ -57,6 +59,31 @@ while i &lt; len(a):
         m = a[i]
     i += 1
 print(m)</code></pre>
+    <h3>C++17</h3>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    string line;
+    getline(cin, line);
+    istringstream input(line);
+    vector&lt;int&gt; a;
+    int value;
+    while (input &gt;&gt; value) a.push_back(value);
+    int n = static_cast&lt;int&gt;(a.size());
+    if (n == 0) return 1;
+    int m = a[0], i = 1;
+    while (i &lt; n) {
+        if (a[i] &gt; m) m = a[i];
+        ++i;
+    }
+    cout &lt;&lt; m;
+}</code></pre>
+    </div>
+    <script defer src="/examples/code.js"></script>
     <div class="io"><span>Ввод <code>-8 -3 -11 -2 -5</code></span><span>Вывод <code>-2</code></span></div>
     <p>Если начать с M = 0, программа выдаст 0, хотя такого элемента нет. Для массива из одного числа правильный ответ получается ещё до первой проверки.</p>
     <a class="next" href="/examples/linear-search/">Дальше · Линейный поиск →</a>

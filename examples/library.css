@@ -109,3 +109,9 @@ pre { background: #102b29; color: #bffce0; font-size: .96rem; border-radius: 14p
 .trace-controls { margin-top: .5rem; justify-content: space-between; font: 600 .9rem/1.6 system-ui, sans-serif; }
 .trace-controls button { background: var(--wash); text-decoration: none; padding: .55rem .7rem; border-radius: 8px; }
 .trace-controls button:disabled { opacity: .45; cursor: default; }
+
+.languages { display: flex; gap: .25rem; padding: 8px; background: #102b29; border-radius: 14px 14px 0 0; flex-wrap: wrap }
+.languages button { padding: .55rem .85rem; background: transparent; color: #bffce0; border: 0; border-radius: 8px; cursor: pointer; font-weight: bold }
+.languages button[aria-pressed=true] { color: #102b29; background: #bffce0 }
+.code-kit:has(.languages) pre { margin-top: 0; border-radius: 0 0 14px 14px; padding-top: .8rem; font-size: .88rem }
+.code-kit p { font-size: .9rem; margin-bottom: 1rem }

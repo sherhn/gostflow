@@ -40,7 +40,9 @@
       <ol></ol>
     </div>
     <script defer src="/examples/practice.js"></script>
-    <h2>Код на Python</h2>
+    <h2>Код на Python и C++</h2>
+    <div class="code-kit">
+    <h3>Python</h3>
     <pre><code>n = int(input())
 a, b, i = 0, 1, 0
 while i &lt; n:
@@ -49,6 +51,25 @@ while i &lt; n:
     b = t
     i += 1
 print(a)</code></pre>
+    <h3>C++17</h3>
+    <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    if (!(cin &gt;&gt; n) || n &lt; 0 || n &gt; 91) return 1;
+    long long a = 0, b = 1;
+    int i = 0;
+    while (i &lt; n) {
+        long long t = a + b;
+        a = b;
+        b = t;
+        ++i;
+    }
+    cout &lt;&lt; a;
+}</code></pre><p>Здесь вычисляется и следующее число ряда. Чтобы оба числа помещались в 64-битный long long, N ограничено значением 91.</p>
+    </div>
+    <script defer src="/examples/code.js"></script>
     <div class="io"><span>Ввод <code>6</code></span><span>Вывод <code>8</code></span></div>
     <p>При N = 0 цикл пропускается и программа сразу возвращает 0. Если в условии поставить ≤ вместо &lt;, получится F(N + 1).</p>
     <a class="next" href="/examples/array-sum/">Дальше · Сумма элементов массива →</a>

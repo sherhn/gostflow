@@ -40,13 +40,33 @@
       <ol></ol>
     </div>
     <script defer src="/examples/practice.js"></script>
-    <h2>Код на Python</h2>
+    <h2>Код на Python и C++</h2>
+    <div class="code-kit">
+    <h3>Python</h3>
     <pre><code>a, b = map(int, input().split())
 while b != 0:
     r = a % b
     a = b
     b = r
 print(a)</code></pre>
+    <h3>C++17</h3>
+    <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a, b;
+    if (!(cin &gt;&gt; a &gt;&gt; b)) return 1;
+    if (a &lt; 0 || b &lt; 0 || (a == 0 &amp;&amp; b == 0))
+        return 1;
+    while (b != 0) {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    cout &lt;&lt; a;
+}</code></pre>
+    </div>
+    <script defer src="/examples/code.js"></script>
     <div class="io"><span>Ввод <code>48 18</code></span><span>Вывод <code>6</code></span></div>
     <p>Если на входе 0 и 7, после первого шага получится пара (7, 0). Если сразу ввести 7 и 0, шагов не будет. Оба варианта дают НОД 7.</p>
     <a class="next" href="/examples/rectangle/">Дальше · Площадь прямоугольника →</a>

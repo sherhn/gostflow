@@ -49,7 +49,9 @@
       </div>
     </div>
     <script defer src="/examples/trace.js"></script>
-    <h2>Код на Python</h2>
+    <h2>Код на Python и C++</h2>
+    <div class="code-kit">
+    <h3>Python</h3>
     <pre><code>a = list(map(int, input().split()))
 x = int(input())
 i, p = 0, -1
@@ -59,6 +61,35 @@ while i &lt; len(a):
         break
     i += 1
 print(p)</code></pre>
+    <h3>C++17</h3>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    string line;
+    getline(cin, line);
+    istringstream input(line);
+    vector&lt;int&gt; a;
+    int value;
+    while (input &gt;&gt; value) a.push_back(value);
+    int n = static_cast&lt;int&gt;(a.size());
+    int x;
+    if (!(cin &gt;&gt; x)) return 1;
+    int i = 0, p = -1;
+    while (i &lt; n) {
+        if (a[i] == x) {
+            p = i;
+            break;
+        }
+        ++i;
+    }
+    cout &lt;&lt; p;
+}</code></pre>
+    </div>
+    <script defer src="/examples/code.js"></script>
     <div class="io"><span>Ввод <code>9 4 7 4 2
 4</code></span><span>Вывод <code>1</code></span></div>
     <p>В худшем случае понадобится n сравнений с x. Для отсортированного массива можно сократить число проверок с помощью двоичного поиска.</p>
