@@ -3493,7 +3493,7 @@ document.getElementById('paletteCustomShape').addEventListener('click', () => {
 
 // Keyboard: Escape cancels drawing, Enter finalizes
 document.addEventListener('keydown', e => {
-  if (e.target.closest?.('#importModal, #sheetRenameModal')) return;
+  if (e.target.closest?.('#importModal, #sheetRenameModal, #sheetCtxMenu')) return;
   if (pathDrawMode) {
     if (e.key === 'Escape') { cancelPathDraw(); e.preventDefault(); }
     if (e.key === 'Enter') {
@@ -4857,7 +4857,7 @@ function selectAll() {
 }
 
 document.addEventListener('keydown', e => {
-  if (e.target.closest?.('#importModal, #sheetRenameModal')) return;
+  if (e.target.closest?.('#importModal, #sheetRenameModal, #sheetCtxMenu')) return;
   const tag = e.target.tagName;
   const isEditing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || e.target.isContentEditable;
 
@@ -5550,12 +5550,17 @@ function renderSheetTabs() {
     label.tabIndex = 0;
     label.setAttribute('role', 'button');
     label.setAttribute('aria-pressed', String(isActive));
+    label.setAttribute('aria-keyshortcuts', 'F2 Shift+F10');
     label.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         e.stopPropagation();
         switchSheet(sheet.id);
         focusSheet(sheet.id);
+      } else if (e.key === 'F10' && e.shiftKey) {
+        e.preventDefault();
+        const rect = label.getBoundingClientRect();
+        showSheetContextMenu({clientX: rect.left, clientY: rect.top}, sheet.id, sheet.name);
       } else if (e.key === 'F2') {
         e.preventDefault();
         openRenameModal(sheet.id, sheet.name);
@@ -5783,6 +5788,13 @@ function showSheetContextMenu(e, id, name) {
   menu.style.top = Math.max(4, e.clientY - menu.offsetHeight) + 'px';
   menu.addEventListener('keydown', event => {
     event.stopPropagation();
+    if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      const items = [...menu.querySelectorAll('button:enabled')];
+      const index = items.indexOf(document.activeElement);
+      const delta = event.key === 'ArrowUp' ? -1 : 1;
+      items[(index + delta + items.length) % items.length].focus();
+    }
     if (event.key === 'Escape') {
       event.preventDefault();
       removeSheetContextMenu();
