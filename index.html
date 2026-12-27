@@ -564,6 +564,7 @@
       class="flex-shrink-0 flex items-center justify-center font-mono text-[12px] cursor-pointer ml-1 self-center"
       style="width:22px;height:22px;border-radius:4px;background:transparent;border:none;color:inherit;opacity:0.5;transition:opacity 0.15s;"
       onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.5'">＋</button>
+    <button id="btnSaveProject" title="Скачать все листы в одном JSON (Ctrl+Shift+S / ⌘⇧S)" aria-keyshortcuts="Control+Shift+S Meta+Shift+S">↓ Все листы</button>
   </div>
 
   <div class="flex items-center gap-5 px-4 font-mono text-[10px] dark:text-gray-500 text-gray-400">
@@ -598,7 +599,7 @@
 <dialog id="importModal" aria-label="Импорт JSON">
   <div class="dark:bg-dark-panel bg-white dark:border-dark-border border-light-border border rounded-xl p-6 min-w-[360px] max-w-[90vw]">
     <h3 class="text-base font-semibold mb-4 dark:text-gray-100 text-gray-800">Импорт JSON</h3>
-    <p>Выберите файл или вставьте текст схемы. Импорт заменит содержимое текущего листа.</p>
+    <p>Выберите файл или вставьте JSON. Одна схема заменит текущий лист. Листы проекта добавятся рядом с открытыми.</p>
     <input id="importFile" type="file" accept=".json,application/json" aria-label="Файл схемы JSON">
     <p id="fileStatus" role="status">Файл читается только на вашем устройстве.</p>
     <textarea id="importText" aria-label="Текст схемы в JSON" placeholder='{"nodes":[...],"edges":[]}'
@@ -4794,10 +4795,10 @@ document.addEventListener('keydown', e => {
       return;
     }
     // Сохраняем текущую схему, исключая незавершённый импорт.
-    if (code === 'KeyS' && !e.shiftKey && !e.altKey) {
+    if (code === 'KeyS' && !e.altKey) {
       e.preventDefault(); e.stopPropagation();
       if (!e.repeat && !e.isComposing && !document.getElementById('importModal').getClientRects().length) {
-        document.getElementById('btnExportJSON').click();
+        document.getElementById(e.shiftKey ? 'btnSaveProject' : 'btnExportJSON').click();
       }
       return;
     }
@@ -4951,12 +4952,24 @@ function exportRaster(format) {
 }
 document.getElementById('btnExportPNG').addEventListener('click', () => exportRaster('png'));
 document.getElementById('btnExportJPEG').addEventListener('click', () => exportRaster('jpeg'));
-document.getElementById('btnExportJSON').addEventListener('click', () => {
-  const data = JSON.stringify({nodes, edges}, null, 2);
-  const blob = new Blob([data], {type:'application/json'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-  a.download = 'flowchart.json'; a.click();
+function downloadJson(filename, data) {
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+document.getElementById('btnExportJSON').addEventListener('click', () => {
+  downloadJson('flowchart.json', {nodes, edges});
+});
+document.getElementById('btnSaveProject').addEventListener('click', () => {
+  saveCurrentSheet();
+  downloadJson('gostflow-project.json', {
+    format: 'gostflow-project', version: 1,
+    activeIndex: sheets.findIndex(sheet => sheet.id === activeSheetId),
+    sheets: sheets.map(({name, nodes, edges}) => ({name, nodes, edges}))
+  });
 });
 const importDialog = document.getElementById('importModal');
 const fileInput = document.getElementById('importFile');
@@ -5043,47 +5056,93 @@ function checkImportIds(items) {
   return ids;
 }
 
+function readDiagram(data) {
+  if (!data || !Array.isArray(data.nodes)) throw new Error('В схеме нет списка блоков');
+  const importedEdges = data.edges ?? [];
+  const ids = checkImportIds(data.nodes);
+  const textIds = new Set();
+  for (const node of data.nodes) {
+    if (![node.x, node.y, node.w, node.h].every(Number.isFinite) || node.w <= 0 || node.h <= 0)
+      throw new Error('Проверьте координаты и размеры блоков');
+    if (node.label != null && typeof node.label !== 'string')
+      throw new Error('Подпись блока должна быть текстом');
+    if (node.customPoints != null && (!Array.isArray(node.customPoints) ||
+        !node.customPoints.every(p => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]))))
+      throw new Error('Проверьте точки произвольной фигуры');
+    if (!getNodeShape(node)) throw new Error('Неизвестный тип блока');
+    if (node.type === 'text') textIds.add(node.id);
+  }
+  checkImportIds(importedEdges);
+  for (const edge of importedEdges) {
+    if (ids.has(edge.id)) throw new Error('Совпадают идентификаторы блока и линии');
+    const points = edge.customWaypoints;
+    if (points != null && (!Array.isArray(points) || points.length < 2 ||
+        !points.every(p => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]))))
+      throw new Error('Проверьте координаты точек линии');
+    // A hand-drawn line may have one or both ends unattached.
+    for (const endpoint of [edge.from, edge.to]) {
+      if (points && endpoint == null) continue;
+      if (!points && textIds.has(endpoint)) throw new Error('Нельзя соединить стрелкой текст без фигуры');
+      if (!ids.has(endpoint)) throw new Error('Связь указывает на отсутствующий блок');
+    }
+  }
+  return {nodes: data.nodes, edges: importedEdges};
+}
+
+function readProject(data) {
+  if (data.version !== 1 || !Array.isArray(data.sheets) || !data.sheets.length ||
+      !Number.isInteger(data.activeIndex) || !data.sheets[data.activeIndex])
+    throw new Error('Проверьте версию проекта и номер активного листа');
+  return data.sheets.map((sheet, i) => {
+    try {
+      if (typeof sheet?.name !== 'string' || !sheet.name.trim()) throw new Error('Нет названия листа');
+      return {name: sheet.name, ...readDiagram(sheet)};
+    } catch (error) {
+      throw new Error('Лист ' + (i + 1) + '. ' + error.message);
+    }
+  });
+}
+
+function appendSheets(incoming, index) {
+  const previous = activeSheetId;
+  const start = sheets.length;
+  for (const sheet of incoming) sheets.push({ ...sheet, id: 's' + sheetIdCounter++ });
+  try {
+    switchSheet(sheets[start + index].id);
+  } catch (error) {
+    sheets.splice(start);
+    activateSheet(sheets.find(sheet => sheet.id === previous));
+    throw error;
+  }
+}
+
 document.getElementById('btnImportApply').addEventListener('click', () => {
   try {
-    const data = JSON.parse(document.getElementById('importText').value);
-    const importedEdges = data.edges ?? [];
-    const ids = checkImportIds(data.nodes);
-    for (const node of data.nodes) {
-      if (![node.x, node.y, node.w, node.h].every(Number.isFinite) || node.w <= 0 || node.h <= 0)
-        throw new Error('Проверьте координаты и размеры блоков');
-      if (node.label != null && typeof node.label !== 'string')
-        throw new Error('Подпись блока должна быть текстом');
-      if (node.customPoints != null && (!Array.isArray(node.customPoints) ||
-          !node.customPoints.every(p => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]))))
-        throw new Error('Проверьте точки произвольной фигуры');
+    const data = JSON.parse(importField.value);
+    const project = data?.format === 'gostflow-project';
+    const incoming = project ? readProject(data) : [readDiagram(data)];
+    // Check every sheet before changing the current document.
+    let nextNode = nodeIdCounter, nextEdge = edgeIdCounter;
+    for (const sheet of incoming) {
+      nextNode = nextImportId(sheet.nodes, 'n', nextNode);
+      nextEdge = nextImportId(sheet.edges, 'e', nextEdge);
     }
-    checkImportIds(importedEdges);
-    for (const edge of importedEdges) {
-      if (ids.has(edge.id)) throw new Error('Совпадают идентификаторы блока и линии');
-      const points = edge.customWaypoints;
-      if (points != null && (!Array.isArray(points) || points.length < 2 ||
-          !points.every(p => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]))))
-        throw new Error('Проверьте координаты точек линии');
-      // A hand-drawn line may have one or both ends unattached.
-      for (const endpoint of [edge.from, edge.to]) {
-        if (points && endpoint == null) continue;
-        if (!ids.has(endpoint)) throw new Error('Связь указывает на отсутствующий блок');
+    if (project) {
+      appendSheets(incoming, data.activeIndex);
+    } else {
+      const previous = cloneState();
+      saveHistory();
+      try {
+        restoreState(incoming[0]);
+        fitDiagram();
+      } catch (error) {
+        restoreState(previous);
+        throw error;
       }
-    }
-    const nextNode = nextImportId(data.nodes, 'n', nodeIdCounter);
-    const nextEdge = nextImportId(importedEdges, 'e', edgeIdCounter);
-    const previous = cloneState();
-    saveHistory();
-    try {
-      restoreState({nodes: data.nodes, edges: importedEdges});
-    } catch (error) {
-      restoreState(previous);
-      throw error;
+      saveHistory();
     }
     nodeIdCounter = nextNode;
     edgeIdCounter = nextEdge;
-    fitDiagram();
-    saveHistory();
     importDialog.close();
   } catch (error) {
     alert('Не удалось импортировать схему: ' + error.message);
@@ -5420,13 +5479,19 @@ function switchSheet(id) {
   saveCurrentSheet();
   const sheet = sheets.find(s => s.id === id);
   if (!sheet) return;
-  activeSheetId = id;
+  activateSheet(sheet);
+}
+
+function activateSheet(sheet) {
+  activeSheetId = sheet.id;
+  connectingFrom = null;
   restoreSheetView(sheet);
   nodes = JSON.parse(JSON.stringify(sheet.nodes));
   edges = JSON.parse(JSON.stringify(sheet.edges));
   selectedId = null; selectedIds.clear();
   history = []; historyIndex = -1;
   render(); updateProps(); updateStatus();
+  if (!sheet.view) fitDiagram();
   renderSheetTabs();
 }
 
@@ -5460,16 +5525,10 @@ function deleteSheet(id) {
   sheets.splice(idx, 1);
   if (activeSheetId === id) {
     const nextIdx = Math.min(idx, sheets.length - 1);
-    activeSheetId = sheets[nextIdx].id;
-    const sheet = sheets[nextIdx];
-    restoreSheetView(sheet);
-    nodes = JSON.parse(JSON.stringify(sheet.nodes));
-    edges = JSON.parse(JSON.stringify(sheet.edges));
-    selectedId = null; selectedIds.clear();
-    history = []; historyIndex = -1;
-    render(); updateProps(); updateStatus();
+    activateSheet(sheets[nextIdx]);
+  } else {
+    renderSheetTabs();
   }
-  renderSheetTabs();
 }
 
 function duplicateSheet(id) {

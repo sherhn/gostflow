@@ -1281,3 +1281,19 @@ html:not(.dark) #statusBar > div:not(#sheetsStrip), html:not(.dark) #propsEmpty 
 .canvas-dots-gost-dark path[data-kind="edge"][stroke="#000000"] { stroke: #dee6f4; }
 .canvas-dots-gost-dark #arrowhead-gost polygon { fill: #dee6f4; }
 .canvas-dots-gost-dark text[data-kind="edge"] { fill: #f1f5ff; stroke: #252830; }
+
+#btnSaveProject {
+  flex: none;
+  margin: 0 6px 0 auto;
+  border: 1px solid #009d793b;
+  border-radius: 6px 6px 0 0;
+  background: #e6f7ef;
+  color: #00684f;
+  cursor: pointer;
+  padding: 0 9px;
+  height: 26px;
+  font: 600 12px system-ui, sans-serif;
+}
+.dark #btnSaveProject { background: #11332f; color: #75eac0; }
+#btnSaveProject:hover { text-decoration: underline; }
+@media (max-width: 768px) { #btnSaveProject { height: 34px; } }
