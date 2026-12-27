@@ -5030,15 +5030,81 @@ function loadDemo() {
   saveHistory(); render(); updateStatus();
 }
 
-loadDemo();
+// Only built-in diagrams can be opened from a link. No input is executed or fetched.
+function loadExample(key) {
+  const name = {
+    rectangle: 'Площадь прямоугольника',
+    maximum: 'Максимум двух чисел',
+    sum: 'Сумма от 1 до N',
+    factorial: 'Факториал',
+    gcd: 'Алгоритм Евклида'
+  };
+  if (!Object.hasOwn(name, key)) {
+    loadDemo();
+    return 'Лист 1';
+  }
+
+  function block(type, label, y, x = 120) {
+    const id = 'n' + nodeIdCounter++;
+    const node = { id, type, label, x, y, color: '#000000', fontSize: 15 };
+    applyParamA(node, 96);
+    nodes.push(node);
+    return id;
+  }
+  function link(from, to, label = '', fromPort = 'b', toPort = 't') {
+    edges.push({ id: 'e' + edgeIdCounter++, from, to, label, fromPort, toPort });
+  }
+  const start = block('start', 'Начало', 0);
+  const input = block('io', key === 'rectangle' || key === 'maximum' || key === 'gcd'
+    ? 'Ввод a, b' : 'Ввод N', 110);
+  link(start, input);
+  let output;
+  if (key === 'rectangle') {
+    const area = block('process', 'S ← a × b', 270);
+    output = block('io', 'Вывод S', 430);
+    link(input, area);
+    link(area, output);
+  } else if (key === 'maximum') {
+    const condition = block('decision', 'a ≥ b?', 270);
+    const left = block('process', 'M ← a', 430, 0);
+    const right = block('process', 'M ← b', 430, 240);
+    output = block('io', 'Вывод M', 590);
+    link(input, condition);
+    link(condition, left, 'Да', 'l');
+    link(condition, right, 'Нет', 'r');
+    link(left, output, '', 'b', 'l');
+    link(right, output, '', 'b', 'r');
+  } else {
+    const gcd = key === 'gcd';
+    const sum = key === 'sum';
+    const init = gcd ? input : block('process', (sum ? 'S ← 0' : 'P ← 1') + '\ni ← 1', 270);
+    if (!gcd) link(input, init);
+    const y = gcd ? 270 : 430;
+    const condition = block('decision', gcd ? 'b ≠ 0?' : 'i ≤ N?', y);
+    const body = block('process', gcd ? 'r ← a mod b\na ← b\nb ← r'
+      : (sum ? 'S ← S + i' : 'P ← P × i') + '\ni ← i + 1', y + 160);
+    output = block('io', 'Вывод ' + (gcd ? 'a' : sum ? 'S' : 'P'), y, 390);
+    link(init, condition);
+    link(condition, body, 'Да');
+    link(body, condition, '', 'l', 'l');
+    link(condition, output, 'Нет', 'r', 'l');
+  }
+  const result = nodes.find(n => n.id === output);
+  link(output, block('start', 'Конец', result.y + 160, result.x));
+  saveHistory();
+  return name[key];
+}
+
+const initialSheetName = loadExample(new URLSearchParams(location.search).get('example'));
 setDiagramStyle('gost');
 fitDiagram();
+updateStatus();
 
 // ============================================================
 // SHEETS (Excel-like tabs)
 // ============================================================
 let sheets = [
-  { id: 's1', name: 'Лист 1', nodes: JSON.parse(JSON.stringify(nodes)), edges: JSON.parse(JSON.stringify(edges)) }
+  { id: 's1', name: initialSheetName, nodes: JSON.parse(JSON.stringify(nodes)), edges: JSON.parse(JSON.stringify(edges)) }
 ];
 let activeSheetId = 's1';
 let sheetIdCounter = 2;
