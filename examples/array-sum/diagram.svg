@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="162 -138 474 756" width="474" height="756">
+<defs>
+<marker id="arrowhead-gost" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="0 0, 10 3.5, 0 7" fill="#000000">
+</polygon>
+</marker>
+</defs>
+<g>
+<path d="M292,-60 L292,-32 L292,-28 L292,0" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)">
+</path>
+<path d="M292,96 L292,124 L292,136 L292,164" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)">
+</path>
+<path d="M292,260 L292,288 L292,300 L292,328" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)">
+</path>
+<path d="M534,424 L534,452 L534,464 L534,492" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)">
+</path>
+<path d="M364,376 L392,376 L434,376 L462,376" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)">
+</path>
+<text x="388" y="369" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Нет</text>
+<path d="M292,424 L292,452 L292,464 L292,492" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)">
+</path>
+<text x="299" y="452" text-anchor="start" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Да</text>
+<path d="M220,540 L192,540 L192,376 L220,376" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)">
+</path>
+<g>
+<rect rx="24" ry="24" x="220" y="-108" width="144" height="48" fill="#ffffff" stroke="#000000" stroke-width="2">
+</rect>
+<text x="292" y="-84" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Начало</text>
+</g>
+<g>
+<polygon points="244,0 364,0 340,96 220,96" fill="#ffffff" stroke="#000000" stroke-width="2">
+</polygon>
+<text x="292" y="38.625" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Ввод A</text>
+<text x="292" y="57.375" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">n ← длина A</text>
+</g>
+<g>
+<rect rx="0" x="220" y="164" width="144" height="96" fill="#ffffff" stroke="#000000" stroke-width="2">
+</rect>
+<text x="292" y="202.625" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">S ← 0</text>
+<text x="292" y="221.375" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">i ← 0</text>
+</g>
+<g>
+<polygon points="292,328 364,376 292,424 220,376" fill="#ffffff" stroke="#000000" stroke-width="2">
+</polygon>
+<text x="292" y="376" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">i &lt; n?</text>
+</g>
+<g>
+<polygon points="486,328 606,328 582,424 462,424" fill="#ffffff" stroke="#000000" stroke-width="2">
+</polygon>
+<text x="534" y="376" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Вывод S</text>
+</g>
+<g>
+<rect rx="24" ry="24" x="462" y="492" width="144" height="48" fill="#ffffff" stroke="#000000" stroke-width="2">
+</rect>
+<text x="534" y="516" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Конец</text>
+</g>
+<g>
+<rect rx="0" x="220" y="492" width="144" height="96" fill="#ffffff" stroke="#000000" stroke-width="2">
+</rect>
+<text x="292" y="530.625" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">S ← S + A[i]</text>
+<text x="292" y="549.375" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">i ← i + 1</text>
+</g>
+</g>
+</svg>

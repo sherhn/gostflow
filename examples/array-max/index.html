@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Блок-схема поиска максимального элемента массива — ГОСТФлоу</title>
+  <meta name="description" content="Найдём наибольший элемент за один проход. На примере отрицательных чисел проверим, почему максимум нельзя инициализировать нулём.">
+  <link rel="canonical" href="https://gostflow.sherhn.space/examples/array-max/">
+  <link rel="icon" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/examples/library.css">
+  <meta property="og:title" content="Блок-схема поиска максимального элемента массива">
+  <meta property="og:description" content="Найдём наибольший элемент за один проход. На примере отрицательных чисел проверим, почему максимум нельзя инициализировать нулём.">
+  <meta property="og:url" content="https://gostflow.sherhn.space/examples/array-max/">
+  <meta property="og:image" content="https://gostflow.sherhn.space/og-image.png">
+  <meta property="og:type" content="article">
+</head>
+<body>
+<header><nav><a class="brand" href="/">ГОСТ<span>Флоу</span></a>
+  <a href="/examples/">Примеры</a><a href="/">Редактор →</a></nav></header>
+<main>
+<div class="lesson">
+  <div class="summary">
+    <a class="tag" href="/examples/">← Все примеры</a>
+    <h1>Блок-схема поиска максимального элемента массива</h1>
+    <p>Дан непустой массив A из n целых чисел. Нужно вывести наибольшее значение. Сортировать массив для этого не требуется.</p>
+    <div class="actions"><a class="edit" href="/?example=array-max">Открыть в редакторе →</a>
+      <a href="diagram.svg" download="array-max.svg">Скачать SVG ↓</a></div>
+  </div>
+  <figure><a href="diagram.svg" aria-label="Увеличить схему"><img src="diagram.svg" alt="Блок-схема поиска максимального элемента массива"></a>
+    <figcaption>Нажмите на схему, чтобы увеличить</figcaption></figure>
+  <section>
+    <h2>Как читать схему</h2>
+    <ol><li>Запишите первый элемент A[0] в M. Начните со второго элемента, то есть с i = 1.</li><li>Для каждого i &lt; n сравните A[i] с M. Если A[i] больше, замените M. Увеличьте i в любом случае.</li><li>После выхода из цикла M содержит максимум всех просмотренных элементов.</li></ol>
+    <aside><strong>Проверка вручную</strong><p>На входе [−8, −3, −11, −2, −5]. Сначала M = −8, затем −3. Число −11 меньше. На четвёртом элементе M становится −2 и до конца больше не меняется.</p></aside>
+    <h2>Код на Python</h2>
+    <pre><code>a = list(map(int, input().split()))
+m, i = a[0], 1
+while i &lt; len(a):
+    if a[i] &gt; m:
+        m = a[i]
+    i += 1
+print(m)</code></pre>
+    <div class="io"><span>Ввод <code>-8 -3 -11 -2 -5</code></span><span>Вывод <code>-2</code></span></div>
+    <p>Если начать с M = 0, программа выдаст 0, хотя такого элемента нет. Для массива из одного числа правильный ответ получается ещё до первой проверки.</p>
+    <a class="next" href="/examples/linear-search/">Дальше · Линейный поиск →</a>
+  </section>
+</div>
+</main>
+<footer><a href="/examples/">Все блок-схемы</a><a href="/ai-flowchart-guide">Как создать схему с ИИ →</a></footer>
+</body>
+</html>
