@@ -3258,14 +3258,18 @@ document.querySelectorAll('.color-swatch').forEach(sw => {
     if (node) { saveHistory(); node.color = sw.dataset.color; render(); updateProps(); }
   });
 });
-document.getElementById('btnDeleteSelected').addEventListener('click', () => {
-  if (!selectedId) return;
+function deleteSelection() {
+  const ids = new Set(selectedIds);
+  if (selectedId != null) ids.add(selectedId);
+  if (!ids.size) return;
   saveHistory();
-  nodes = nodes.filter(n => n.id !== selectedId);
-  edges = edges.filter(e => e.from !== selectedId && e.to !== selectedId && e.id !== selectedId);
+  nodes = nodes.filter(n => !ids.has(n.id));
+  edges = edges.filter(e => !ids.has(e.id) && !ids.has(e.from) && !ids.has(e.to));
   selectedId = null;
+  selectedIds.clear();
   render(); updateProps(); updateStatus();
-});
+}
+document.getElementById('btnDeleteSelected').addEventListener('click', deleteSelection);
 
 document.getElementById('btnEditPolygon').addEventListener('click', () => {
   const node = nodes.find(n => n.id === selectedId && n.type === 'custom');
@@ -4605,15 +4609,7 @@ function showContextMenu(e, nodeId) {
   if (hasSelection) {
     item('⊞', 'Дублировать', 'Ctrl+D', duplicateSelected);
     sep();
-    const selCount = selectedIds.size || (selectedId ? 1 : 0);
-    item('🗑', 'Удалить', 'Del', () => {
-      saveHistory();
-      const ids = getSelectedNodeIds();
-      nodes = nodes.filter(n => !ids.has(n.id));
-      edges = edges.filter(ed => !ids.has(ed.from) && !ids.has(ed.to) && !ids.has(ed.id));
-      selectedId = null; selectedIds.clear();
-      render(); updateProps(); updateStatus();
-    }, true);
+    item('🗑', 'Удалить', 'Del', deleteSelection, true);
   }
 
   if (hasSelection) {
@@ -4750,27 +4746,7 @@ document.addEventListener('keydown', e => {
   // Delete / Backspace – e.preventDefault() MUST be called first to stop browser back-navigation
   if (e.key === 'Delete' || e.key === 'Backspace') {
     e.preventDefault(); e.stopPropagation();
-    let changed = false;
-    if (selectedId) {
-      const hasEdge = edges.find(ed => ed.id === selectedId);
-      const hasNode = nodes.find(n => n.id === selectedId);
-      if (hasEdge || hasNode) changed = true;
-    }
-    if (selectedIds.size > 0) changed = true;
-    if (!changed) return;
-    saveHistory();
-    if (selectedId) {
-      edges = edges.filter(ed => ed.id !== selectedId);
-      nodes = nodes.filter(n => n.id !== selectedId);
-      selectedId = null;
-    }
-    if (selectedIds.size > 0) {
-      const ids = [...selectedIds];
-      nodes = nodes.filter(n => !ids.includes(n.id));
-      edges = edges.filter(ed => !ids.includes(ed.from) && !ids.includes(ed.to));
-      selectedIds.clear();
-    }
-    render(); updateProps(); updateStatus();
+    deleteSelection();
     return;
   }
 
