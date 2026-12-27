@@ -4951,8 +4951,18 @@ document.getElementById('btnImportApply').addEventListener('click', () => {
     const importedEdges = data.edges ?? [];
     const ids = checkImportIds(data.nodes);
     checkImportIds(importedEdges);
-    if (importedEdges.some(edge => !ids.has(edge.from) || !ids.has(edge.to)))
-      throw new Error('Связь указывает на отсутствующий блок');
+    for (const edge of importedEdges) {
+      if (ids.has(edge.id)) throw new Error('Совпадают идентификаторы блока и линии');
+      const points = edge.customWaypoints;
+      if (points != null && (!Array.isArray(points) || points.length < 2 ||
+          !points.every(p => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]))))
+        throw new Error('Проверьте координаты точек линии');
+      // A hand-drawn line may have one or both ends unattached.
+      for (const endpoint of [edge.from, edge.to]) {
+        if (points && endpoint == null) continue;
+        if (!ids.has(endpoint)) throw new Error('Связь указывает на отсутствующий блок');
+      }
+    }
     const nextNode = nextImportId(data.nodes, 'n', nodeIdCounter);
     const nextEdge = nextImportId(importedEdges, 'e', edgeIdCounter);
     const previous = cloneState();
