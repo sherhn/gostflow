@@ -1808,7 +1808,7 @@ function getEdgeSegmentHandles(edge) {
 // ============================================================
 function isDark() { return document.documentElement.classList.contains('dark'); }
 
-function render() {
+function render(forExport = false) {
   applyTransform();
   g.innerHTML = '';
 
@@ -1833,7 +1833,7 @@ function render() {
   edges.forEach(edge => {
     const path = getEdgePath(edge);
     if (!path) return;
-    const isSelected = selectedId === edge.id || selectedIds.has(edge.id);
+    const isSelected = !forExport && (selectedId === edge.id || selectedIds.has(edge.id));
     // Wide invisible hit area – same path but thick transparent stroke for easy clicking/dragging
     const hitEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     hitEl.setAttribute('d', path);
@@ -1843,7 +1843,7 @@ function render() {
     hitEl.style.cursor = 'pointer';
     hitEl.dataset.id = edge.id;
     hitEl.dataset.kind = 'edge';
-    g.appendChild(hitEl);
+    if (!forExport) g.appendChild(hitEl);
 
     const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     el.setAttribute('d', path);
@@ -1902,7 +1902,7 @@ function render() {
     // Draw draggable segment handles in orthogonal mode – always render hit areas, show dots only when selected
     // Appended AFTER el so they sit on top and receive pointer events correctly
     // Skip for free-drawn paths (customWaypoints) – those use point handles instead
-    if (edgeStyle === 'orthogonal' && !edge.customWaypoints) {
+    if (!forExport && edgeStyle === 'orthogonal' && !edge.customWaypoints) {
       const srcN = nodes.find(n => n.id === edge.from);
       const dstN = nodes.find(n => n.id === edge.to);
       if (srcN && dstN) {
@@ -1948,7 +1948,7 @@ function render() {
   });
 
   // Draw draggable waypoint handles for selected path edges (customWaypoints)
-  {
+  if (!forExport) {
     const selEdge = edges.find(e => e.id === selectedId && e.customWaypoints && e.customWaypoints.length >= 2);
     if (selEdge) {
       selEdge.customWaypoints.forEach(([wx, wy], i) => {
@@ -2033,7 +2033,7 @@ function render() {
   }
 
   // Draw selection rubber-band rect
-  if (selectionRect) {
+  if (!forExport && selectionRect) {
     const sr = document.createElementNS('http://www.w3.org/2000/svg','rect');
     sr.setAttribute('x', selectionRect.x);
     sr.setAttribute('y', selectionRect.y);
@@ -2048,8 +2048,8 @@ function render() {
 
   // Draw nodes
   nodes.forEach(node => {
-    const isSelected = selectedIds.has(node.id) || selectedId === node.id;
-    const isConnectSrc = connectingFrom === node.id;
+    const isSelected = !forExport && (selectedIds.has(node.id) || selectedId === node.id);
+    const isConnectSrc = !forExport && connectingFrom === node.id;
 
     const grp = document.createElementNS('http://www.w3.org/2000/svg','g');
     grp.dataset.id = node.id;
@@ -2223,6 +2223,10 @@ function render() {
     });
     } // end if not inline-editing text
 
+    if (forExport) {
+      g.appendChild(grp);
+      return;
+    }
     // Ports – skip for text nodes
     const showPorts = !isTextNode && (pathDrawMode || isSelected || isConnectSrc || hoveredNodeId === node.id);
     if (node.type === 'parallel') {
@@ -2361,6 +2365,8 @@ function render() {
 
     g.appendChild(grp);
   });
+
+  if (forExport) return;
 
   // Second pass (custom shape): draw draggable point handles with numbers when a custom node is selected
   {
@@ -4843,17 +4849,24 @@ document.getElementById('btnClear').addEventListener('click', () => {
   }
 });
 function buildExportSvg() {
-  if (!nodes.length) return null;
-  const svgClone = svg.cloneNode(true);
-  const xs = nodes.map(n => [n.x, n.x+n.w]).flat();
-  const ys = nodes.map(n => [n.y, n.y+n.h]).flat();
-  const minX = Math.min(...xs)-30, maxX = Math.max(...xs)+30;
-  const minY = Math.min(...ys)-30, maxY = Math.max(...ys)+30;
-  const w = maxX-minX, h = maxY-minY;
+  if (!nodes.length && !edges.length) {
+    showToast('Сначала добавьте блок или линию');
+    return null;
+  }
+  let svgClone, bounds;
+  try {
+    render(true);
+    bounds = g.getBBox();
+    svgClone = svg.cloneNode(true);
+  } finally {
+    render();
+  }
+  const minX = bounds.x - 30, minY = bounds.y - 30;
+  const w = Math.ceil(bounds.width + 60), h = Math.ceil(bounds.height + 60);
   svgClone.setAttribute('viewBox', `${minX} ${minY} ${w} ${h}`);
   svgClone.setAttribute('width', w);
   svgClone.setAttribute('height', h);
-  svgClone.querySelector('g').removeAttribute('transform');
+  svgClone.querySelector('#canvasGroup').removeAttribute('transform');
   return {svgClone, w, h};
 }
 document.getElementById('btnExportSVG').addEventListener('click', () => {
@@ -4862,6 +4875,7 @@ document.getElementById('btnExportSVG').addEventListener('click', () => {
   const blob = new Blob([built.svgClone.outerHTML], {type:'image/svg+xml'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
   a.download = 'flowchart.svg'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 function exportRaster(format) {
   const built = buildExportSvg();
@@ -4888,6 +4902,7 @@ function exportRaster(format) {
     canvasEl.toBlob(blob => {
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
       a.download = `flowchart.${ext}`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }, mime, 0.95);
   };
   img.src = url;
