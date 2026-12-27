@@ -4917,19 +4917,44 @@ function nextImportId(items, prefix, next) {
   return next;
 }
 
+function checkImportIds(items) {
+  if (!Array.isArray(items)) throw new Error('Ожидается список элементов');
+  const ids = new Set();
+  for (const item of items) {
+    const id = item?.id;
+    if (!(typeof id === 'string' && id.trim()) && !Number.isFinite(id))
+      throw new Error('У элемента нет идентификатора');
+    if (ids.has(id)) throw new Error('Повторяется идентификатор элемента');
+    ids.add(id);
+  }
+  return ids;
+}
+
 document.getElementById('btnImportApply').addEventListener('click', () => {
   try {
     const data = JSON.parse(document.getElementById('importText').value);
-    if (data.nodes && Array.isArray(data.nodes)) {
-      const nextNode = nextImportId(data.nodes, 'n', nodeIdCounter);
-      const nextEdge = nextImportId(data.edges || [], 'e', edgeIdCounter);
-      saveHistory();
-      nodes = data.nodes; edges = data.edges || [];
-      nodeIdCounter = nextNode; edgeIdCounter = nextEdge;
-      render(); updateProps(); updateStatus();
-      document.getElementById('importModal').style.display = 'none';
-    } else { alert('Неверный формат JSON'); }
-  } catch(e) { alert('Ошибка разбора JSON: ' + e.message); }
+    const importedEdges = data.edges ?? [];
+    const ids = checkImportIds(data.nodes);
+    checkImportIds(importedEdges);
+    if (importedEdges.some(edge => !ids.has(edge.from) || !ids.has(edge.to)))
+      throw new Error('Связь указывает на отсутствующий блок');
+    const nextNode = nextImportId(data.nodes, 'n', nodeIdCounter);
+    const nextEdge = nextImportId(importedEdges, 'e', edgeIdCounter);
+    const previous = cloneState();
+    saveHistory();
+    try {
+      restoreState({nodes: data.nodes, edges: importedEdges});
+    } catch (error) {
+      restoreState(previous);
+      throw error;
+    }
+    nodeIdCounter = nextNode;
+    edgeIdCounter = nextEdge;
+    saveHistory();
+    document.getElementById('importModal').style.display = 'none';
+  } catch (error) {
+    alert('Не удалось импортировать схему: ' + error.message);
+  }
 });
 
 // ============================================================
