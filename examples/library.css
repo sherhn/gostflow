@@ -158,3 +158,24 @@ pre { background: #102b29; color: #bffce0; font-size: .96rem; border-radius: 14p
   .reference svg { width: 72px; }
   .catalog .cardbody { padding: 1.15rem; }
 }
+
+[hidden] { display: none !important; }
+.filters, .topics, .find { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
+.filters { margin-bottom: 1.5rem; gap: 1rem; }
+.topics button, .empty button { background: var(--paper); color: var(--ink); border: 1px solid var(--line); font: 600 .9rem/1.35 system-ui, sans-serif; padding: .65rem 1rem; border-radius: 12px; cursor: pointer; }
+.topics button:hover, .empty button:hover, .find:focus-within { border-color: var(--accent); }
+.topics button[aria-pressed=true] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+#found { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.find { margin-left: auto; background: var(--paper); border: 1px solid var(--line); padding: .6rem .9rem; border-radius: 12px; flex-wrap: nowrap; color: var(--muted); }
+.find input { width: 14rem; min-width: 0; color: var(--ink); background: transparent; border: 0; font: inherit; outline: none; }
+.find input::placeholder { color: var(--muted); }
+.find:focus-within { outline: 2px solid var(--accent); }
+.empty { padding: 2rem; background: var(--wash); border-radius: 14px; text-align: center; }
+@media(max-width: 945px) {
+  .find { order: -2; margin-left: 0; flex: 1; min-width: 0; }
+  .find input { width: 100%; }
+  #found { order: -1; }
+  .topics { width: 100%; gap: .4rem; }
+  .topics button { font-size: .83rem; padding: .6rem .72rem; }
+}
+@media print { .filters { display: none } }
