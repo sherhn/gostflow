@@ -32,6 +32,14 @@
     <h2>Как читать схему</h2>
     <ol><li>Установите P = 1 и i = 1. Если начать с нуля, все последующие произведения будут нулевыми.</li><li>При i ≤ N умножьте P на i и только после этого увеличьте i на единицу.</li><li>Вернитесь к проверке. Когда i &gt; N, выведите P.</li></ol>
     <aside><strong>Проверка вручную</strong><p>При N = 5 значения P после умножений равны 1, 2, 6, 24 и 120. После пятого шага i = 6, поэтому цикл заканчивается.</p></aside>
+    <div hidden class="practice" data-practice="factorial">
+      <h2>Проверьте на своих числах</h2>
+      <p>Введите целые числа от 0 до 18. Шаги обновятся сразу.</p>
+      <div class="io"><label>N <input type="number" min="0" max="18" value="5" required autocomplete="off"></label><button type="button">Сбросить</button></div>
+      <output aria-live="polite"></output>
+      <ol></ol>
+    </div>
+    <script defer src="/examples/practice.js"></script>
     <h2>Код на Python</h2>
     <pre><code>n = int(input())
 p, i = 1, 1

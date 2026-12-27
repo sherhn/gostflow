@@ -76,3 +76,12 @@ pre { background: #102b29; color: #bffce0; font-size: .96rem; border-radius: 14p
   figure { position: static; break-inside: avoid }
   pre { background: white; color: black }
 }
+.practice { margin: 1.8rem 0; padding: 1.15rem; border-radius: 14px; background: var(--paper); border: 1px solid var(--line) }
+.practice h2 { margin-top: 0; font-size: 1.25rem }
+.practice p { font-size: .9rem }
+.practice .io { margin: 1rem 0; gap: .75rem }
+.practice input { background: var(--wash); color: inherit; border: 1px solid var(--line); padding: .55rem; width: 6rem; font-size: 1rem; border-radius: 8px }
+.practice button { color: var(--accent); font: inherit; background: none; border: none; cursor: pointer; text-decoration: underline }
+.practice output { display: block; font-weight: bold; color: var(--accent); overflow-wrap: anywhere }
+.practice ol { font: .9rem/1.5 monospace; margin-bottom: 0 }
+.practice ol:empty { display: none }

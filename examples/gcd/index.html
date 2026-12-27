@@ -32,6 +32,14 @@
     <h2>Как читать схему</h2>
     <ol><li>Проверьте b ≠ 0 до вычисления остатка, чтобы исключить деление на ноль.</li><li>Вычислите r ← a mod b. Затем перенесите b в a, а сохранённый остаток r в b.</li><li>Повторяйте проверку. Остаток меньше прежнего делителя, поэтому b в итоге станет нулём. Ответ окажется в a.</li></ol>
     <aside><strong>Проверка вручную</strong><p>Пары (a, b) меняются так: (48, 18) → (18, 12) → (12, 6) → (6, 0). Последний ненулевой делитель равен 6.</p></aside>
+    <div hidden class="practice" data-practice="gcd">
+      <h2>Проверьте на своих числах</h2>
+      <p>Введите целые числа от 0 до 9999. Шаги обновятся сразу.</p>
+      <div class="io"><label>a <input type="number" min="0" max="9999" value="48" required autocomplete="off"></label><label>b <input type="number" min="0" max="9999" value="18" required autocomplete="off"></label><button type="button">Сбросить</button></div>
+      <output aria-live="polite"></output>
+      <ol></ol>
+    </div>
+    <script defer src="/examples/practice.js"></script>
     <h2>Код на Python</h2>
     <pre><code>a, b = map(int, input().split())
 while b != 0:

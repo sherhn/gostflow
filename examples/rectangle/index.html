@@ -32,6 +32,14 @@
     <h2>Как читать схему</h2>
     <ol><li>В параллелограмме запишите ввод двух сторон a и b.</li><li>В прямоугольнике перемножьте стороны и присвойте результат S. Стрелка ← означает присваивание.</li><li>Выведите S в квадратных единицах. Соедините блок вывода с концом алгоритма.</li></ol>
     <aside><strong>Проверка вручную</strong><p>Для сторон 3 см и 8 см получим S = 3 × 8 = 24 см². Если поменять стороны местами, ответ останется тем же.</p></aside>
+    <div hidden class="practice" data-practice="rectangle">
+      <h2>Проверьте на своих числах</h2>
+      <p>Введите целые числа от 1 до 999. Шаги обновятся сразу.</p>
+      <div class="io"><label>a <input type="number" min="1" max="999" value="3" required autocomplete="off"></label><label>b <input type="number" min="1" max="999" value="8" required autocomplete="off"></label><button type="button">Сбросить</button></div>
+      <output aria-live="polite"></output>
+      <ol></ol>
+    </div>
+    <script defer src="/examples/practice.js"></script>
     <h2>Код на Python</h2>
     <pre><code>a, b = map(float, input().split())
 s = a * b

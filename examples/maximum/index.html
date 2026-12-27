@@ -32,6 +32,14 @@
     <h2>Как читать схему</h2>
     <ol><li>Введите оба числа и проверьте a ≥ b.</li><li>По ветви «Да» присвойте M значение a. По ветви «Нет» присвойте M значение b.</li><li>Обе ветви ведут к выводу M. За один запуск выполняется только одно присваивание.</li></ol>
     <aside><strong>Проверка вручную</strong><p>Для 4 и 9 проверка 4 ≥ 9 ложна. Идём вправо по ветви «Нет» и выводим 9. Для 7 и 7 идём влево и получаем 7.</p></aside>
+    <div hidden class="practice" data-practice="maximum">
+      <h2>Проверьте на своих числах</h2>
+      <p>Введите целые числа от -999 до 999. Шаги обновятся сразу.</p>
+      <div class="io"><label>a <input type="number" min="-999" max="999" value="4" required autocomplete="off"></label><label>b <input type="number" min="-999" max="999" value="9" required autocomplete="off"></label><button type="button">Сбросить</button></div>
+      <output aria-live="polite"></output>
+      <ol></ol>
+    </div>
+    <script defer src="/examples/practice.js"></script>
     <h2>Код на Python</h2>
     <pre><code>a, b = map(int, input().split())
 if a &gt;= b:

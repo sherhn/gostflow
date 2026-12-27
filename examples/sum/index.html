@@ -32,6 +32,14 @@
     <h2>Как читать схему</h2>
     <ol><li>Начните с S = 0 и i = 1. В S хранится сумма уже обработанных чисел.</li><li>Пока i ≤ N, прибавляйте i к S и увеличивайте i на единицу. Обратная стрелка ведёт к условию.</li><li>Когда i станет больше N, перейдите по ветви «Нет» к выводу S.</li></ol>
     <aside><strong>Проверка вручную</strong><p>При N = 4 сумма меняется так: 0 → 1 → 3 → 6 → 10. При i = 5 условие ложно. Проверка по формуле N × (N + 1) / 2 тоже даёт 10.</p></aside>
+    <div hidden class="practice" data-practice="sum">
+      <h2>Проверьте на своих числах</h2>
+      <p>Введите целые числа от 0 до 30. Шаги обновятся сразу.</p>
+      <div class="io"><label>N <input type="number" min="0" max="30" value="4" required autocomplete="off"></label><button type="button">Сбросить</button></div>
+      <output aria-live="polite"></output>
+      <ol></ol>
+    </div>
+    <script defer src="/examples/practice.js"></script>
     <h2>Код на Python</h2>
     <pre><code>n = int(input())
 s, i = 0, 1
