@@ -5215,6 +5215,7 @@ function renderSheetTabs() {
 
     const tab = document.createElement('div');
     tab.dataset.sheetId = sheet.id;
+    if (isActive) tab.setAttribute('aria-current', 'page');
     tab.title = 'Двойной клик – переименовать';
     tab.style.cssText = `
       position: relative;
@@ -5280,6 +5281,9 @@ function renderSheetTabs() {
 
     container.appendChild(tab);
   });
+
+  const current = container.querySelector('[aria-current="page"]');
+  if (current) current.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 
   // Style the + button to match inactive tabs
   const addBtn = document.getElementById('btnAddSheet');

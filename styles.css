@@ -1250,3 +1250,17 @@ html:not(.dark) #statusBar > div:not(#sheetsStrip), html:not(.dark) #propsEmpty 
 #importModal button:disabled { opacity: .5; cursor: default; }
 
 .palette-item:focus-visible, .learn a:focus-visible, #propsEmpty :focus-visible { outline: 2px solid #009d79; outline-offset: 2px; }
+
+@media (max-width: 768px) {
+  #statusBar { display: flex !important; height: 36px !important; }
+  #statusBar > :not(#sheetsStrip) { display: none; }
+  #sheetsStrip { position: static !important; width: 100%; height: 100% !important; }
+  #sheetTabsContainer { min-width: 0; touch-action: pan-x; }
+  #sheetTabsContainer > div { height: 34px !important; font-size: 12px !important; }
+  #sheetTabsContainer span:first-child { max-width: 50vw; overflow: hidden; text-overflow: ellipsis; }
+  #sheetTabsContainer span + span { padding: 5px 8px !important; opacity: .8 !important; font-size: 18px !important; }
+  #btnAddSheet { width: 38px !important; height: 34px !important; font-size: 18px !important; }
+  #mobileFabs { bottom: 44px; }
+  #minimap { left: 8px !important; right: auto !important; }
+}
+@media (max-width: 480px), (max-height: 480px) { #minimap { display: none; } }
