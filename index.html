@@ -81,8 +81,8 @@
   <div id="headerButtons" class="flex items-center gap-2 flex-wrap">
     <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnUndo" title="Ctrl+Z">↩ Отмена</button>
     <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnRedo" title="Ctrl+Y">↪ Повтор</button>
-    <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnZoomIn">＋</button>
-    <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnZoomOut">－</button>
+    <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnZoomIn" title="Приблизить">＋</button>
+    <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnZoomOut" title="Отдалить">－</button>
     <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnFit">⊡ Вписать</button>
     <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnExportSVG">↓ SVG</button>
     <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnExportPNG">↓ PNG</button>
@@ -558,7 +558,7 @@
   <div class="flex items-center gap-5 px-4 font-mono text-[10px] dark:text-gray-500 text-gray-400">
     <div>Узлы: <span class="text-accent" id="statNodes">0</span></div>
     <div>Связи: <span class="text-accent" id="statEdges">0</span></div>
-    <div>Масштаб: <span class="text-accent" id="statZoom">100</span>%</div>
+    <button id="zoomReset" class="cursor-pointer" title="Вернуть масштаб 100%">Масштаб: <span class="text-accent" id="statZoom">100</span>%</button>
     <div id="statMode">Режим: <span class="text-accent">просмотр</span></div>
   </div>
   <div class="ml-auto px-4 font-mono text-[10px] dark:text-gray-500 text-gray-400">
@@ -802,15 +802,13 @@ document.getElementById('nodePalette').addEventListener('click', (e) => {
         e.touches[0].clientX - e.touches[1].clientX,
         e.touches[0].clientY - e.touches[1].clientY
       );
-      if (lastDist !== null) {
-        const delta = dist - lastDist;
-        // Only fire zoom every 8px change to avoid rapid firing
-        if (Math.abs(delta) > 8) {
-          if (delta > 0) document.getElementById('btnZoomIn').click();
-          else document.getElementById('btnZoomOut').click();
-          lastDist = dist;
-        }
+      if (lastDist > 0 && dist > 0) {
+        const rect = cw.getBoundingClientRect();
+        const x = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+        const y = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+        zoomAt(window.zoom * dist / lastDist, x, y);
       }
+      lastDist = dist;
       e.preventDefault();
       return;
     }
@@ -4426,10 +4424,7 @@ canvasWrap.addEventListener('wheel', e => {
   const factor = e.deltaY < 0 ? 1.1 : 0.9;
   const rect = svg.getBoundingClientRect();
   const mx = e.clientX - rect.left, my = e.clientY - rect.top;
-  pan.x = mx - (mx - pan.x)*factor;
-  pan.y = my - (my - pan.y)*factor;
-  zoom = Math.max(0.2, Math.min(4, zoom * factor));
-  applyTransform(); updateStatus(); updateMinimap();
+  zoomAt(zoom * factor, mx, my);
 }, { passive: false });
 
 // ============================================================
@@ -4819,14 +4814,17 @@ function setEdgeStyle(style) {
 }
 document.getElementById('btnRedo').addEventListener('click', redo);
 
-document.getElementById('btnZoomIn').addEventListener('click', () => {
-  zoom = Math.min(4, zoom * 1.2);
+function zoomAt(requested, x = svg.clientWidth / 2, y = svg.clientHeight / 2) {
+  const next = Math.max(0.2, Math.min(4, requested));
+  const ratio = next / zoom;
+  pan.x = x - (x - pan.x) * ratio;
+  pan.y = y - (y - pan.y) * ratio;
+  zoom = next;
   applyTransform(); updateStatus(); updateMinimap();
-});
-document.getElementById('btnZoomOut').addEventListener('click', () => {
-  zoom = Math.max(0.2, zoom / 1.2);
-  applyTransform(); updateStatus(); updateMinimap();
-});
+}
+document.getElementById('btnZoomIn').addEventListener('click', () => zoomAt(zoom * 1.2));
+document.getElementById('btnZoomOut').addEventListener('click', () => zoomAt(zoom / 1.2));
+document.getElementById('zoomReset').addEventListener('click', () => zoomAt(1));
 document.getElementById('btnFit').addEventListener('click', () => {
   if (!nodes.length) return;
   const xs = nodes.map(n => [n.x, n.x+n.w]).flat();
