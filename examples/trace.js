@@ -66,6 +66,7 @@ function traceAlgorithm(key, values, target) {
 
 (() => {
   const panel = document.querySelector('[data-trace]');
+  if (!panel) return;
   const key = panel.dataset.trace;
   const pick = selector => panel.querySelector(selector);
   const input = pick('[name=values]');

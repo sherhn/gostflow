@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Линейный и двоичный поиск в массиве — сравнение по шагам | ГОСТФлоу</title>
+  <meta name="description" content="Чем отличается линейный поиск от бинарного? Сравните проверенные элементы на одном массиве, разберите сложность O(n) и O(log n) и откройте обе блок-схемы.">
+  <link rel="canonical" href="https://gostflow.sherhn.space/examples/search-comparison/">
+  <link rel="icon" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/examples/library.css">
+  <link rel="stylesheet" href="compare.css">
+  <script defer src="../trace.js"></script>
+  <script defer src="compare.js"></script>
+</head>
+<body>
+<header><nav><a class="brand" href="/">ГОСТ<span>Флоу</span></a>
+  <a href="/examples/">Примеры</a><a href="/">Редактор →</a></nav></header>
+<main>
+  <section class="intro">
+    <a class="tag" href="/examples/">← Все примеры</a>
+    <h1>Линейный и двоичный поиск</h1>
+    <p>Один массив, два способа найти число. Линейный поиск идёт слева направо, а двоичный каждый раз проверяет середину оставшегося отрезка.</p>
+  </section>
+  <section class="compare" aria-label="Сравнить по шагам" hidden>
+    <div class="choices" role="group" aria-label="Искомое число">
+      <strong>Найдём число</strong>
+      <button data-target="2">2 · в начале</button>
+      <button data-target="11">11 · в середине</button>
+      <button data-target="29">29 · в конце</button>
+      <button data-target="16">16 · отсутствует</button>
+    </div>
+    <div class="race" aria-live="polite">
+      <section id="linear-search">
+        <h2>Линейный <span></span></h2>
+        <div class="values"></div>
+        <p></p>
+      </section>
+      <section id="binary-search">
+        <h2>Двоичный <span></span></h2>
+        <div class="values"></div>
+        <p></p>
+      </section>
+    </div>
+    <div class="walk">
+      <button class="back">← Назад</button>
+      <input type="range" min="1" value="1" aria-label="Шаг поиска">
+      <output></output>
+      <button class="advance">Далее →</button>
+    </div>
+    <p class="verdict" aria-live="polite"></p>
+  </section>
+  <section class="notes">
+    <h2>Почему число проверок отличается?</h2>
+    <p>Возьмём массив [2, 4, 5, 8, 11, 13, 17, 23, 29]. Чтобы найти 29, линейный поиск посмотрит на все девять элементов. Двоичному хватит четырёх — 11, 17, 23 и 29. Для числа 2 быстрее окажется линейный поиск. Он попадёт в цель с первой попытки.</p>
+    <p>За одну проверку считаем обращение к одному элементу массива. Сравнение значений и изменение индекса отдельно не считаем. В обеих схемах индексы начинаются с нуля. Когда совпадений нет, результат равен −1.</p>
+    <h2>Какой алгоритм выбрать?</h2>
+    <h3>Линейный поиск · O(n)</h3>
+    <p>Подходит для разового поиска в неупорядоченном списке. В худшем случае придётся проверить все n элементов. При повторах наша схема возвращает первое совпадение.</p>
+    <a href="../linear-search/">Блок-схема линейного поиска и код →</a>
+    <h3>Двоичный поиск · O(log n)</h3>
+    <p>Подходит для повторных запросов к уже отсортированному массиву. После каждого несовпадения остаётся не больше половины кандидатов. При повторах можно получить любое совпадение.</p>
+    <a href="../binary-search/">Блок-схема двоичного поиска и код →</a>
+    <h3>Стоит ли сначала сортировать?</h3>
+    <p>При одном запросе затраты на сортировку могут превысить выигрыш от поиска. Кроме того, после перестановки элементов изменятся их индексы. Если нужен исходный индекс, сохраните его вместе со значением.</p>
+    <a href="../bubble-sort/">Посмотреть обмены при сортировке пузырьком →</a>
+  </section>
+</main>
+<footer><a href="/examples/">Все блок-схемы</a><a href="/">Создать свою схему →</a></footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+.intro, .notes { max-width: 52rem; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); }
+.compare { background: var(--paper); border: 1px solid var(--line); padding: clamp(1rem, 3vw, 2rem); border-radius: 20px; }
+.choices, .walk, .race h2 { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.choices strong { margin-right: .4rem; }
+button { font: 600 .94rem system-ui; padding: .8rem 1rem; color: var(--ink); background: var(--wash); border: none; border-radius: 10px; cursor: pointer; }
+button:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+button[aria-pressed=true], .advance { color: white; background: #006c55; }
+button:disabled { opacity: .46; cursor: default; }
+.race { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin: 1.5rem 0; }
+.race section { --tone: #006c55; background: #effaf6; border-radius: 14px; padding: 1.2rem; color: #162e2c; }
+#binary-search { --tone: #583f8f; background: #f5f2ff; }
+.race h2 { justify-content: space-between; margin: 0 0 1.2rem; font-size: 1.3rem; }
+.race h2 span { color: var(--tone); font-size: .92rem; font-weight: 600; letter-spacing: 0; }
+.values { display: grid; grid-template-columns: repeat(9, 1fr); gap: .32rem; }
+.values span { padding: .8rem 0; border-radius: 7px; background: white; font: bold 1.1rem monospace; text-align: center; border: 1px solid #142b2e20; }
+.values .examined { background: var(--tone); color: white; outline: 2px solid var(--tone); outline-offset: 1px; }
+.values .excluded { opacity: .44; }
+.race p { color: var(--tone); margin-top: 1rem; font-size: .94rem; min-height: 3.2em; }
+.walk input { accent-color: var(--accent); flex: 1; cursor: pointer; margin: 0 .8rem; }
+.walk output { font: 600 1rem monospace; min-width: 4rem; }
+.verdict { font-size: .92rem; margin-top: 1.2rem; }
+.notes h2 { margin-top: 2.4rem; }
+.notes p { margin-bottom: .75rem; }
+@media (max-width: 880px) {
+  .race { grid-template-columns: 1fr; gap: .75rem; margin: 1rem 0; }
+  .race section { padding: .9rem; }
+  .values { gap: .2rem; }
+  .values span { font-size: .94rem; padding: .56rem 0; }
+  .race h2 { margin-bottom: .7rem; font-size: 1.1rem; }
+  .race p { margin-top: .75rem; }
+  .choices strong { width: 100%; }
+  button { font-size: .85rem; padding: .75rem .6rem; }
+  .walk input { flex-basis: 100%; margin: 0 0 .7rem; order: -1; }
+  .walk { justify-content: space-between; }
+  .walk output { text-align: center; }
+}
