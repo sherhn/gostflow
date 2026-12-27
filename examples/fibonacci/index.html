@@ -32,6 +32,14 @@
     <h2>Как читать схему</h2>
     <ol><li>В начале a = 0, b = 1. Счётчик i показывает индекс числа, которое сейчас хранится в a.</li><li>Пока i &lt; N, вычислите t = a + b. Сдвиньте пару на один шаг: перенесите b в a, затем t в b. Увеличьте i на единицу.</li><li>Когда счётчик дойдёт до N, выведите a. В b уже находится следующее число ряда.</li></ol>
     <aside><strong>Проверка вручную</strong><p>Для N = 6 пары меняются так: (0, 1) → (1, 1) → (1, 2) → (2, 3) → (3, 5) → (5, 8) → (8, 13). Шесть переходов дают ответ 8.</p></aside>
+    <div hidden class="practice" data-practice="fibonacci">
+      <h2>Проверьте на своём числе</h2>
+      <p>Введите целое N от 0 до 30.</p>
+      <div class="io"><label>N <input type="number" min="0" max="30" value="6" required autocomplete="off"></label><button type="button">Сбросить</button></div>
+      <output aria-live="polite"></output>
+      <ol></ol>
+    </div>
+    <script defer src="/examples/practice.js"></script>
     <h2>Код на Python</h2>
     <pre><code>n = int(input())
 a, b, i = 0, 1, 0

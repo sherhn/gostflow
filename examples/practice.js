@@ -20,6 +20,18 @@
     };
     let value;
     switch (panel.dataset.practice) {
+      case 'fibonacci': {
+        let a = 0, b = 1;
+        for (let i = 0; i < n; i++) {
+          const t = a + b;
+          step(`F(${i + 1}) = ${b}. Новая пара: (${b}, ${t})`);
+          a = b;
+          b = t;
+        }
+        if (!n) step('Начальная пара (0, 1). Переходов нет.');
+        value = a;
+        break;
+      }
       case 'rectangle':
         value = n * m;
         step('S = ' + n + ' × ' + m + ' = ' + value);
