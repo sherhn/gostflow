@@ -3,79 +3,247 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Примеры блок-схем алгоритмов с решениями и кодом Python — ГОСТФлоу</title>
-  <meta name="description" content="Готовые блок-схемы с условиями и циклами. Разберите шаги, проверьте код на Python и измените пример онлайн без регистрации.">
+  <title>Примеры блок-схем с решениями на Python и C++ — ГОСТФлоу</title>
+  <meta name="description" content="11 редактируемых блок-схем алгоритмов с пошаговыми тренажёрами. Циклы, условия, массивы, поиск и сортировка. Скачивайте SVG или изменяйте схему в редакторе.">
   <link rel="canonical" href="https://gostflow.sherhn.space/examples/">
   <link rel="icon" href="/images/favicon.svg">
   <link rel="stylesheet" href="/examples/library.css">
-  <meta property="og:title" content="Примеры блок-схем алгоритмов с решениями и кодом Python">
-  <meta property="og:description" content="Готовые блок-схемы с условиями и циклами. Разберите шаги, проверьте код на Python и измените пример онлайн без регистрации.">
+  <meta property="og:title" content="Примеры блок-схем с решениями на Python и C++">
+  <meta property="og:description" content="11 редактируемых блок-схем алгоритмов с пошаговыми тренажёрами. Циклы, условия, массивы, поиск и сортировка. Скачивайте SVG или изменяйте схему в редакторе.">
   <meta property="og:url" content="https://gostflow.sherhn.space/examples/">
   <meta property="og:image" content="https://gostflow.sherhn.space/og-image.png">
-  <meta property="og:type" content="article">
+  <meta property="og:type" content="website">
 </head>
-<body>
+<body class="library">
 <header><nav><a class="brand" href="/">ГОСТ<span>Флоу</span></a>
   <a href="/examples/">Примеры</a><a href="/">Редактор →</a></nav></header>
-<main>
+<main class="catalog">
 <section class="intro">
-  <div class="tag">ГОСТ 19.701-90 &nbsp; / &nbsp; Практикум</div>
+  <div class="tag">Практикум по алгоритмам</div>
   <h1>Примеры блок-схем</h1>
-  <p>Выберите задачу, разберите алгоритм по шагам и откройте готовую схему в редакторе. Любой пример можно изменить и скачать без регистрации.</p>
+  <p>Пройдите алгоритм по шагам, сравните код на Python и C++ или откройте готовую схему в редакторе.</p>
+  <a class="reference" href="/examples/symbols/">
+    <svg viewBox="0 0 170 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+      <rect x="2" y="12" width="40" height="22" rx="11"/><path d="M42 23h21m-5-5 5 5-5 5M85 5l22 18-22 18-22-18Z M107 23h21m-5-5 5 5-5 5"/><rect x="129" y="9" width="39" height="28"/>
+    </svg>
+    <span>Обозначения по ГОСТ →</span>
+  </a>
 </section>
 <div class="cards">
-  <article>
-    <a class="preview" href="/examples/rectangle/" aria-label="Разбор задачи «Площадь прямоугольника»"><img src="/examples/rectangle/diagram.svg" alt=""></a>
+  <article data-kind="basic" data-keywords="геометрия умножение ввод вывод последовательно линейная площадь">
+    <a class="preview" href="/examples/rectangle/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 332 116" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M79 58H110m-6 -4 6 4-6 4 M222 58H253m-6 -4 6 4-6 4"/>
+          <g fill="var(--start)"><rect x="3" y="38" width="76" height="40" rx="20"/><rect x="253" y="38" width="76" height="40" rx="20"/></g>
+          <g fill="var(--mid)"><rect x="110" y="29" width="112" height="58" rx="3"/></g>
+        </g>
+        <g text-anchor="middle" fill="currentColor" font-size="15" font-weight="600">
+          <text x="41" y="63">a, b</text><text x="166" y="63">S = a × b</text><text x="291" y="63">S</text>
+        </g>
+      </svg></a>
     <div class="cardbody">
-      <div class="tag">01 &nbsp; / &nbsp; Линейный алгоритм</div>
+      <div class="tag">Линейный алгоритм</div>
       <h2><a href="/examples/rectangle/">Площадь прямоугольника</a></h2>
-      <p>Как показать ввод, вычисление и вывод на одной схеме. Найдём площадь прямоугольника по длинам двух сторон.</p>
-      <div class="actions"><a href="/examples/rectangle/">Разобрать →</a><a href="/?example=rectangle">В редактор →</a></div>
+      <p>Ввод двух сторон, вычисление площади и вывод ответа.</p>
+      <div class="actions"><a href="/examples/rectangle/">Разбор и код</a><a href="/?example=rectangle">В редактор →</a></div>
     </div>
   </article>
-  <article>
-    <a class="preview" href="/examples/maximum/" aria-label="Разбор задачи «Максимум двух чисел»"><img src="/examples/maximum/diagram.svg" alt=""></a>
+  <article data-kind="basic" data-keywords="if else условие сравнение большее ветвление">
+    <a class="preview" href="/examples/maximum/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 332 116" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M79 58H102m-6 -4 6 4-6 4 M230 58H253m-6 -4 6 4-6 4"/>
+          <g fill="var(--start)"><rect x="3" y="38" width="76" height="40" rx="20"/><rect x="253" y="38" width="76" height="40" rx="20"/></g>
+          <g fill="var(--mid)"><path d="M166 13 230 58 166 103 102 58Z"/></g>
+        </g>
+        <g text-anchor="middle" fill="currentColor" font-size="15" font-weight="600">
+          <text x="41" y="63">a, b</text><text x="166" y="63">a ≥ b?</text><text x="291" y="63">M</text>
+        </g>
+      </svg></a>
     <div class="cardbody">
-      <div class="tag">02 &nbsp; / &nbsp; Ветвление</div>
+      <div class="tag">Ветвление</div>
       <h2><a href="/examples/maximum/">Максимум двух чисел</a></h2>
-      <p>Как построить развилку «Да / Нет» и свести две ветви к одному выводу. Разберём и случай равных чисел.</p>
-      <div class="actions"><a href="/examples/maximum/">Разобрать →</a><a href="/?example=maximum">В редактор →</a></div>
+      <p>Две ветви условия и общий вывод. Что произойдёт при равных числах?</p>
+      <div class="actions"><a href="/examples/maximum/">Разбор и код</a><a href="/?example=maximum">В редактор →</a></div>
     </div>
   </article>
-  <article>
-    <a class="preview" href="/examples/sum/" aria-label="Разбор задачи «Сумма от 1 до N»"><img src="/examples/sum/diagram.svg" alt=""></a>
+  <article data-kind="loops" data-keywords="while счетчик сложение сумма чисел цикл">
+    <a class="preview" href="/examples/sum/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 332 116" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M79 58H102m-6 -4 6 4-6 4 M230 58H253m-6 -4 6 4-6 4"/>
+          <g fill="var(--start)"><rect x="3" y="38" width="76" height="40" rx="20"/><rect x="253" y="38" width="76" height="40" rx="20"/></g>
+          <g fill="var(--mid)"><path d="M166 13 230 58 166 103 102 58Z"/></g>
+        </g>
+        <g text-anchor="middle" fill="currentColor" font-size="15" font-weight="600">
+          <text x="41" y="63">i = 1</text><text x="166" y="63">i ≤ N?</text><text x="291" y="63">S + i</text>
+        </g>
+      </svg></a>
     <div class="cardbody">
-      <div class="tag">03 &nbsp; / &nbsp; Цикл с предусловием</div>
+      <div class="tag">Цикл с предусловием</div>
       <h2><a href="/examples/sum/">Сумма от 1 до N</a></h2>
-      <p>Как изобразить цикл while со счётчиком и накопителем. Проследим, как на каждом шаге меняется сумма.</p>
-      <div class="actions"><a href="/examples/sum/">Разобрать →</a><a href="/?example=sum">В редактор →</a></div>
+      <p>Цикл со счётчиком. Разберитесь, как учесть последнее слагаемое.</p>
+      <div class="actions"><a href="/examples/sum/">Разбор и код</a><a href="/?example=sum">В редактор →</a></div>
     </div>
   </article>
-  <article>
-    <a class="preview" href="/examples/factorial/" aria-label="Разбор задачи «Факториал числа»"><img src="/examples/factorial/diagram.svg" alt=""></a>
+  <article data-kind="loops" data-keywords="while произведение факториал числа">
+    <a class="preview" href="/examples/factorial/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 332 116" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M79 58H110m-6 -4 6 4-6 4 M222 58H253m-6 -4 6 4-6 4"/><path d="M166 87v14q0 7-7 7H48q-7 0-7-7V80m-4 5 4-5 4 5"/>
+          <g fill="var(--start)"><rect x="3" y="38" width="76" height="40" rx="20"/><rect x="253" y="38" width="76" height="40" rx="20"/></g>
+          <g fill="var(--mid)"><rect x="110" y="29" width="112" height="58" rx="3"/></g>
+        </g>
+        <g text-anchor="middle" fill="currentColor" font-size="15" font-weight="600">
+          <text x="41" y="63">1</text><text x="166" y="63">P × i</text><text x="291" y="63">N!</text>
+        </g>
+      </svg></a>
     <div class="cardbody">
-      <div class="tag">04 &nbsp; / &nbsp; Цикл с накоплением</div>
+      <div class="tag">Накопление</div>
       <h2><a href="/examples/factorial/">Факториал числа</a></h2>
-      <p>Как вычислить N! циклом без рекурсии. Покажем, почему произведение начинается с единицы и что происходит при N = 0.</p>
-      <div class="actions"><a href="/examples/factorial/">Разобрать →</a><a href="/?example=factorial">В редактор →</a></div>
+      <p>Вычисление N! циклом и проверка особого случая 0!.</p>
+      <div class="actions"><a href="/examples/factorial/">Разбор и код</a><a href="/?example=factorial">В редактор →</a></div>
     </div>
   </article>
-  <article>
-    <a class="preview" href="/examples/gcd/" aria-label="Разбор задачи «НОД двух чисел»"><img src="/examples/gcd/diagram.svg" alt=""></a>
+  <article data-kind="loops" data-keywords="ряд fibonacci фибоначи последовательность">
+    <a class="preview" href="/examples/fibonacci/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 332 116" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M79 58H110m-6 -4 6 4-6 4 M222 58H253m-6 -4 6 4-6 4"/><path d="M166 87v14q0 7-7 7H48q-7 0-7-7V80m-4 5 4-5 4 5"/>
+          <g fill="var(--start)"><rect x="3" y="38" width="76" height="40" rx="20"/><rect x="253" y="38" width="76" height="40" rx="20"/></g>
+          <g fill="var(--mid)"><rect x="110" y="29" width="112" height="58" rx="3"/></g>
+        </g>
+        <g text-anchor="middle" fill="currentColor" font-size="15" font-weight="600">
+          <text x="41" y="63">0, 1</text><text x="166" y="63">a + b</text><text x="291" y="63">1, 1</text>
+        </g>
+      </svg></a>
     <div class="cardbody">
-      <div class="tag">05 &nbsp; / &nbsp; Алгоритм Евклида</div>
+      <div class="tag">Последовательность</div>
+      <h2><a href="/examples/fibonacci/">Числа Фибоначчи</a></h2>
+      <p>Найдите член ряда, сохраняя только два соседних значения.</p>
+      <div class="actions"><a href="/examples/fibonacci/">Разбор и код</a><a href="/?example=fibonacci">В редактор →</a></div>
+    </div>
+  </article>
+  <article data-kind="loops" data-keywords="while gcd наибольший общий делитель деление остаток">
+    <a class="preview" href="/examples/gcd/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 332 116" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M79 58H110m-6 -4 6 4-6 4 M222 58H253m-6 -4 6 4-6 4"/><path d="M166 87v14q0 7-7 7H48q-7 0-7-7V80m-4 5 4-5 4 5"/>
+          <g fill="var(--start)"><rect x="3" y="38" width="76" height="40" rx="20"/><rect x="253" y="38" width="76" height="40" rx="20"/></g>
+          <g fill="var(--mid)"><rect x="110" y="29" width="112" height="58" rx="3"/></g>
+        </g>
+        <g text-anchor="middle" fill="currentColor" font-size="15" font-weight="600">
+          <text x="41" y="63">48, 18</text><text x="166" y="63">a mod b</text><text x="291" y="63">12</text>
+        </g>
+      </svg></a>
+    <div class="cardbody">
+      <div class="tag">Алгоритм Евклида</div>
       <h2><a href="/examples/gcd/">НОД двух чисел</a></h2>
-      <p>Как найти наибольший общий делитель с помощью остатка от деления. Проследим вычисление НОД для 48 и 18.</p>
-      <div class="actions"><a href="/examples/gcd/">Разобрать →</a><a href="/?example=gcd">В редактор →</a></div>
+      <p>Алгоритм Евклида с остатком от деления и проверкой выхода.</p>
+      <div class="actions"><a href="/examples/gcd/">Разбор и код</a><a href="/?example=gcd">В редактор →</a></div>
     </div>
   </article>
-  <article>
-    <a class="preview key-preview" href="/examples/symbols/" aria-label="Обозначения блок-схем"><svg viewBox="0 0 140 88" aria-hidden="true"><g fill="white" stroke="currentColor" stroke-width="1.8"><rect x="10" y="24" width="120" height="40" rx="20"/></g><text x="70" y="49" text-anchor="middle" fill="currentColor" font-size="14" font-family="serif">Начало</text></svg><svg viewBox="0 0 140 88" aria-hidden="true"><g fill="white" stroke="currentColor" stroke-width="1.8"><path d="M30 4 H130 L110 84 H10 Z"/></g><text x="70" y="49" text-anchor="middle" fill="currentColor" font-size="14" font-family="serif">Ввод N</text></svg><svg viewBox="0 0 140 88" aria-hidden="true"><g fill="white" stroke="currentColor" stroke-width="1.8"><rect x="10" y="4" width="120" height="80"/></g><text x="70" y="49" text-anchor="middle" fill="currentColor" font-size="14" font-family="serif">S ← S + i</text></svg><svg viewBox="0 0 140 88" aria-hidden="true"><g fill="white" stroke="currentColor" stroke-width="1.8"><path d="M70 4 L130 44 L70 84 L10 44 Z"/></g><text x="70" y="49" text-anchor="middle" fill="currentColor" font-size="14" font-family="serif">i ≤ N?</text></svg></a>
+  <article data-kind="arrays" data-keywords="сумма элементов массива одномерный сложение">
+    <a class="preview" href="/examples/array-sum/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 332 116" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M79 58H110m-6 -4 6 4-6 4 M222 58H253m-6 -4 6 4-6 4"/>
+          <g fill="var(--start)"><rect x="3" y="38" width="76" height="40" rx="20"/><rect x="253" y="38" width="76" height="40" rx="20"/></g>
+          <g fill="var(--mid)"><rect x="110" y="29" width="112" height="58" rx="3"/></g>
+        </g>
+        <g text-anchor="middle" fill="currentColor" font-size="15" font-weight="600">
+          <text x="41" y="63">A[i]</text><text x="166" y="63">S + A[i]</text><text x="291" y="63">S</text>
+        </g>
+      </svg></a>
     <div class="cardbody">
-      <div class="tag">Справочник &nbsp; / &nbsp; 8 символов</div>
+      <div class="tag">Обход массива</div>
+      <h2><a href="/examples/array-sum/">Сумма массива</a></h2>
+      <p>Пройдите по индексам и прибавьте каждое число, включая отрицательные.</p>
+      <div class="actions"><a href="/examples/array-sum/">Разбор и код</a><a href="/?example=array-sum">В редактор →</a></div>
+    </div>
+  </article>
+  <article data-kind="arrays" data-keywords="максимальный элемент массива наибольшее одномерный">
+    <a class="preview" href="/examples/array-max/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 332 116" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M79 58H102m-6 -4 6 4-6 4 M230 58H253m-6 -4 6 4-6 4"/>
+          <g fill="var(--start)"><rect x="3" y="38" width="76" height="40" rx="20"/><rect x="253" y="38" width="76" height="40" rx="20"/></g>
+          <g fill="var(--mid)"><path d="M166 13 230 58 166 103 102 58Z"/></g>
+        </g>
+        <g text-anchor="middle" fill="currentColor" font-size="15" font-weight="600">
+          <text x="41" y="63">M</text><text x="166" y="63">A[i] &gt; M?</text><text x="291" y="63">A[i]</text>
+        </g>
+      </svg></a>
+    <div class="cardbody">
+      <div class="tag">Сравнение</div>
+      <h2><a href="/examples/array-max/">Максимум массива</a></h2>
+      <p>Найдите наибольшее число за один проход без сортировки.</p>
+      <div class="actions"><a href="/examples/array-max/">Разбор и код</a><a href="/?example=array-max">В редактор →</a></div>
+    </div>
+  </article>
+  <article data-kind="arrays" data-keywords="сортировка массива пузырьковая bubble sort сортировки вложенные циклы">
+    <a class="preview" href="/examples/bubble-sort/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 332 116" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M79 58H102m-6 -4 6 4-6 4 M230 58H253m-6 -4 6 4-6 4"/>
+          <g fill="var(--start)"><rect x="3" y="38" width="76" height="40" rx="20"/><rect x="253" y="38" width="76" height="40" rx="20"/></g>
+          <g fill="var(--mid)"><path d="M166 13 230 58 166 103 102 58Z"/></g>
+        </g>
+        <g text-anchor="middle" fill="currentColor" font-size="15" font-weight="600">
+          <text x="41" y="63">5, 1</text><text x="166" y="63">5 &gt; 1?</text><text x="291" y="63">1, 5</text>
+        </g>
+      </svg></a>
+    <div class="cardbody">
+      <div class="tag">Сортировка</div>
+      <h2><a href="/examples/bubble-sort/">Сортировка пузырьком</a></h2>
+      <p>Наблюдайте за обменами соседних элементов во вложенных циклах.</p>
+      <div class="actions"><a href="/examples/bubble-sort/">Разбор и код</a><a href="/?example=bubble-sort">В редактор →</a></div>
+    </div>
+  </article>
+  <article data-kind="search" data-keywords="поиск в массиве последовательный index индекс">
+    <a class="preview" href="/examples/linear-search/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 332 116" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M79 58H102m-6 -4 6 4-6 4 M230 58H253m-6 -4 6 4-6 4"/>
+          <g fill="var(--start)"><rect x="3" y="38" width="76" height="40" rx="20"/><rect x="253" y="38" width="76" height="40" rx="20"/></g>
+          <g fill="var(--mid)"><path d="M166 13 230 58 166 103 102 58Z"/></g>
+        </g>
+        <g text-anchor="middle" fill="currentColor" font-size="15" font-weight="600">
+          <text x="41" y="63">i</text><text x="166" y="63">A[i] = x?</text><text x="291" y="63">p</text>
+        </g>
+      </svg></a>
+    <div class="cardbody">
+      <div class="tag">Поиск по порядку</div>
+      <h2><a href="/examples/linear-search/">Линейный поиск</a></h2>
+      <p>Как найти первое совпадение в неупорядоченном массиве.</p>
+      <div class="actions"><a href="/examples/linear-search/">Разбор и код</a><a href="/?example=linear-search">В редактор →</a></div>
+    </div>
+  </article>
+  <article data-kind="search" data-keywords="поиск массива бинарный половинное деление отсортированный">
+    <a class="preview" href="/examples/binary-search/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 332 116" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M79 58H102m-6 -4 6 4-6 4 M230 58H253m-6 -4 6 4-6 4"/>
+          <g fill="var(--start)"><rect x="3" y="38" width="76" height="40" rx="20"/><rect x="253" y="38" width="76" height="40" rx="20"/></g>
+          <g fill="var(--mid)"><path d="M166 13 230 58 166 103 102 58Z"/></g>
+        </g>
+        <g text-anchor="middle" fill="currentColor" font-size="15" font-weight="600">
+          <text x="41" y="63">L, R</text><text x="166" y="63">A[m] &lt; x?</text><text x="291" y="63">m + 1</text>
+        </g>
+      </svg></a>
+    <div class="cardbody">
+      <div class="tag">Бинарный поиск</div>
+      <h2><a href="/examples/binary-search/">Двоичный поиск</a></h2>
+      <p>Сужайте границы поиска в отсортированном массиве вдвое за шаг.</p>
+      <div class="actions"><a href="/examples/binary-search/">Разбор и код</a><a href="/?example=binary-search">В редактор →</a></div>
+    </div>
+  </article>
+  <article data-kind="basic" data-keywords="справочник обозначения условие символы гост ромб параллелограмм">
+    <a class="preview" href="/examples/symbols/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 332 116" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M79 58H102m-6 -4 6 4-6 4 M230 58H253m-6 -4 6 4-6 4"/>
+          <g fill="var(--start)"><rect x="3" y="38" width="76" height="40" rx="20"/><rect x="253" y="38" width="76" height="40" rx="20"/></g>
+          <g fill="var(--mid)"><path d="M166 13 230 58 166 103 102 58Z"/></g>
+        </g>
+        <g text-anchor="middle" fill="currentColor" font-size="15" font-weight="600">
+          <text x="41" y="63">Ввод</text><text x="166" y="63">Условие</text><text x="291" y="63">Вывод</text>
+        </g>
+      </svg></a>
+    <div class="cardbody">
+      <div class="tag">Справочник</div>
       <h2><a href="/examples/symbols/">Обозначения блок-схем</a></h2>
-      <p>Чем отличается процесс от ввода данных и где подписать ветви решения? Сравните формы на наглядных примерах.</p>
-      <div class="actions"><a href="/examples/symbols/">К справочнику →</a></div>
+      <p>Восемь символов с примерами подписей и объяснением их назначения.</p>
+      <div class="actions"><a href="/examples/symbols/">К справочнику</a></div>
     </div>
   </article>
 </div>

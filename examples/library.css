@@ -135,3 +135,26 @@ pre { background: #102b29; color: #bffce0; font-size: .96rem; border-radius: 14p
   .code-kit pre { break-inside: avoid; overflow: visible; font-size: 10pt; padding: 0; white-space: pre-wrap; }
   .code-kit h3:has(+ pre:not([hidden])) { display: block; }
 }
+
+/* The library uses short algorithm fragments. Full-size diagrams are on the lesson pages. */
+.catalog .intro { max-width: none; position: relative; padding-right: 245px; }
+.catalog .intro p { max-width: 670px; }
+.catalog h1 { font-size: clamp(2.2rem,4.7vw,3.8rem); margin-block: .7rem .9rem; }
+.reference { position: absolute; right: 0; top: 50%; transform: translateY(-42%); display: grid; gap: .9rem; justify-items: center; padding: 1.4rem; border-radius: 18px; border: 1px solid var(--line); background: var(--paper); font-size: .95rem; }
+.reference svg { width: 168px; }
+.catalog article { --surface:#e5f6ef; --stroke:#075444; --mid:#a6e9d1; --start:#f9fffd; border-radius: 17px; }
+.catalog [data-kind=loops] { --surface:#edf1ff; --stroke:#253e85; --mid:#b8caff; }
+.catalog [data-kind=arrays] { --surface:#fff2dc; --stroke:#784210; --mid:#ffd498; }
+.catalog [data-kind=search] { --surface:#f3ecfd; --stroke:#582f80; --mid:#dec4ff; }
+.catalog .preview { background: radial-gradient(#325f5420 .8px,transparent 1px) center / 14px 14px, var(--surface); color:var(--stroke); padding: 1rem 1.25rem; }
+.catalog .preview svg { width: 100%; display: block; font-family: system-ui,sans-serif; }
+.catalog h2 { font-size: 1.37rem; margin-block: .6rem .8rem; }
+.catalog .cardbody p { margin-bottom: 1.25rem; }
+.catalog .cardbody .actions { padding-top: 1rem; border-top: 1px solid var(--line); font-size: .9rem; }
+.catalog .cardbody .actions a:first-child { color:var(--ink); }
+@media(max-width:790px) {
+  .catalog .intro { padding-right: 0; padding-bottom: 1.4rem; }
+  .reference { display: inline-flex; gap: .6rem; padding: 0; margin-top: 1rem; background: transparent; border: 0; align-items: center; position: static; transform: none; }
+  .reference svg { width: 72px; }
+  .catalog .cardbody { padding: 1.15rem; }
+}
