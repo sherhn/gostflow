@@ -5126,7 +5126,13 @@ function loadExample(key) {
     maximum: 'Максимум двух чисел',
     sum: 'Сумма от 1 до N',
     factorial: 'Факториал',
-    gcd: 'Алгоритм Евклида'
+    gcd: 'Алгоритм Евклида',
+    fibonacci: 'Числа Фибоначчи',
+    'array-sum': 'Сумма массива',
+    'array-max': 'Максимум массива',
+    'linear-search': 'Линейный поиск',
+    'binary-search': 'Двоичный поиск',
+    'bubble-sort': 'Сортировка пузырьком'
   };
   if (!Object.hasOwn(name, key)) {
     loadDemo();
@@ -5143,6 +5149,92 @@ function loadExample(key) {
   function link(from, to, label = '', fromPort = 'b', toPort = 't') {
     edges.push({ id: 'e' + edgeIdCounter++, from, to, label, fromPort, toPort });
   }
+  if (['array-sum', 'array-max', 'linear-search', 'binary-search', 'bubble-sort', 'fibonacci'].includes(key)) {
+    // All arrows reference real ports so the template remains editable.
+    const add = (kind, text, row, column = 0) => block(kind, text, row * 164, 220 + column * 242);
+    const process = (text, row, col) => add('process', text, row, col);
+    const decision = (text, row, col) => add('decision', text, row, col);
+    const start = block('start', 'Начало', -108, 220);
+    const input = add('io', key === 'fibonacci' ? 'Ввод N' :
+      key.endsWith('search') ? 'Ввод A, x\nn ← длина A' : 'Ввод A\nn ← длина A', 0);
+    const finish = (text, row, col) => {
+      const out = add('io', text, row, col);
+      link(out, add('start', 'Конец', row + 1, col));
+      return out;
+    };
+    link(start, input);
+    if (key === 'linear-search') {
+      const init = process('i ← 0\np ← −1', 1);
+      const test = decision('i < n?', 2);
+      const match = decision('A[i] = x?', 3);
+      const found = process('p ← i', 3, 1);
+      const next = process('i ← i + 1', 4);
+      const out = finish('Вывод p', 4, 2);
+      link(input, init); link(init, test);
+      link(test, match, 'Да');
+      link(test, out, 'Нет', 'r');
+      link(match, found, 'Да', 'r', 'l');
+      link(match, next, 'Нет');
+      link(next, test, '', 'l', 'l');
+      link(found, out, '', 'b', 'l');
+    } else if (key === 'binary-search') {
+      const init = process('L ← 0, R ← n − 1\np ← −1', 1);
+      const test = decision('L ≤ R?', 2);
+      const middle = process('m ← ⌊(L + R) / 2⌋', 3);
+      const equal = decision('A[m] = x?', 4);
+      const found = process('p ← m', 4, 1);
+      const less = decision('A[m] < x?', 5);
+      const right = process('L ← m + 1', 6, 1);
+      const left = process('R ← m − 1', 6);
+      const join = add('connector', '', 7, 0);
+      nodes.at(-1).x += 48;
+      const out = finish('Вывод p', 5, 2);
+      link(input, init); link(init, test);
+      link(test, middle, 'Да'); link(test, out, 'Нет', 'r');
+      link(middle, equal); link(equal, found, 'Да', 'r', 'l');
+      link(found, out, '', 'b', 'l');
+      link(equal, less, 'Нет');
+      link(less, right, 'Да', 'r'); link(less, left, 'Нет');
+      link(right, join, '', 'b', 'r'); link(left, join, '', 'b', 't');
+      link(join, test, '', 'l', 'l');
+    } else if (key === 'bubble-sort') {
+      const init = process('k ← n − 1', 1);
+      const outer = decision('k > 0?', 2);
+      const zero = process('i ← 0', 3);
+      const inner = decision('i < k?', 4);
+      const compare = decision('A[i] >\nA[i + 1]?', 5);
+      const swap = process('Обмен A[i]\nи A[i + 1]', 5, 1);
+      const next = process('i ← i + 1', 6);
+      const decrease = process('k ← k − 1', 4, 1);
+      link(input, init); link(init, outer);
+      link(outer, zero, 'Да'); link(outer, finish('Вывод A', 2, -1), 'Нет', 'l', 'r');
+      link(zero, inner);
+      link(inner, decrease, 'Нет', 'r', 'l'); link(decrease, outer, '', 't', 'r');
+      link(inner, compare, 'Да');
+      link(compare, swap, 'Да', 'r', 'l'); link(compare, next, 'Нет');
+      link(swap, next, '', 'b', 'r'); link(next, inner, '', 'l', 'l');
+    } else {
+      const fib = key === 'fibonacci', max = key === 'array-max';
+      const init = process(fib ? 'a ← 0, b ← 1\ni ← 0' : max ? 'M ← A[0]\ni ← 1' : 'S ← 0\ni ← 0', 1);
+      const test = decision(fib ? 'i < N?' : 'i < n?', 2);
+      link(input, init); link(init, test);
+      link(test, finish('Вывод ' + (fib ? 'a' : max ? 'M' : 'S'), 2, 1), 'Нет', 'r', 'l');
+      if (max) {
+        const compare = decision('A[i] > M?', 3);
+        const update = process('M ← A[i]', 4, 1);
+        const next = process('i ← i + 1', 4);
+        link(test, compare, 'Да'); link(compare, update, 'Да', 'r');
+        link(compare, next, 'Нет'); link(update, next, '', 'l', 'r');
+        link(next, test, '', 'l', 'l');
+      } else {
+        const body = process(fib ? 't ← a + b\na ← b, b ← t\ni ← i + 1' : 'S ← S + A[i]\ni ← i + 1', 3);
+        link(test, body, 'Да'); link(body, test, '', 'l', 'l');
+      }
+    }
+    saveHistory();
+    return name[key];
+  }
+
   const start = block('start', 'Начало', 0);
   const input = block('io', key === 'rectangle' || key === 'maximum' || key === 'gcd'
     ? 'Ввод a, b' : 'Ввод N', 110);
