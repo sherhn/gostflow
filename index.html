@@ -584,10 +584,11 @@
 <div id="tooltip" class="fixed dark:bg-dark-panel bg-white dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 px-2.5 py-1 rounded-[5px] text-[11px] font-mono pointer-events-none z-[9999] hidden"></div>
 
 <!-- Import Modal -->
-<div class="fixed inset-0 bg-black/70 z-[1000] items-center justify-center hidden" id="importModal" style="display:none!important">
+<div class="fixed inset-0 bg-black/70 z-[1000] items-center justify-center hidden" id="importModal" role="dialog" aria-label="Импорт JSON" style="display:none!important">
   <div class="dark:bg-dark-panel bg-white dark:border-dark-border border-light-border border rounded-xl p-6 min-w-[360px] max-w-[90vw]">
     <h3 class="text-base font-semibold mb-4 dark:text-gray-100 text-gray-800">Импорт JSON</h3>
-    <textarea id="importText" placeholder='{"nodes":[...],"edges":[]}'
+    <p class="text-xs mb-4 dark:text-gray-200 text-gray-700">Ctrl+Enter / ⌘Enter — импорт · Esc — отмена</p>
+    <textarea id="importText" aria-label="Текст схемы в JSON" placeholder='{"nodes":[...],"edges":[]}'
       class="w-full h-48 dark:bg-dark-bg bg-light-bg dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 p-2.5 rounded-md font-mono text-[11px] resize-none outline-none focus:border-accent"></textarea>
     <div class="flex gap-2 mt-3.5 justify-end">
       <button id="btnImportCancel" class="font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent">Отмена</button>
@@ -4902,6 +4903,20 @@ document.getElementById('btnExportJSON').addEventListener('click', () => {
 document.getElementById('btnImportJSON').addEventListener('click', () => {
   document.getElementById('importModal').style.display = 'flex';
   document.getElementById('importText').value = '';
+  document.getElementById('importText').focus();
+});
+document.getElementById('importModal').addEventListener('keydown', e => {
+  e.stopPropagation();
+  if (e.isComposing) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    document.getElementById('btnImportCancel').click();
+  } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+    e.preventDefault();
+    if (!e.repeat) document.getElementById('btnImportApply').click();
+  } else if ((e.ctrlKey || e.metaKey) && e.code === 'KeyS') {
+    e.preventDefault();
+  }
 });
 document.getElementById('btnImportCancel').addEventListener('click', () => {
   document.getElementById('importModal').style.display = 'none';
