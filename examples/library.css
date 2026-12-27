@@ -184,3 +184,16 @@ pre { background: #102b29; color: #bffce0; font-size: .96rem; border-radius: 14p
   .kit-link { display: none; }
   .code-kit h3:has(+ pre:not([hidden])) { display: block !important; }
 }
+
+.position, .neighbors { display: flex; align-items: center; gap: 1rem; }
+.position { color: var(--muted); font-size: .9rem; }
+.position progress { flex: 1; min-width: 0; height: .6rem; accent-color: var(--accent); }
+.neighbors { margin-top: 1rem; align-items: stretch; gap: .6rem; }
+.neighbors a { flex: 1; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); padding: 1rem; line-height: 1.4; }
+.neighbors a:last-child { text-align: right; }
+.neighbors small { display: block; color: var(--muted); margin-bottom: .35rem; font-weight: normal; }
+@media (max-width: 440px) {
+  .neighbors { flex-direction: column; }
+  .neighbors a { padding: .8rem; }
+}
+@media print { .next.sequence { display: none; } }
