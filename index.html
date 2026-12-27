@@ -4906,13 +4906,26 @@ document.getElementById('btnImportJSON').addEventListener('click', () => {
 document.getElementById('btnImportCancel').addEventListener('click', () => {
   document.getElementById('importModal').style.display = 'none';
 });
+// Keep counters monotonic so undoing an import cannot reuse an existing ID.
+function nextImportId(items, prefix, next) {
+  for (const {id} of items) {
+    if (typeof id !== 'string' || !id.startsWith(prefix)) continue;
+    const number = Number(id.slice(prefix.length));
+    if (Number.isSafeInteger(number) && number >= next) next = number + 1;
+  }
+  if (!Number.isSafeInteger(next)) throw new Error('Слишком большой номер элемента');
+  return next;
+}
+
 document.getElementById('btnImportApply').addEventListener('click', () => {
   try {
     const data = JSON.parse(document.getElementById('importText').value);
     if (data.nodes && Array.isArray(data.nodes)) {
+      const nextNode = nextImportId(data.nodes, 'n', nodeIdCounter);
+      const nextEdge = nextImportId(data.edges || [], 'e', edgeIdCounter);
       saveHistory();
       nodes = data.nodes; edges = data.edges || [];
-      nodeIdCounter = nodes.length + 1; edgeIdCounter = edges.length + 1;
+      nodeIdCounter = nextNode; edgeIdCounter = nextEdge;
       render(); updateProps(); updateStatus();
       document.getElementById('importModal').style.display = 'none';
     } else { alert('Неверный формат JSON'); }
