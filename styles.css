@@ -1301,3 +1301,14 @@ html:not(.dark) #statusBar > div:not(#sheetsStrip), html:not(.dark) #propsEmpty 
 #importDestination { font: 600 14px/2 system-ui, sans-serif; cursor: pointer; }
 #importDestination input { vertical-align: middle; margin: 0 4px 2px 0; }
 #importSummary { font-weight: 600; }
+
+#sheetTabsContainer span:first-child { max-width: min(33vw, 260px); overflow: hidden; text-overflow: ellipsis; }
+.sheet-options { font: bold 16px/1 system-ui; padding: 1px 5px 4px; cursor: pointer; border-radius: 4px; }
+.sheet-options:hover { background: #00a47a24; }
+#sheetCtxMenu button { display: block; width: 100%; text-align: left; min-height: 34px; font-size: 12px; }
+#sheetCtxMenu button:focus-visible, #sheetTabsContainer :focus-visible { outline: 2px solid #009d79; outline-offset: -2px; }
+@media (max-width: 768px) {
+  #sheetTabsContainer button + span { padding: 6px !important; font-size: 18px !important; }
+  .sheet-options { min-height: 30px; min-width: 30px; }
+  #sheetCtxMenu button { min-height: 41px; font-size: 14px; }
+}

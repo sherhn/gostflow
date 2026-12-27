@@ -5431,8 +5431,36 @@ function renderSheetTabs() {
 
     const label = document.createElement('span');
     label.textContent = sheet.name;
+    label.tabIndex = 0;
+    label.setAttribute('role', 'button');
+    label.setAttribute('aria-pressed', String(isActive));
+    label.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        switchSheet(sheet.id);
+        focusSheet(sheet.id);
+      } else if (e.key === 'F2') {
+        e.preventDefault();
+        openRenameModal(sheet.id, sheet.name);
+      }
+    });
     tab.appendChild(label);
 
+    if (isActive) {
+      const options = document.createElement('button');
+      options.textContent = '⋯';
+      options.className = 'sheet-options';
+      options.title = 'Действия с листом';
+      options.setAttribute('aria-label', options.title);
+      options.addEventListener('click', e => {
+        e.stopPropagation();
+        if (_sheetCtxMenu) { removeSheetContextMenu(); return; }
+        const rect = options.getBoundingClientRect();
+        showSheetContextMenu({clientX: rect.left, clientY: rect.top}, sheet.id, sheet.name);
+      });
+      tab.append(options);
+    }
     // Close button (only show on active or hover)
     if (sheets.length > 1) {
       const closeBtn = document.createElement('span');
@@ -5578,6 +5606,18 @@ function duplicateSheet(id) {
 }
 
 // ---- Sheet context menu ----
+function focusSheet(id) {
+  document.querySelector(`[data-sheet-id="${id}"] span`)?.focus();
+}
+function moveSheet(id, delta) {
+  const index = sheets.findIndex(sheet => sheet.id === id);
+  if (index < 0 || !sheets[index + delta]) return;
+  const [sheet] = sheets.splice(index, 1);
+  sheets.splice(index + delta, 0, sheet);
+  renderSheetTabs();
+  focusSheet(id);
+}
+
 let _sheetCtxMenu = null;
 function showSheetContextMenu(e, id, name) {
   removeSheetContextMenu();
@@ -5595,10 +5635,13 @@ function showSheetContextMenu(e, id, name) {
   const items = [
     { label: '✏️  Переименовать', action: () => openRenameModal(id, name) },
     { label: '⧉  Дублировать', action: () => duplicateSheet(id) },
+    { label: '←  Сдвинуть влево', action: () => moveSheet(id, -1), disabled: sheets[0].id === id },
+    { label: '→  Сдвинуть вправо', action: () => moveSheet(id, 1), disabled: sheets.at(-1).id === id },
     { label: '🗑  Удалить', action: () => deleteSheet(id), danger: true, disabled: sheets.length <= 1 },
   ];
   items.forEach(item => {
-    const el = document.createElement('div');
+    const el = document.createElement('button');
+    el.disabled = !!item.disabled;
     el.textContent = item.label;
     el.style.cssText = `
       padding:7px 14px;cursor:${item.disabled ? 'not-allowed' : 'pointer'};
@@ -5614,13 +5657,31 @@ function showSheetContextMenu(e, id, name) {
   });
   document.body.appendChild(menu);
   _sheetCtxMenu = menu;
-  // Position strictly above the click point
-  const mh = menu.offsetHeight;
-  menu.style.top = (e.clientY - mh) + 'px';
-  setTimeout(() => document.addEventListener('click', removeSheetContextMenu, { once: true }), 0);
+  menu.style.left = Math.max(4, Math.min(e.clientX, innerWidth - menu.offsetWidth - 4)) + 'px';
+  menu.style.top = Math.max(4, e.clientY - menu.offsetHeight) + 'px';
+  menu.addEventListener('keydown', event => {
+    event.stopPropagation();
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      removeSheetContextMenu();
+      focusSheet(id);
+    }
+  });
+  menu.querySelector('button').focus();
+  menu.addEventListener('focusout', event => {
+    if (!menu.contains(event.relatedTarget) && event.relatedTarget?.className !== 'sheet-options')
+      removeSheetContextMenu();
+  });
+  document.addEventListener('pointerdown', closeOutsideSheetMenu);
+}
+function closeOutsideSheetMenu(event) {
+  if (!event.target.closest('#sheetCtxMenu, .sheet-options')) removeSheetContextMenu();
 }
 function removeSheetContextMenu() {
-  if (_sheetCtxMenu) { _sheetCtxMenu.remove(); _sheetCtxMenu = null; }
+  document.removeEventListener('pointerdown', closeOutsideSheetMenu);
+  const old = _sheetCtxMenu;
+  _sheetCtxMenu = null;
+  old?.remove();
 }
 
 function openRenameModal(id, currentName) {
