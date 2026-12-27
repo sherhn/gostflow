@@ -588,18 +588,21 @@
 <div id="tooltip" class="fixed dark:bg-dark-panel bg-white dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 px-2.5 py-1 rounded-[5px] text-[11px] font-mono pointer-events-none z-[9999] hidden"></div>
 
 <!-- Import Modal -->
-<div class="fixed inset-0 bg-black/70 z-[1000] items-center justify-center hidden" id="importModal" role="dialog" aria-label="Импорт JSON" style="display:none!important">
+<dialog id="importModal" aria-label="Импорт JSON">
   <div class="dark:bg-dark-panel bg-white dark:border-dark-border border-light-border border rounded-xl p-6 min-w-[360px] max-w-[90vw]">
     <h3 class="text-base font-semibold mb-4 dark:text-gray-100 text-gray-800">Импорт JSON</h3>
-    <p class="text-xs mb-4 dark:text-gray-200 text-gray-700">Ctrl+Enter / ⌘Enter — импорт · Esc — отмена</p>
+    <p>Выберите файл или вставьте текст схемы. Импорт заменит содержимое текущего листа.</p>
+    <input id="importFile" type="file" accept=".json,application/json" aria-label="Файл схемы JSON">
+    <p id="fileStatus" role="status">Файл читается только на вашем устройстве.</p>
     <textarea id="importText" aria-label="Текст схемы в JSON" placeholder='{"nodes":[...],"edges":[]}'
       class="w-full h-48 dark:bg-dark-bg bg-light-bg dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 p-2.5 rounded-md font-mono text-[11px] resize-none outline-none focus:border-accent"></textarea>
+    <p>Ctrl+Enter / ⌘Enter — импорт · Esc — отмена</p>
     <div class="flex gap-2 mt-3.5 justify-end">
       <button id="btnImportCancel" class="font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent">Отмена</button>
       <button id="btnImportApply" class="font-mono text-xs px-3.5 py-1.5 rounded-md bg-accent text-black border border-accent font-semibold cursor-pointer hover:bg-emerald-400">Импорт</button>
     </div>
   </div>
-</div>
+</dialog>
 
 <!-- Mobile backdrop -->
 <div id="mobileBackdrop" onclick="closeMobilePanels()"></div>
@@ -3346,6 +3349,7 @@ document.getElementById('paletteCustomShape').addEventListener('click', () => {
 
 // Keyboard: Escape cancels drawing, Enter finalizes
 document.addEventListener('keydown', e => {
+  if (e.target.closest?.('#importModal, #sheetRenameModal')) return;
   if (pathDrawMode) {
     if (e.key === 'Escape') { cancelPathDraw(); e.preventDefault(); }
     if (e.key === 'Enter') {
@@ -4709,8 +4713,9 @@ function selectAll() {
 }
 
 document.addEventListener('keydown', e => {
+  if (e.target.closest?.('#importModal, #sheetRenameModal')) return;
   const tag = e.target.tagName;
-  const isEditing = tag === 'INPUT' || tag === 'TEXTAREA' || e.target.isContentEditable;
+  const isEditing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || e.target.isContentEditable;
 
   // ── Ctrl / Meta combos ───────────────────────────────────────
   // ВАЖНО: используем e.code (физическая клавиша), а не e.key,
@@ -4922,10 +4927,50 @@ document.getElementById('btnExportJSON').addEventListener('click', () => {
   a.download = 'flowchart.json'; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
+const importDialog = document.getElementById('importModal');
+const fileInput = document.getElementById('importFile');
+const importField = document.getElementById('importText');
+const importAction = document.getElementById('btnImportApply');
+const fileStatus = document.getElementById('fileStatus');
+let readVersion = 0;
+
+function resetFileRead() {
+  readVersion++;
+  importAction.disabled = false;
+  fileInput.value = '';
+  fileStatus.textContent = 'Файл читается только на вашем устройстве.';
+}
+
 document.getElementById('btnImportJSON').addEventListener('click', () => {
-  document.getElementById('importModal').style.display = 'flex';
-  document.getElementById('importText').value = '';
-  document.getElementById('importText').focus();
+  resetFileRead();
+  importField.value = '';
+  importDialog.showModal();
+  importField.focus();
+});
+importField.addEventListener('input', resetFileRead);
+importDialog.addEventListener('close', () => {
+  resetFileRead();
+  importField.value = '';
+});
+fileInput.addEventListener('change', async () => {
+  const file = fileInput.files[0];
+  if (!file) return;
+  const version = ++readVersion;
+  importAction.disabled = true;
+  fileStatus.textContent = 'Чтение файла…';
+  try {
+    if (file.size > 5 * 1024 * 1024) throw new Error('Выберите JSON до 5 МБ или вставьте текст.');
+    const text = await file.text();
+    if (version !== readVersion || !importDialog.open) return;
+    JSON.parse(text);
+    importField.value = text;
+    fileStatus.textContent = 'Файл готов. Нажмите «Импорт», чтобы применить схему.';
+    importAction.disabled = false;
+  } catch (error) {
+    if (version !== readVersion) return;
+    fileStatus.textContent = error instanceof SyntaxError ? 'Файл не содержит корректный JSON.' : error.message;
+    fileInput.value = '';
+  }
 });
 document.getElementById('importModal').addEventListener('keydown', e => {
   e.stopPropagation();
@@ -4941,7 +4986,7 @@ document.getElementById('importModal').addEventListener('keydown', e => {
   }
 });
 document.getElementById('btnImportCancel').addEventListener('click', () => {
-  document.getElementById('importModal').style.display = 'none';
+  importDialog.close();
 });
 // Keep counters monotonic so undoing an import cannot reuse an existing ID.
 function nextImportId(items, prefix, next) {
@@ -4972,6 +5017,15 @@ document.getElementById('btnImportApply').addEventListener('click', () => {
     const data = JSON.parse(document.getElementById('importText').value);
     const importedEdges = data.edges ?? [];
     const ids = checkImportIds(data.nodes);
+    for (const node of data.nodes) {
+      if (![node.x, node.y, node.w, node.h].every(Number.isFinite) || node.w <= 0 || node.h <= 0)
+        throw new Error('Проверьте координаты и размеры блоков');
+      if (node.label != null && typeof node.label !== 'string')
+        throw new Error('Подпись блока должна быть текстом');
+      if (node.customPoints != null && (!Array.isArray(node.customPoints) ||
+          !node.customPoints.every(p => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]))))
+        throw new Error('Проверьте точки произвольной фигуры');
+    }
     checkImportIds(importedEdges);
     for (const edge of importedEdges) {
       if (ids.has(edge.id)) throw new Error('Совпадают идентификаторы блока и линии');
@@ -4999,7 +5053,7 @@ document.getElementById('btnImportApply').addEventListener('click', () => {
     edgeIdCounter = nextEdge;
     fitDiagram();
     saveHistory();
-    document.getElementById('importModal').style.display = 'none';
+    importDialog.close();
   } catch (error) {
     alert('Не удалось импортировать схему: ' + error.message);
   }

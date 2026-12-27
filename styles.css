@@ -1239,3 +1239,12 @@ html:not(.dark) #statusBar > div:not(#sheetsStrip), html:not(.dark) #propsEmpty 
   #mobileToolbar { gap: 3px; padding-inline: 3px; }
   #mobileMoreMenu { max-height: calc(100dvh - 106px); overflow-y: auto; }
 }
+
+#importModal { width: min(94vw, 520px); margin: auto; max-height: 92dvh; border: 0; border-radius: 14px; padding: 0; color: inherit; background: transparent; }
+#importModal::backdrop { background: rgb(5 12 23 / 62%); }
+#importModal > div { min-width: 0; max-width: none; padding: clamp(14px, 4vw, 24px); }
+#importModal p { font: 13px/1.45 system-ui, sans-serif; margin-bottom: 10px; }
+#importModal input { max-width: 100%; font-size: 13px; margin-bottom: 10px; }
+#importModal textarea { height: clamp(90px, 25dvh, 220px); font-size: 13px; }
+#importModal button { min-height: 40px; }
+#importModal button:disabled { opacity: .5; cursor: default; }
