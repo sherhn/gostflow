@@ -4815,7 +4815,7 @@ document.getElementById('btnClear').addEventListener('click', () => {
   if (!nodes.length && !edges.length) return;
   if (confirm('Очистить всю схему?')) {
     saveHistory();
-    nodes = []; edges = []; selectedId = null;
+    nodes = []; edges = []; selectedId = null; selectedIds.clear();
     render(); updateProps(); updateStatus();
   }
 });
@@ -5149,6 +5149,11 @@ function addSheet() {
 function deleteSheet(id) {
   if (sheets.length <= 1) return;
   const idx = sheets.findIndex(s => s.id === id);
+  if (idx < 0) return;
+  const hasContent = id === activeSheetId
+    ? nodes.length || edges.length
+    : sheets[idx].nodes.length || sheets[idx].edges.length;
+  if (hasContent && !confirm('Удалить лист «' + sheets[idx].name + '» со всей схемой? Отменить удаление листа нельзя.')) return;
   sheets.splice(idx, 1);
   if (activeSheetId === id) {
     const nextIdx = Math.min(idx, sheets.length - 1);
@@ -5514,16 +5519,6 @@ themeToggle.addEventListener('change', () => setTimeout(renderSheetTabs, 10));
 
 // Initial render
 renderSheetTabs();
-
-// Save sheet state before clear
-const origBtnClear = document.getElementById('btnClear');
-origBtnClear.addEventListener('click', () => {
-  setTimeout(() => {
-    saveCurrentSheet();
-    const sh = sheets.find(s => s.id === activeSheetId);
-    if (sh) { sh.nodes = []; sh.edges = []; }
-  }, 100);
-}, true);
 
 // Expose internals for mobile script
 window.NODE_DEFAULTS = NODE_DEFAULTS;
