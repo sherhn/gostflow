@@ -724,7 +724,6 @@ function closeMobilePanels() {
 // ===== TAP-TO-SPAWN on palette items (mobile) =====
 // When user taps a palette item, spawn the shape in the visible canvas center
 document.getElementById('nodePalette').addEventListener('click', (e) => {
-  if (window.innerWidth > 768) return; // desktop uses drag
   const item = e.target.closest('.palette-item[data-type]');
   if (!item) return;
   const type = item.dataset.type;
@@ -738,15 +737,12 @@ document.getElementById('nodePalette').addEventListener('click', (e) => {
   const cx = (rect.width / 2 - window.pan.x) / window.zoom;
   const cy = (rect.height / 2 - window.pan.y) / window.zoom;
 
-  // Slight random offset so stacked shapes are visible
-  const jitter = () => (Math.random() - 0.5) * 40;
-
   window.saveHistory();
   const node = {
     id: `n${window.nodeIdCounter++}`,
     type,
-    x: cx - def.w / 2 + jitter(),
-    y: cy - def.h / 2 + jitter(),
+    x: cx - def.w / 2,
+    y: cy - def.h / 2,
     w: def.w,
     h: def.h,
     label: def.label,
@@ -754,6 +750,24 @@ document.getElementById('nodePalette').addEventListener('click', (e) => {
     ...(def.paramA !== undefined ? { paramA: def.paramA } : {}),
   };
   if (node.paramA !== undefined && window.applyParamA) window.applyParamA(node, node.paramA);
+  // Prefer a free slot near the centre, preserving drag-and-drop for exact placement.
+  const positions = [];
+  for (let row = -4; row <= 4; row++) {
+    for (let col = -4; col <= 4; col++) {
+      const x = node.x + col * (node.w + 24);
+      const y = node.y + row * (node.h + 24);
+      if (x * zoom + pan.x < 0 || (x + node.w) * zoom + pan.x > rect.width ||
+          y * zoom + pan.y < 0 || (y + node.h) * zoom + pan.y > rect.height) continue;
+      positions.push({ x, y, distance: row * row + col * col });
+    }
+  }
+  positions.sort((a, b) => a.distance - b.distance);
+  const slot = positions.find(({x, y}) => !nodes.some(other =>
+    x < other.x + other.w + 8 && x + node.w + 8 > other.x &&
+    y < other.y + other.h + 8 && y + node.h + 8 > other.y));
+  if (slot) { node.x = slot.x; node.y = slot.y; }
+  else if (nodes.length) { node.x += 16; node.y += 16; }
+  selectedIds.clear();
   window.nodes.push(node);
   window.selectedId = node.id;
   window.render(); window.updateProps(); window.updateStatus();
@@ -3335,6 +3349,16 @@ document.querySelectorAll('.edge-arrow-btn').forEach(btn => {
 let dragType = null;
 
 document.querySelectorAll('.palette-item').forEach(item => {
+  if (item.dataset.type) {
+    item.tabIndex = 0;
+    item.setAttribute('role', 'button');
+    item.title = 'Добавить на лист или перетащить в нужное место';
+    item.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      if (!e.repeat) item.click();
+    });
+  }
   item.addEventListener('dragstart', e => {
     dragType = item.dataset.type;
     e.dataTransfer.effectAllowed = 'copy';

@@ -1248,3 +1248,5 @@ html:not(.dark) #statusBar > div:not(#sheetsStrip), html:not(.dark) #propsEmpty 
 #importModal textarea { height: clamp(90px, 25dvh, 220px); font-size: 13px; }
 #importModal button { min-height: 40px; }
 #importModal button:disabled { opacity: .5; cursor: default; }
+
+.palette-item:focus-visible, .learn a:focus-visible, #propsEmpty :focus-visible { outline: 2px solid #009d79; outline-offset: 2px; }
