@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как построить блок-схему по коду Python онлайн — ГОСТФлоу</title>
+  <meta name="description" content="Преобразуйте учебный код Python в редактируемую блок-схему. Четыре интерактивных примера с if, else, for, while и вложенными условиями. Без запуска кода.">
+  <link rel="canonical" href="https://gostflow.sherhn.space/python-to-flowchart/">
+  <link rel="icon" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/examples/library.css">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+</head>
+<body>
+<header><nav><a class="brand" href="/">ГОСТ<span>Флоу</span></a>
+  <a href="/examples/">Примеры</a><a href="/">Редактор →</a></nav></header>
+<main>
+  <section class="lead">
+    <div class="tag">Практикум по Python</div>
+    <h1>Блок-схема по коду Python</h1>
+    <p>Вставьте короткую программу в редактор или выберите пример ниже. Нажмите на строку кода, чтобы увидеть её на схеме.</p>
+    <div class="actions">
+      <a class="edit" href="/?python=custom">Вставить свой код →</a>
+      <a href="#rules">Как подготовить код ↓</a>
+    </div>
+  </section>
+  <div class="switcher" role="group" aria-label="Пример" hidden></div>
+  <section class="task" id="sign" data-name="if / else">
+    <div class="explanation">
+      <h2>Проверка чётности</h2>
+      <p>Остаток от деления на 2 определяет, по какой стрелке пойдёт программа.</p>
+      <div class="source" aria-label="Строки программы">
+<button type="button" data-row="1" data-note="Считываем целое число n. Ввод обозначен параллелограммом."><span>1</span><code>n = int(input())</code></button>
+<button type="button" data-row="2" data-note="В ромбе проверяем, равен ли остаток от деления нулю."><span>2</span><code>if n % 2 == 0:</code></button>
+<button type="button" data-row="3" data-note="При истинном условии выводим «Чётное»."><span>3</span><code>    print(&quot;Чётное&quot;)</code></button>
+<button type="button" data-row="4" data-note="Строке else соответствует стрелка «Нет», отдельный блок для неё не нужен."><span>4</span><code>else:</code></button>
+<button type="button" data-row="5" data-note="При ложном условии выводим «Нечётное». Обе ветви сходятся перед концом."><span>5</span><code>    print(&quot;Нечётное&quot;)</code></button>
+      </div>
+      <p class="note" role="status">Считываем целое число n. Ввод обозначен параллелограммом.</p>
+      <p>Для n = 8 остаток равен нулю. Выбираем ветвь «Да» и выводим «Чётное». Для n = 7 идём по ветви «Нет».</p>
+      <a class="try" href="/?python=sign">Изменить код и схему →</a>
+    </div>
+    <div class="picture"><svg xmlns="http://www.w3.org/2000/svg" aria-label="Проверка чётности" viewBox="-146 -26 644 1152" role="img"><defs><marker id="arrow-sign" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#000000"></polygon></marker></defs><g><path d="M0,80 L0,108 L0,136 L0,164" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-sign)"></path>
+<path d="M0,324 L0,352 L0,380 L0,408" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-sign)"></path>
+<path d="M0,568 L0,596 L0,624 L0,652" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-sign)"></path>
+<text x="7.000000174845553" y="596" text-anchor="start" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Да</text><path d="M0,812 L0,840 L0,868 L0,896" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-sign)"></path>
+<path data-line="4" d="M120,488 L148,488 L352,488 L352,624 L352,652" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-sign)"></path>
+<text x="144" y="481" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Нет</text><path d="M352,812 L352,840 L352,916 L48,916 L20,916" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-sign)"></path>
+<path d="M0,936 L0,964 L0,992 L0,1020" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-sign)"></path>
+<g><rect rx="40" ry="40" x="-120" y="0" width="240" height="80" fill="#ffffff" stroke="#000000" stroke-width="2"></rect><text x="0" y="40" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Начало</text></g><g data-line="1"><polygon points="-80,164 120,164 80,324 -120,324" fill="#ffffff" stroke="#000000" stroke-width="2"></polygon><text x="0" y="244" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">n = int(input())</text></g><g data-line="2"><polygon points="0,408 120,488 0,568 -120,488" fill="#ffffff" stroke="#000000" stroke-width="2"></polygon><text x="0" y="488" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">n % 2 == 0?</text></g><g data-line="3"><polygon points="-80,652 120,652 80,812 -120,812" fill="#ffffff" stroke="#000000" stroke-width="2"></polygon><text x="0" y="732" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">print("Чётное")</text></g><g data-line="5"><polygon points="272,652 472,652 432,812 232,812" fill="#ffffff" stroke="#000000" stroke-width="2"></polygon><text x="352" y="732" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">print("Нечётное")</text></g><g><circle cx="0" cy="916" r="20" fill="#ffffff" stroke="#000000" stroke-width="2"></circle><text x="0" y="916" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000"></text></g><g><rect rx="40" ry="40" x="-120" y="1020" width="240" height="80" fill="#ffffff" stroke="#000000" stroke-width="2"></rect><text x="0" y="1060" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Конец</text></g></g></svg></div>
+  </section>
+  <section class="task" id="sum" data-name="for">
+    <div class="explanation">
+      <h2>Сумма от 1 до N</h2>
+      <p>Цикл for берёт следующее значение из range. Когда значения заканчиваются, программа выходит из цикла.</p>
+      <div class="source" aria-label="Строки программы">
+<button type="button" data-row="1" data-note="Вводим верхнюю границу n."><span>1</span><code>n = int(input())</code></button>
+<button type="button" data-row="2" data-note="Обнуляем сумму до входа в цикл."><span>2</span><code>s = 0</code></button>
+<button type="button" data-row="3" data-note="range исключает правую границу. Чтобы включить n, записываем n + 1. Ветвь «Да» означает, что очередное i получено."><span>3</span><code>for i in range(1, n + 1):</code></button>
+<button type="button" data-row="4" data-note="Прибавляем i и возвращаемся к проверке следующего значения."><span>4</span><code>    s += i</code></button>
+<button type="button" data-row="5" data-note="После выхода по стрелке «Нет» печатаем сумму."><span>5</span><code>print(s)</code></button>
+      </div>
+      <p class="note" role="status">Вводим верхнюю границу n.</p>
+      <p>При n = 4 значения i равны 1, 2, 3 и 4. Сумма последовательно становится равна 1, 3, 6 и 10.</p>
+      <a class="try" href="/?python=sum">Изменить код и схему →</a>
+    </div>
+    <div class="picture"><svg xmlns="http://www.w3.org/2000/svg" aria-label="Сумма от 1 до N" viewBox="-222 -26 444 1640" role="img"><defs><marker id="arrow-sum" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#000000"></polygon></marker></defs><g><path d="M0,80 L0,108 L0,136 L0,164" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-sum)"></path>
+<path d="M0,324 L0,352 L0,380 L0,408" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-sum)"></path>
+<path d="M0,568 L0,596 L0,624 L0,652" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-sum)"></path>
+<path d="M0,812 L0,840 L0,868 L0,896" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-sum)"></path>
+<text x="7.000000174845553" y="840" text-anchor="start" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Да</text><path d="M-120,976 L-148,976 L-196,976 L-196,732 L-148,732 L-120,732" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-sum)"></path>
+<path d="M120,732 L148,732 L196,732 L196,1160 L48,1160 L20,1160" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-sum)"></path>
+<text x="144" y="725" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Нет</text><path d="M0,1180 L0,1208 L0,1236 L0,1264" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-sum)"></path>
+<path d="M0,1424 L0,1452 L0,1480 L0,1508" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-sum)"></path>
+<g><rect rx="40" ry="40" x="-120" y="0" width="240" height="80" fill="#ffffff" stroke="#000000" stroke-width="2"></rect><text x="0" y="40" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Начало</text></g><g data-line="1"><polygon points="-80,164 120,164 80,324 -120,324" fill="#ffffff" stroke="#000000" stroke-width="2"></polygon><text x="0" y="244" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">n = int(input())</text></g><g data-line="2"><rect rx="0" x="-120" y="408" width="240" height="160" fill="#ffffff" stroke="#000000" stroke-width="2"></rect><text x="0" y="488" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">s = 0</text></g><g data-line="3"><polygon points="0,652 120,732 0,812 -120,732" fill="#ffffff" stroke="#000000" stroke-width="2"></polygon><text x="0" y="720.125" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Ещё i из range(</text><text x="0" y="743.875" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">1, n + 1)?</text></g><g data-line="4"><rect rx="0" x="-120" y="896" width="240" height="160" fill="#ffffff" stroke="#000000" stroke-width="2"></rect><text x="0" y="976" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">s += i</text></g><g><circle cx="0" cy="1160" r="20" fill="#ffffff" stroke="#000000" stroke-width="2"></circle><text x="0" y="1160" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000"></text></g><g data-line="5"><polygon points="-80,1264 120,1264 80,1424 -120,1424" fill="#ffffff" stroke="#000000" stroke-width="2"></polygon><text x="0" y="1344" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">print(s)</text></g><g><rect rx="40" ry="40" x="-120" y="1508" width="240" height="80" fill="#ffffff" stroke="#000000" stroke-width="2"></rect><text x="0" y="1548" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Конец</text></g></g></svg></div>
+  </section>
+  <section class="task" id="digits" data-name="while">
+    <div class="explanation">
+      <h2>Сумма цифр числа</h2>
+      <p>Условие проверяется перед каждой итерацией. Если на входе ноль, тело цикла не выполняется.</p>
+      <div class="source" aria-label="Строки программы">
+<button type="button" data-row="1" data-note="Превращаем введённое число в неотрицательное с помощью abs."><span>1</span><code>n = abs(int(input()))</code></button>
+<button type="button" data-row="2" data-note="Начальная сумма цифр равна нулю."><span>2</span><code>s = 0</code></button>
+<button type="button" data-row="3" data-note="Пока в числе остались цифры, продолжаем обработку."><span>3</span><code>while n &gt; 0:</code></button>
+<button type="button" data-row="4" data-note="Остаток от деления на 10 даёт последнюю цифру."><span>4</span><code>    s += n % 10</code></button>
+<button type="button" data-row="5" data-note="Целочисленное деление на 10 удаляет эту цифру. Возвращаемся в ромб."><span>5</span><code>    n //= 10</code></button>
+<button type="button" data-row="6" data-note="Печатаем сумму один раз после выхода из цикла."><span>6</span><code>print(s)</code></button>
+      </div>
+      <p class="note" role="status">Превращаем введённое число в неотрицательное с помощью abs.</p>
+      <p>Для −407 берём модуль 407. По очереди прибавляем 7, 0 и 4. Когда n становится нулём, выводим 11.</p>
+      <a class="try" href="/?python=digits">Изменить код и схему →</a>
+    </div>
+    <div class="picture"><svg xmlns="http://www.w3.org/2000/svg" aria-label="Сумма цифр числа" viewBox="-222 -26 444 1884" role="img"><defs><marker id="arrow-digits" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#000000"></polygon></marker></defs><g><path d="M0,80 L0,108 L0,136 L0,164" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-digits)"></path>
+<path d="M0,324 L0,352 L0,380 L0,408" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-digits)"></path>
+<path d="M0,568 L0,596 L0,624 L0,652" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-digits)"></path>
+<path d="M0,1056 L0,1084 L0,1112 L0,1140" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-digits)"></path>
+<path d="M0,812 L0,840 L0,868 L0,896" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-digits)"></path>
+<text x="7.000000174845553" y="840" text-anchor="start" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Да</text><path d="M-120,1220 L-148,1220 L-196,1220 L-196,732 L-148,732 L-120,732" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-digits)"></path>
+<path d="M120,732 L148,732 L196,732 L196,1404 L48,1404 L20,1404" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-digits)"></path>
+<text x="144" y="725" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Нет</text><path d="M0,1424 L0,1452 L0,1480 L0,1508" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-digits)"></path>
+<path d="M0,1668 L0,1696 L0,1724 L0,1752" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-digits)"></path>
+<g><rect rx="40" ry="40" x="-120" y="0" width="240" height="80" fill="#ffffff" stroke="#000000" stroke-width="2"></rect><text x="0" y="40" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Начало</text></g><g data-line="1"><polygon points="-80,164 120,164 80,324 -120,324" fill="#ffffff" stroke="#000000" stroke-width="2"></polygon><text x="0" y="244" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">n = abs(int(input()))</text></g><g data-line="2"><rect rx="0" x="-120" y="408" width="240" height="160" fill="#ffffff" stroke="#000000" stroke-width="2"></rect><text x="0" y="488" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">s = 0</text></g><g data-line="3"><polygon points="0,652 120,732 0,812 -120,732" fill="#ffffff" stroke="#000000" stroke-width="2"></polygon><text x="0" y="732" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">n &gt; 0?</text></g><g data-line="4"><rect rx="0" x="-120" y="896" width="240" height="160" fill="#ffffff" stroke="#000000" stroke-width="2"></rect><text x="0" y="976" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">s += n % 10</text></g><g data-line="5"><rect rx="0" x="-120" y="1140" width="240" height="160" fill="#ffffff" stroke="#000000" stroke-width="2"></rect><text x="0" y="1220" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">n //= 10</text></g><g><circle cx="0" cy="1404" r="20" fill="#ffffff" stroke="#000000" stroke-width="2"></circle><text x="0" y="1404" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000"></text></g><g data-line="6"><polygon points="-80,1508 120,1508 80,1668 -120,1668" fill="#ffffff" stroke="#000000" stroke-width="2"></polygon><text x="0" y="1588" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">print(s)</text></g><g><rect rx="40" ry="40" x="-120" y="1752" width="240" height="80" fill="#ffffff" stroke="#000000" stroke-width="2"></rect><text x="0" y="1792" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Конец</text></g></g></svg></div>
+  </section>
+  <section class="task" id="count" data-name="for + if">
+    <div class="explanation">
+      <h2>Подсчёт положительных чисел</h2>
+      <p>Отступы показывают вложенность. Внешний ромб отвечает за обход списка, внутренний проверяет очередное число.</p>
+      <div class="source" aria-label="Строки программы">
+<button type="button" data-row="1" data-note="Задаём список из четырёх элементов."><span>1</span><code>a = [2, -3, 0, 7]</code></button>
+<button type="button" data-row="2" data-note="Начинаем с нулевого счётчика."><span>2</span><code>k = 0</code></button>
+<button type="button" data-row="3" data-note="Если в списке есть следующий элемент, он получает имя x. Иначе переходим к выводу."><span>3</span><code>for x in a:</code></button>
+<button type="button" data-row="4" data-note="Проверяем знак x. Обратите внимание, что ноль не проходит проверку."><span>4</span><code>    if x &gt; 0:</code></button>
+<button type="button" data-row="5" data-note="Увеличиваем счётчик только для положительного числа. Обе ветви возвращаются к циклу."><span>5</span><code>        k += 1</code></button>
+<button type="button" data-row="6" data-note="Отступ снят, поэтому результат выводится после цикла."><span>6</span><code>print(k)</code></button>
+      </div>
+      <p class="note" role="status">Задаём список из четырёх элементов.</p>
+      <p>Счётчик увеличится для 2 и 7. Значения −3 и 0 пропускаем. Результат равен 2.</p>
+      <a class="try" href="/?python=count">Изменить код и схему →</a>
+    </div>
+    <div class="picture"><svg xmlns="http://www.w3.org/2000/svg" aria-label="Подсчёт положительных чисел" viewBox="-222 -26 520 2008" role="img"><defs><marker id="arrow-count" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#000000"></polygon></marker></defs><g><path d="M0,80 L0,108 L0,136 L0,164" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-count)"></path>
+<path d="M0,324 L0,352 L0,380 L0,408" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-count)"></path>
+<path d="M0,568 L0,596 L0,624 L0,652" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-count)"></path>
+<path d="M0,1056 L0,1084 L0,1112 L0,1140" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-count)"></path>
+<text x="7.000000174845553" y="1084" text-anchor="start" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Да</text><path d="M0,1300 L0,1328 L0,1356 L0,1384" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-count)"></path>
+<path d="M120,976 L148,976 L196,976 L196,1404 L48,1404 L20,1404" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-count)"></path>
+<text x="144" y="969" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Нет</text><path d="M0,812 L0,840 L0,868 L0,896" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-count)"></path>
+<text x="7.000000174845553" y="840" text-anchor="start" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Да</text><path d="M-20,1404 L-48,1404 L-196,1404 L-196,732 L-148,732 L-120,732" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-count)"></path>
+<path d="M120,732 L148,732 L272,732 L272,1528 L48,1528 L20,1528" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-count)"></path>
+<text x="144" y="725" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Нет</text><path d="M0,1548 L0,1576 L0,1604 L0,1632" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-count)"></path>
+<path d="M0,1792 L0,1820 L0,1848 L0,1876" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-count)"></path>
+<g><rect rx="40" ry="40" x="-120" y="0" width="240" height="80" fill="#ffffff" stroke="#000000" stroke-width="2"></rect><text x="0" y="40" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Начало</text></g><g data-line="1"><rect rx="0" x="-120" y="164" width="240" height="160" fill="#ffffff" stroke="#000000" stroke-width="2"></rect><text x="0" y="244" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">a = [2, -3, 0, 7]</text></g><g data-line="2"><rect rx="0" x="-120" y="408" width="240" height="160" fill="#ffffff" stroke="#000000" stroke-width="2"></rect><text x="0" y="488" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">k = 0</text></g><g data-line="3"><polygon points="0,652 120,732 0,812 -120,732" fill="#ffffff" stroke="#000000" stroke-width="2"></polygon><text x="0" y="732" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Ещё x из a?</text></g><g data-line="4"><polygon points="0,896 120,976 0,1056 -120,976" fill="#ffffff" stroke="#000000" stroke-width="2"></polygon><text x="0" y="976" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">x &gt; 0?</text></g><g data-line="5"><rect rx="0" x="-120" y="1140" width="240" height="160" fill="#ffffff" stroke="#000000" stroke-width="2"></rect><text x="0" y="1220" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">k += 1</text></g><g><circle cx="0" cy="1404" r="20" fill="#ffffff" stroke="#000000" stroke-width="2"></circle><text x="0" y="1404" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000"></text></g><g><circle cx="0" cy="1528" r="20" fill="#ffffff" stroke="#000000" stroke-width="2"></circle><text x="0" y="1528" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000"></text></g><g data-line="6"><polygon points="-80,1632 120,1632 80,1792 -120,1792" fill="#ffffff" stroke="#000000" stroke-width="2"></polygon><text x="0" y="1712" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">print(k)</text></g><g><rect rx="40" ry="40" x="-120" y="1876" width="240" height="80" fill="#ffffff" stroke="#000000" stroke-width="2"></rect><text x="0" y="1916" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Конец</text></g></g></svg></div>
+  </section>
+  <section id="rules">
+    <h2>Как подготовить код</h2>
+    <ol>
+      <li>Оставьте до 24 непустых строк с командами, по одной команде на строку. Подходят присваивания, ввод через input и вывод через print. Строки с комментариями не занимают блоки.</li>
+      <li>После if, elif, else, for или while поставьте двоеточие. Отступы оформляйте пробелами. Допустимо до трёх уровней вложенности с учётом elif.</li>
+      <li>Для цикла for используйте одну переменную, например <code>for x in a:</code>. На стрелке «Да» получаем следующий элемент, на «Нет» выходим из цикла.</li>
+      <li>Если исходная программа содержит функции, возьмите для разбора только тело одной функции и уберите общий отступ. Операторы return, break и continue, обработку исключений и другие неподдерживаемые переходы нужно отобразить вручную в редакторе.</li>
+    </ol>
+    <aside><strong>Проверьте результат</strong>
+      <p>Редактор читает структуру в браузере без выполнения программы. Он сохраняет выражения как текст и не проверяет вычисления, синтаксис выражений или завершение циклов. Пользуйтесь учебными данными.</p>
+    </aside>
+    <h2>Как сохранить результат</h2>
+    <p>Нажмите «Открыть на новом листе». Каждый блок и каждую связь можно править. Для продолжения работы скачайте JSON. Для отчёта подойдёт <a href="/flowchart-to-word/">печать на A4 или вставка в Word</a>.</p>
+  </section>
+</main>
+<footer><a href="/examples/symbols/">Значения фигур</a><a href="/?python=custom">Открыть конвертер →</a></footer>
+</body>
+</html>
