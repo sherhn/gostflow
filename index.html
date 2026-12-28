@@ -619,6 +619,7 @@
     <div>Узлы: <span class="text-accent" id="statNodes">0</span></div>
     <div>Связи: <span class="text-accent" id="statEdges">0</span></div>
     <button id="zoomReset" class="cursor-pointer" title="Вернуть масштаб 100%">Масштаб: <span class="text-accent" id="statZoom">100</span>%</button>
+    <button class="sheet-tool search-open" hidden title="Найти подпись (Ctrl+F / ⌘F)" aria-keyshortcuts="Control+F Meta+F">Найти</button>
     <button class="sheet-tool inspect-open" hidden>Проверить схему</button>
     <div id="statMode">Режим: <span class="text-accent">просмотр</span></div>
   </div>
@@ -645,6 +646,29 @@
 <div id="tooltip" class="fixed dark:bg-dark-panel bg-white dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 px-2.5 py-1 rounded-[5px] text-[11px] font-mono pointer-events-none z-[9999] hidden"></div>
 
 <!-- Import Modal -->
+<dialog class="sheet-window" id="searchModal" aria-labelledby="searchTitle">
+  <div class="tool-head">
+    <h2 id="searchTitle">Найти и заменить</h2>
+    <button class="tool-close" aria-label="Закрыть">×</button>
+  </div>
+  <div class="tool-content">
+    <input id="findText" type="search" aria-label="Текст для поиска" placeholder="Подпись блока или стрелки" maxlength="128" autocomplete="off" spellcheck="false" autofocus>
+    <div class="search-options">
+      <label><input id="allSheets" type="checkbox" checked> Все листы</label>
+      <label><input id="matchCase" type="checkbox"> Учитывать регистр</label>
+      <label><input id="matchWord" type="checkbox"> Слово целиком</label>
+    </div>
+    <details id="replaceGroup">
+      <summary>Заменить на текущем листе</summary>
+      <p class="tool-sheet"></p>
+      <input id="replacement" type="text" aria-label="Новый текст" placeholder="Новый текст" maxlength="128" autocomplete="off" spellcheck="false">
+      <button id="applyReplacement" disabled>Заменить</button>
+    </details>
+    <p id="searchInfo" class="tool-note" role="status"></p>
+    <div class="tool-list"></div>
+  </div>
+</dialog>
+
 <dialog class="sheet-window" id="inspectModal" aria-labelledby="inspectTitle">
   <div class="tool-head">
     <h2 id="inspectTitle">Проверка схемы</h2>
@@ -761,6 +785,7 @@
   <button class="mmm-btn dark:hover:bg-dark-surface hover:bg-light-bg dark:text-gray-200 text-gray-700"
     onclick="closeMoreMenu();openReport()">В отчёт · Печать / PDF</button>
   <button class="mmm-btn python-open" hidden>Из кода Python →</button>
+  <button class="mmm-btn search-open" hidden>Найти и заменить</button>
   <button class="mmm-btn inspect-open" hidden>Проверить схему</button>
   <!-- divider -->
   <div style="height:1px;margin:4px 0" class="dark:bg-dark-border bg-light-border"></div>

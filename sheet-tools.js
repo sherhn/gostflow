@@ -144,3 +144,121 @@ function toolRow(dialog, title, description, item, sheetId) {
     button.addEventListener('click', open);
   });
 })();
+
+(() => {
+  const dialog = document.getElementById('searchModal');
+  const field = dialog.querySelector('#findText');
+  const replacement = dialog.querySelector('#replacement');
+  const group = dialog.querySelector('#replaceGroup');
+  const replace = dialog.querySelector('#applyReplacement');
+  const info = dialog.querySelector('#searchInfo');
+  const list = dialog.querySelector('.tool-list');
+  const active = () => sheets.find(sheet => sheet.id === activeSheetId);
+  let changes = [];
+
+  function refresh() {
+    list.replaceChildren();
+    changes = [];
+    replace.disabled = true;
+    replace.textContent = 'Заменить';
+    const value = field.value;
+    if (!value) {
+      info.textContent = 'Введите текст. Нажмите на результат, чтобы перейти к нему.';
+      return;
+    }
+    const literal = value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const exact = dialog.querySelector('#matchWord').checked;
+    const pattern = exact ? '(?<![\\p{L}\\p{N}_])' + literal + '(?![\\p{L}\\p{N}_])' : literal;
+    const query = new RegExp(pattern, dialog.querySelector('#matchCase').checked ? 'gu' : 'giu');
+    const current = active();
+    const scope = [current];
+    if (dialog.querySelector('#allSheets').checked) scope.push(...sheets.filter(s => s !== current));
+    const results = document.createDocumentFragment();
+    let count = 0;
+    for (const sheet of scope) {
+      const data = sheet === current ? {nodes, edges} : sheet;
+      for (const items of [data.nodes, data.edges]) {
+        for (const item of items) {
+          const label = item.label;
+          if (typeof label !== 'string') continue;
+          query.lastIndex = 0;
+          const match = query.exec(label);
+          if (!match) continue;
+          count++;
+          if (sheet === current && group.open) {
+            const after = label.replace(query, () => replacement.value);
+            if (label !== after) changes.push({item, after});
+          }
+          if (count > 80) continue;
+          const title = sheet.name + (items === data.nodes ? ' · Блок' : ' · Связь');
+          const row = toolRow(dialog, title, '', item, sheet.id);
+          const fragment = row.querySelector('span');
+          const mark = document.createElement('mark');
+          mark.textContent = match[0];
+          const start = match.index, end = start + match[0].length;
+          fragment.append(start > 55 ? '…' + label.slice(start - 55, start) : label.slice(0, start),
+            mark, label.slice(end, end + 80), end + 80 < label.length ? '…' : '');
+          results.append(row);
+        }
+      }
+    }
+    if (changes.length) {
+      replace.disabled = false;
+      replace.textContent = 'Заменить на листе · подписей ' + changes.length;
+    }
+    info.textContent = !count ? 'Совпадений нет. Проверьте текст или настройки поиска.' :
+      'Найдено подписей — ' + count + (count > 80 ? '. Показаны первые 80. Уточните запрос.' : '. Нажмите на результат для перехода.');
+    list.append(results);
+  }
+
+  function open() {
+    closeMobilePanels();
+    group.open = false;
+    replacement.value = '';
+    group.querySelector('.tool-sheet').textContent = 'Лист «' + active().name + '». Заменятся все совпадения. Пустое поле удалит найденный текст.';
+    refresh();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    field.focus();
+    field.select();
+  }
+  dialog.querySelector('.tool-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    list.replaceChildren();
+    changes = [];
+    replacement.value = '';
+  });
+  dialog.addEventListener('input', refresh);
+  group.addEventListener('toggle', () => { if (dialog.open) refresh(); });
+  field.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing) {
+      event.preventDefault();
+      list.querySelector('button')?.click();
+    }
+  });
+  replace.addEventListener('click', () => {
+    refresh();
+    const count = changes.length;
+    if (!count) return;
+    if (!confirm('Изменить подписей на листе «' + active().name + '» — ' + count + '? Отменить замену можно одним действием.')) return;
+    saveHistory();
+    for (const {item, after} of changes) {
+      item.label = after;
+      if (item.type === 'text') recalcTextNodeSize(item);
+    }
+    dialog.close();
+    render(); updateProps(); updateStatus();
+    showToast('Изменено подписей — ' + count + '. Отмена — Ctrl+Z или ⌘Z');
+  });
+  document.querySelectorAll('.search-open').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', open);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.code !== 'KeyF' || !(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey ||
+        event.isComposing || event.target.isContentEditable ||
+        event.target.closest('input, textarea, select, dialog, #sheetRenameModal, #sheetCtxMenu')) return;
+    event.preventDefault();
+    if (!event.repeat) open();
+  });
+})();
