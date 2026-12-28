@@ -88,6 +88,7 @@
     <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnZoomIn" title="Приблизить">＋</button>
     <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnZoomOut" title="Отдалить">－</button>
     <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnFit" title="Вписать в экран (F)">⊡ Вписать</button>
+    <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnReport" aria-haspopup="dialog" title="Печать схемы или сохранение в PDF">В отчёт</button>
     <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnExportSVG">↓ SVG</button>
     <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnExportPNG">↓ PNG</button>
     <button class="btn font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent" id="btnExportJPEG">↓ JPEG</button>
@@ -641,6 +642,28 @@
 <div id="tooltip" class="fixed dark:bg-dark-panel bg-white dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 px-2.5 py-1 rounded-[5px] text-[11px] font-mono pointer-events-none z-[9999] hidden"></div>
 
 <!-- Import Modal -->
+<dialog id="reportModal" aria-labelledby="reportTitle">
+  <div class="report-heading">
+    <h2 id="reportTitle">Схема для отчёта</h2>
+    <button id="closeReport" aria-label="Закрыть" autofocus>×</button>
+  </div>
+  <div class="report-grid">
+    <div id="reportPreview" aria-hidden="true"></div>
+    <div class="report-options">
+      <p class="report-label">Активный лист</p>
+      <strong id="reportName"></strong>
+      <label for="pageDirection">Ориентация A4</label>
+      <select id="pageDirection">
+        <option value="portrait">Книжная</option>
+        <option value="landscape">Альбомная</option>
+      </select>
+      <button class="report-action" id="printDiagram">Печать / PDF</button>
+      <p>Для PDF выберите «Сохранить как PDF» в окне печати браузера. Отключите колонтитулы, если видны адрес и дата.</p>
+    </div>
+  </div>
+</dialog>
+<div id="printSheet" aria-hidden="true"></div>
+
 <dialog id="importModal" aria-label="Импорт JSON">
   <div class="dark:bg-dark-panel bg-white dark:border-dark-border border-light-border border rounded-xl p-6 min-w-[360px] max-w-[90vw]">
     <h3 class="text-base font-semibold mb-4 dark:text-gray-100 text-gray-800">Импорт JSON</h3>
@@ -674,6 +697,8 @@
     onclick="document.getElementById('btnExportJSON').click();closeMoreMenu()">↓ Экспорт JSON</button>
   <button class="mmm-btn dark:hover:bg-dark-surface hover:bg-light-bg dark:text-gray-200 text-gray-700"
     onclick="document.getElementById('btnImportJSON').click();closeMoreMenu()">↑ Импорт JSON</button>
+  <button class="mmm-btn dark:hover:bg-dark-surface hover:bg-light-bg dark:text-gray-200 text-gray-700"
+    onclick="closeMoreMenu();openReport()">В отчёт · Печать / PDF</button>
   <!-- divider -->
   <div style="height:1px;margin:4px 0" class="dark:bg-dark-border bg-light-border"></div>
   <!-- Theme toggle -->
@@ -3493,7 +3518,7 @@ document.getElementById('paletteCustomShape').addEventListener('click', () => {
 
 // Keyboard: Escape cancels drawing, Enter finalizes
 document.addEventListener('keydown', e => {
-  if (e.target.closest?.('#importModal, #sheetRenameModal, #sheetCtxMenu')) return;
+  if (e.target.closest?.('#importModal, #sheetRenameModal, #sheetCtxMenu, #reportModal')) return;
   if (pathDrawMode) {
     if (e.key === 'Escape') { cancelPathDraw(); e.preventDefault(); }
     if (e.key === 'Enter') {
@@ -4857,7 +4882,7 @@ function selectAll() {
 }
 
 document.addEventListener('keydown', e => {
-  if (e.target.closest?.('#importModal, #sheetRenameModal, #sheetCtxMenu')) return;
+  if (e.target.closest?.('#importModal, #sheetRenameModal, #sheetCtxMenu, #reportModal')) return;
   const tag = e.target.tagName;
   const isEditing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || e.target.isContentEditable;
 
@@ -5056,6 +5081,61 @@ function buildExportSvg() {
   svgClone.querySelector('#canvasGroup').removeAttribute('transform');
   return {svgClone, w, h};
 }
+// Keep diagram printing independent of the editor's pan, theme and selection.
+const reportDialog = document.getElementById('reportModal');
+const reportPreview = document.getElementById('reportPreview');
+const printSheet = document.getElementById('printSheet');
+const pageDirection = document.getElementById('pageDirection');
+const pageRule = document.createElement('style');
+document.head.append(pageRule);
+
+function paperDiagram(built, prefix) {
+  const copy = built.svgClone.cloneNode(true);
+  copy.removeAttribute('id');
+  copy.removeAttribute('class');
+  copy.removeAttribute('style');
+  copy.querySelectorAll('[id]').forEach(el => { el.id = prefix + el.id; });
+  copy.querySelectorAll('[marker-end]').forEach(el => {
+    el.setAttribute('marker-end', el.getAttribute('marker-end').replace('url(#', 'url(#' + prefix));
+  });
+  return copy;
+}
+function setPaperDirection(direction) {
+  const landscape = direction === 'landscape';
+  pageRule.textContent = '@page { size: A4 ' + (landscape ? 'landscape' : 'portrait') + '; margin: 12mm; }';
+  reportPreview.classList.toggle('landscape', landscape);
+}
+function openReport() {
+  const built = buildExportSvg();
+  if (!built) return;
+  document.getElementById('reportName').textContent = sheets.find(sheet => sheet.id === activeSheetId).name;
+  reportPreview.replaceChildren(paperDiagram(built, 'preview-'));
+  pageDirection.value = built.w > built.h ? 'landscape' : 'portrait';
+  setPaperDirection(pageDirection.value);
+  reportDialog.showModal();
+}
+pageDirection.addEventListener('change', () => setPaperDirection(pageDirection.value));
+document.getElementById('btnReport').addEventListener('click', openReport);
+document.getElementById('closeReport').addEventListener('click', () => reportDialog.close());
+document.getElementById('printDiagram').addEventListener('click', () => window.print());
+reportDialog.addEventListener('close', () => {
+  reportPreview.replaceChildren();
+  pageRule.textContent = '';
+});
+
+// Also handle the browser's own Print command, including Ctrl+P and ⌘P.
+window.addEventListener('beforeprint', () => {
+  printSheet.replaceChildren();
+  if (!nodes.length && !edges.length) return;
+  const built = buildExportSvg();
+  setPaperDirection(reportDialog.open ? pageDirection.value : built.w > built.h ? 'landscape' : 'portrait');
+  printSheet.append(paperDiagram(built, 'paper-'));
+});
+window.addEventListener('afterprint', () => {
+  printSheet.replaceChildren();
+  if (!reportDialog.open) pageRule.textContent = '';
+});
+
 document.getElementById('btnExportSVG').addEventListener('click', () => {
   const built = buildExportSvg();
   if (!built) return;
