@@ -629,6 +629,12 @@
   </div>
 </div>
 
+<div id="sheetRecovery" hidden>
+  <span role="status">Лист удалён</span>
+  <button id="recoverSheet">Вернуть</button>
+  <button id="dismissRecovery" aria-label="Скрыть уведомление">×</button>
+</div>
+
 <!-- Sheet rename modal -->
 <div id="sheetRenameModal" style="display:none;position:fixed;inset:0;z-index:2000;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);">
   <div class="dark:bg-dark-panel bg-white dark:border-dark-border border-light-border border rounded-xl p-5" style="min-width:260px;">
@@ -5950,6 +5956,27 @@ function addSheet() {
   }, 50);
 }
 
+// Single undo slot, held in memory only. Deleted sheets never enter project exports.
+let lastRemovedSheet = null;
+const recoveryNotice = document.getElementById('sheetRecovery');
+let recoveryTimer;
+function hideRecovery() {
+  clearTimeout(recoveryTimer);
+  recoveryNotice.hidden = true;
+}
+function recoverSheet() {
+  if (!lastRemovedSheet) return;
+  const {sheet, index} = lastRemovedSheet;
+  hideRecovery();
+  lastRemovedSheet = null;
+  saveCurrentSheet();
+  sheets.splice(index, 0, sheet);
+  activateSheet(sheet);
+  focusSheet(sheet.id);
+}
+document.getElementById('recoverSheet').addEventListener('click', recoverSheet);
+document.getElementById('dismissRecovery').addEventListener('click', hideRecovery);
+
 function deleteSheet(id) {
   if (sheets.length <= 1) return;
   const idx = sheets.findIndex(s => s.id === id);
@@ -5957,7 +5984,17 @@ function deleteSheet(id) {
   const hasContent = id === activeSheetId
     ? nodes.length || edges.length
     : sheets[idx].nodes.length || sheets[idx].edges.length;
-  if (hasContent && !confirm('Удалить лист «' + sheets[idx].name + '» со всей схемой? Отменить удаление листа нельзя.')) return;
+  if (hasContent) {
+    const warning = lastRemovedSheet
+      ? 'Предыдущий удалённый лист «' + lastRemovedSheet.sheet.name + '» уже нельзя будет вернуть.'
+      : 'Последний удалённый лист со схемой можно вернуть через меню ⋯ до перезагрузки страницы.';
+    if (!confirm('Удалить лист «' + sheets[idx].name + '» со всей схемой? ' + warning)) return;
+    if (id === activeSheetId) saveCurrentSheet();
+    lastRemovedSheet = {sheet: sheets[idx], index: idx};
+    hideRecovery();
+    recoveryNotice.hidden = false;
+    recoveryTimer = setTimeout(hideRecovery, 10000);
+  }
   sheets.splice(idx, 1);
   if (activeSheetId === id) {
     const nextIdx = Math.min(idx, sheets.length - 1);
@@ -6010,7 +6047,7 @@ function showSheetContextMenu(e, id, name) {
   menu.id = 'sheetCtxMenu';
   menu.style.cssText = `
     position:fixed;left:${e.clientX}px;top:-9999px;z-index:3000;
-    min-width:160px;border-radius:8px;overflow:hidden;
+    min-width:160px;border-radius:8px;max-height:calc(100dvh - 8px);overflow:auto;
     background:${dark ? '#131828' : '#ffffff'};
     border:1px solid ${dark ? '#1e2540' : '#dde1ec'};
     box-shadow:0 8px 24px rgba(0,0,0,0.35);
@@ -6023,6 +6060,7 @@ function showSheetContextMenu(e, id, name) {
     { label: '→  Сдвинуть вправо', action: () => moveSheet(id, 1), disabled: sheets.at(-1).id === id },
     { label: '🗑  Удалить', action: () => deleteSheet(id), danger: true, disabled: sheets.length <= 1 },
   ];
+  if (lastRemovedSheet) items.push({label: '↶  Вернуть удалённый лист', action: recoverSheet});
   items.forEach(item => {
     const el = document.createElement('button');
     el.disabled = !!item.disabled;

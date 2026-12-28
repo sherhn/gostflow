@@ -1505,3 +1505,14 @@ button.tool-result::after { content: '→'; position: absolute; right: 12px; top
 #replaceGroup p { margin-top: 10px; font-size: 13px; }
 #applyReplacement { font-weight: 600; margin-top: 10px; background: #086c56; color: white; border-radius: 9px; padding: 10px; }
 #applyReplacement:disabled { opacity: .5; cursor: default; }
+
+#sheetRecovery:not([hidden]) {
+  position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%); z-index: 225;
+  display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 5px 8px 5px 16px; border-radius: 12px; box-shadow: 0 6px 26px #0e23342b;
+  background: #19304a; color: white; font: 14px/1.35 system-ui, sans-serif;
+}
+#sheetRecovery button { padding: 10px 6px; cursor: pointer; color: #97f4d1; font-weight: 650; }
+#sheetRecovery button:hover { text-decoration: underline; }
+#sheetRecovery #dismissRecovery { color: white; font-size: 19px; }
+@media print { #sheetRecovery { display: none !important; } }
