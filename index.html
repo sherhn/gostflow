@@ -378,6 +378,7 @@
         <p>Для выравнивания выделите блоки рамкой или с Shift.</p>
         <button id="startBlank">＋ Новый пустой лист</button>
         <button id="openSaved">Открыть JSON</button>
+        <button class="python-open" hidden>Из кода Python →</button>
         <div class="template-picker">
           <label for="templateName">Готовая схема</label>
           <select id="templateName"></select>
@@ -643,6 +644,43 @@
 <div id="tooltip" class="fixed dark:bg-dark-panel bg-white dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 px-2.5 py-1 rounded-[5px] text-[11px] font-mono pointer-events-none z-[9999] hidden"></div>
 
 <!-- Import Modal -->
+<dialog id="pythonModal" aria-labelledby="pythonTitle">
+  <div class="py-heading">
+    <h2 id="pythonTitle">Из Python в блок-схему</h2>
+    <button type="button" class="py-close" aria-label="Закрыть">×</button>
+  </div>
+  <div class="py-grid">
+    <section class="py-source">
+      <label for="pyExample">С чего начать</label>
+      <select id="pyExample">
+        <option value="custom">Свой код</option>
+        <option value="sign">Чётное или нечётное · if</option>
+        <option value="sum">Сумма от 1 до N · for</option>
+        <option value="digits">Сумма цифр · while</option>
+        <option value="count">Положительные числа · for + if</option>
+      </select>
+      <label for="pyCode">Код Python</label>
+      <textarea id="pyCode" rows="10" wrap="off" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="pyHint" placeholder="Вставьте короткую программу"></textarea>
+      <p id="pyHint">До 24 команд. Присваивания, input, print, if / elif / else, for и while. Используйте пробелы для отступов.</p>
+      <p>Код остаётся в этой вкладке. Редактор читает структуру без запуска и проверки выражений. Используйте учебные данные.</p>
+    </section>
+    <section class="py-result" aria-label="Предпросмотр">
+      <div class="py-controls">
+        <strong>Схема</strong>
+        <button id="pyScale" type="button">Увеличить</button>
+      </div>
+      <div class="py-paper" tabindex="0"></div>
+      <p id="pyStatus" role="status"></p>
+      <button id="pyErrorLine" type="button" hidden>Перейти к строке</button>
+    </section>
+  </div>
+  <div class="py-foot">
+    <span>Текущий лист сохранится</span>
+    <button id="pyCreate" disabled>Открыть на новом листе →</button>
+  </div>
+</dialog>
+<script defer src="/python-flow.js"></script>
+
 <dialog id="reportModal" aria-labelledby="reportTitle">
   <div class="report-heading">
     <h2 id="reportTitle">Схема для отчёта</h2>
@@ -706,6 +744,7 @@
     onclick="document.getElementById('btnImportJSON').click();closeMoreMenu()">↑ Импорт JSON</button>
   <button class="mmm-btn dark:hover:bg-dark-surface hover:bg-light-bg dark:text-gray-200 text-gray-700"
     onclick="closeMoreMenu();openReport()">В отчёт · Печать / PDF</button>
+  <button class="mmm-btn python-open" hidden>Из кода Python →</button>
   <!-- divider -->
   <div style="height:1px;margin:4px 0" class="dark:bg-dark-border bg-light-border"></div>
   <!-- Theme toggle -->
@@ -1540,7 +1579,7 @@ function segmentClear(ax, ay, bx, by, blockers) {
 
 // Robust A*-based orthogonal router for one edge
 // Returns { pts, sp, ep }
-function buildOrthogonalWaypoints(edge, src, dst) {
+function buildOrthogonalWaypoints(edge, src, dst, nodesInSheet = nodes) {
   const MARGIN = 20;
   const STUB = 28;
 
@@ -1563,7 +1602,7 @@ function buildOrthogonalWaypoints(edge, src, dst) {
   const ey = ep.py + td[1] * STUB;
 
   // Blocker rects: all nodes except src/dst (with margin)
-  const blockers = nodes
+  const blockers = nodesInSheet
     .filter(n => n.id !== src.id && n.id !== dst.id && n.type !== 'text')
     .map(n => ({ x: n.x - MARGIN, y: n.y - MARGIN, w: n.w + MARGIN*2, h: n.h + MARGIN*2 }));
 
@@ -1822,7 +1861,7 @@ function fallbackRoute(sx, sy, fd, ex, ey, td) {
   }
 }
 
-function getEdgePath(edge) {
+function getEdgePath(edge, nodesInSheet = nodes) {
   // Free-drawn path: user placed explicit waypoints, just connect them
   if (edge.customWaypoints && edge.customWaypoints.length >= 2) {
     const pts = edge.customWaypoints;
@@ -1831,8 +1870,8 @@ function getEdgePath(edge) {
     return d;
   }
 
-  const src = nodes.find(n => n.id === edge.from);
-  const dst = nodes.find(n => n.id === edge.to);
+  const src = nodesInSheet.find(n => n.id === edge.from);
+  const dst = nodesInSheet.find(n => n.id === edge.to);
   if (!src || !dst) return '';
 
   if (edgeStyle === "curved") {
@@ -1854,7 +1893,7 @@ function getEdgePath(edge) {
   }
 
   // Orthogonal with A* obstacle avoidance
-  const { pts } = buildOrthogonalWaypoints(edge, src, dst);
+  const { pts } = buildOrthogonalWaypoints(edge, src, dst, nodesInSheet);
   return waypointsToPath(pts);
 }
 
@@ -1916,6 +1955,11 @@ function isDark() { return document.documentElement.classList.contains('dark'); 
 
 function render(forExport = false) {
   applyTransform();
+  drawGraph(forExport, g, nodes, edges);
+}
+
+// A detached preview can use the same shapes and routing without editing the current sheet.
+function drawGraph(forExport, g, nodes, edges) {
   g.innerHTML = '';
 
   const isGost = diagramStyle === 'gost';
@@ -1937,7 +1981,7 @@ function render(forExport = false) {
 
   // Draw edges
   edges.forEach(edge => {
-    const path = getEdgePath(edge);
+    const path = getEdgePath(edge, nodes);
     if (!path) return;
     const isSelected = !forExport && (selectedId === edge.id || selectedIds.has(edge.id));
     // Wide invisible hit area – same path but thick transparent stroke for easy clicking/dragging
@@ -3525,7 +3569,7 @@ document.getElementById('paletteCustomShape').addEventListener('click', () => {
 
 // Keyboard: Escape cancels drawing, Enter finalizes
 document.addEventListener('keydown', e => {
-  if (e.target.closest?.('#importModal, #sheetRenameModal, #sheetCtxMenu, #reportModal')) return;
+  if (e.target.closest?.('#importModal, #sheetRenameModal, #sheetCtxMenu, #reportModal, #pythonModal')) return;
   if (pathDrawMode) {
     if (e.key === 'Escape') { cancelPathDraw(); e.preventDefault(); }
     if (e.key === 'Enter') {
@@ -4889,7 +4933,7 @@ function selectAll() {
 }
 
 document.addEventListener('keydown', e => {
-  if (e.target.closest?.('#importModal, #sheetRenameModal, #sheetCtxMenu, #reportModal')) return;
+  if (e.target.closest?.('#importModal, #sheetRenameModal, #sheetCtxMenu, #reportModal, #pythonModal')) return;
   const tag = e.target.tagName;
   const isEditing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || e.target.isContentEditable;
 

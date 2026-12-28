@@ -1411,3 +1411,54 @@ html:not(.dark) #statusBar > div:not(#sheetsStrip), html:not(.dark) #propsEmpty 
   #printDiagram { margin-top: 12px; }
 }
 #reportModal .report-help { display: block; margin: 5px 0; color: var(--report-green); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Local Python diagram builder */
+#propsEmpty .python-open[hidden], .python-open[hidden], #pythonModal [hidden] { display: none; }
+#pythonModal {
+  --ink: #19304a; --muted: #52657d; --panel: #fff; --edge: #d3dee6;
+  --wash: #eef4f6; --green: #00684f;
+  margin: auto; padding: 0; border: 1px solid var(--edge); border-radius: 18px;
+  color: var(--ink); background: var(--panel); width: min(94vw, 910px);
+  max-height: 94dvh; font: 14px/1.45 system-ui, sans-serif;
+}
+.dark #pythonModal {
+  --ink: #f0f4ff; --muted: #bac9df; --panel: #171e30; --edge: #37455a;
+  --wash: #222c41; --green: #8bf3cc; color-scheme: dark;
+}
+#pythonModal::backdrop { background: rgb(6 17 30 / 60%); }
+#pythonModal button { cursor: pointer; font-weight: 650; color: var(--green); }
+#pythonModal :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.py-heading, .py-foot, .py-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.py-heading, .py-foot { padding: 14px 22px; }
+.py-heading { border-bottom: 1px solid var(--edge); }
+.py-heading h2 { font-size: 21px; font-weight: 700; }
+#pythonModal .py-close { font: 24px/1 system-ui; width: 36px; height: 36px; color: var(--muted); }
+.py-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.py-grid section { min-width: 0; padding: 22px; }
+.py-result { background: var(--wash); display: flex; flex-direction: column; }
+.py-grid p, .py-foot span { font-size: 13px; color: var(--muted); }
+.py-grid p { margin-top: 12px; }
+.py-source label { display: block; font-weight: 650; margin-bottom: 7px; }
+#pyExample { background: var(--wash); color: var(--ink); width: 100%; padding: 9px; margin-bottom: 18px; border: 1px solid var(--edge); border-radius: 9px; }
+#pyCode { width: 100%; min-height: 155px; height: clamp(155px, 33dvh, 360px); background: #102b29; color: #d5fcee; padding: 14px; border-radius: 10px; font: 15px/1.6 monospace; resize: vertical; }
+.py-paper { position: relative; background: white; border-radius: 10px; min-height: 220px; overflow: auto; height: 0; flex: 1; margin-top: 14px; }
+.py-paper:empty { display: none; }
+.py-paper svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
+.py-paper.large svg { width: max(100%, var(--diagram-width)); height: max(100%, var(--diagram-height)); }
+.py-paper [data-line] { cursor: pointer !important; }
+.py-paper :is(.py-current, [data-line]:hover) > :first-child { fill: #b6f3dd; stroke: #00684f; stroke-width: 4; }
+#pyStatus.py-error { color: #bb303e; padding: 12px; border-radius: 10px; background: #fff1ef; }
+#pyErrorLine { margin-top: 12px; align-self: flex-start; }
+.py-foot { border-top: 1px solid var(--edge); }
+#pythonModal #pyCreate { background: #086c56; color: white; border-radius: 10px; padding: 12px 20px; }
+#pythonModal button:disabled { opacity: .5; cursor: default; }
+#pythonModal button:enabled:hover { text-decoration: underline; }
+@media (max-width: 700px) {
+  .py-grid { grid-template-columns: 1fr; }
+  .py-grid section, .py-heading, .py-foot { padding: 14px; }
+  .py-heading h2 { font-size: 17px; }
+  #pyCode { font-size: 16px; height: 180px; }
+  .py-paper { flex: none; height: 310px; }
+  .py-foot { flex-direction: column; gap: 5px; }
+  #pyCreate { width: 100%; }
+}
