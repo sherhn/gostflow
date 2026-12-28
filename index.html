@@ -659,6 +659,11 @@
       </select>
       <button class="report-action" id="printDiagram">Печать / PDF</button>
       <p>Для PDF выберите «Сохранить как PDF» в окне печати браузера. Отключите колонтитулы, если видны адрес и дата.</p>
+      <div class="report-image">
+        <button id="copyDiagram" class="report-action">Скопировать PNG</button>
+        <p id="copyInfo" role="status"></p>
+        <button id="saveReportImage">Скачать PNG на белом фоне</button>
+      </div>
     </div>
   </div>
 </dialog>
@@ -5110,6 +5115,11 @@ function openReport() {
   if (!built) return;
   document.getElementById('reportName').textContent = sheets.find(sheet => sheet.id === activeSheetId).name;
   reportPreview.replaceChildren(paperDiagram(built, 'preview-'));
+  const canCopy = !!(window.ClipboardItem && navigator.clipboard?.write);
+  copyDiagram.hidden = !canCopy;
+  copyInfo.textContent = canCopy
+    ? 'Вставьте картинку на белом фоне в документ или презентацию.'
+    : 'Копирование недоступно в браузере. Скачайте файл и вставьте его в документ.';
   pageDirection.value = built.w > built.h ? 'landscape' : 'portrait';
   setPaperDirection(pageDirection.value);
   reportDialog.showModal();
@@ -5144,36 +5154,82 @@ document.getElementById('btnExportSVG').addEventListener('click', () => {
   a.download = 'flowchart.svg'; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
-function exportRaster(format) {
-  const built = buildExportSvg();
-  if (!built) return;
+async function renderRaster(built, format, whiteBackground) {
   const {svgClone, w, h} = built;
-  const scale = 2;
   const canvasEl = document.createElement('canvas');
-  canvasEl.width = w*scale; canvasEl.height = h*scale;
+  const scale = 2;
+  canvasEl.width = w * scale;
+  canvasEl.height = h * scale;
   const ctx = canvasEl.getContext('2d');
-  if (format === 'jpeg') {
-    // JPEG has no alpha channel, so a background must be filled to avoid black
-    ctx.fillStyle = '#ffffff';
+  if (!ctx) throw new Error('Canvas unavailable');
+  if (whiteBackground) {
+    ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, canvasEl.width, canvasEl.height);
   }
   const svgData = new XMLSerializer().serializeToString(svgClone);
-  const svgBlob = new Blob([svgData], {type:'image/svg+xml;charset=utf-8'});
-  const url = URL.createObjectURL(svgBlob);
-  const img = new Image();
-  img.onload = () => {
+  const url = URL.createObjectURL(new Blob([svgData], {type:'image/svg+xml;charset=utf-8'}));
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
     ctx.drawImage(img, 0, 0, canvasEl.width, canvasEl.height);
+  } finally {
     URL.revokeObjectURL(url);
-    const mime = format === 'jpeg' ? 'image/jpeg' : 'image/png';
-    const ext = format === 'jpeg' ? 'jpg' : 'png';
-    canvasEl.toBlob(blob => {
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-      a.download = `flowchart.${ext}`; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    }, mime, 0.95);
-  };
-  img.src = url;
+  }
+  return new Promise((resolve, reject) => {
+    canvasEl.toBlob(blob => blob ? resolve(blob) : reject(new Error('Encoding failed')), 'image/' + format, 0.95);
+  });
 }
+function downloadRaster(blob, name) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+async function exportRaster(format) {
+  const built = buildExportSvg();
+  if (!built) return;
+  try {
+    const blob = await renderRaster(built, format, format === 'jpeg');
+    downloadRaster(blob, format === 'jpeg' ? 'flowchart.jpg' : 'flowchart.png');
+  } catch {
+    showToast('Не удалось создать картинку. Попробуйте скачать SVG.');
+  }
+}
+
+const copyDiagram = document.getElementById('copyDiagram');
+const copyInfo = document.getElementById('copyInfo');
+const saveReportImage = document.getElementById('saveReportImage');
+async function exportReportImage(copy) {
+  const built = buildExportSvg();
+  if (!built) return;
+  const preview = reportPreview.firstElementChild;
+  copyDiagram.disabled = saveReportImage.disabled = true;
+  copyInfo.textContent = 'Готовим PNG…';
+  let message;
+  try {
+    if (copy) {
+      // Start the clipboard write synchronously during the click (needed by WebKit).
+      const image = renderRaster(built, 'png', true);
+      const item = new ClipboardItem({'image/png': image});
+      await Promise.all([image, navigator.clipboard.write([item])]);
+      message = 'Схема скопирована. Вставьте её в документ с помощью Ctrl+V или ⌘V.';
+    } else {
+      const blob = await renderRaster(built, 'png', true);
+      downloadRaster(blob, 'flowchart-report.png');
+      message = 'PNG готов. Вставьте файл в документ как рисунок.';
+    }
+  } catch {
+    message = copy ? 'Не удалось скопировать. Скачайте PNG и вставьте файл как рисунок.'
+      : 'Не удалось создать картинку. Попробуйте скачать SVG из редактора.';
+  } finally {
+    copyDiagram.disabled = saveReportImage.disabled = false;
+    if (reportPreview.firstElementChild === preview) copyInfo.textContent = message;
+  }
+}
+copyDiagram.addEventListener('click', () => exportReportImage(true));
+saveReportImage.addEventListener('click', () => exportReportImage(false));
 document.getElementById('btnExportPNG').addEventListener('click', () => exportRaster('png'));
 document.getElementById('btnExportJPEG').addEventListener('click', () => exportRaster('jpeg'));
 function downloadJson(filename, data) {

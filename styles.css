@@ -1399,3 +1399,14 @@ html:not(.dark) #statusBar > div:not(#sheetsStrip), html:not(.dark) #propsEmpty 
   #printSheet { display: block; }
   #printSheet svg { width: 100%; height: 99vh; display: block; }
 }
+
+.report-image { border-top: 1px solid var(--report-line); margin-top: 18px; padding-top: 16px; }
+#copyDiagram { color: var(--report-green); border-color: currentColor; margin-top: 0; }
+#copyDiagram:hover { background: var(--report-panel); }
+#saveReportImage { color: var(--report-green); font-size: 13px; font-weight: 650; padding: 8px 0; text-align: left; }
+#saveReportImage:hover { text-decoration: underline; }
+#reportModal button:disabled { opacity: .65; cursor: wait; }
+@media(max-width: 590px) {
+  .report-image { margin-top: 12px; padding-top: 12px; }
+  #printDiagram { margin-top: 12px; }
+}
