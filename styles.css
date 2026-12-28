@@ -1463,3 +1463,32 @@ html:not(.dark) #statusBar > div:not(#sheetsStrip), html:not(.dark) #propsEmpty 
   .py-foot { flex-direction: column; gap: 5px; }
   #pyCreate { width: 100%; }
 }
+
+/* Diagram tools */
+.sheet-tool { cursor: pointer; color: #00684f; font: 600 12px system-ui, sans-serif; }
+.dark .sheet-tool { color: #83f6cd; }
+.sheet-tool:hover { text-decoration: underline; }
+.sheet-window {
+  --ink: #19304a; --muted: #52657d; --panel: #fff; --edge: #d3dee6;
+  --wash: #eef7f3; --green: #00684f;
+  margin: auto; padding: 0; border: 1px solid var(--edge); border-radius: 17px;
+  color: var(--ink); background: var(--panel); width: min(94vw, 560px);
+  max-height: 88dvh; font: 14px/1.5 system-ui, sans-serif; overflow-wrap: anywhere;
+}
+.dark .sheet-window {
+  --ink: #f0f4ff; --muted: #bac9df; --panel: #171e30; --edge: #37455a;
+  --wash: #15362f; --green: #8bf3cc; color-scheme: dark;
+}
+.sheet-window::backdrop { background: rgb(6 17 30 / 60%); }
+.sheet-window button { cursor: pointer; }
+.sheet-window :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.tool-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; background: var(--panel); padding: 12px 20px; border-bottom: 1px solid var(--edge); position: sticky; top: 0; z-index: 1; }
+.tool-head h2 { font-size: 19px; font-weight: 700; }
+.tool-close { font: 24px/1 system-ui; width: 36px; height: 36px; color: var(--muted); }
+.tool-content { padding: 20px; }
+.tool-sheet { margin-bottom: 8px; color: var(--muted); }
+.tool-list { display: grid; gap: 8px; margin-block: 14px; }
+.tool-result { position: relative; display: grid; gap: 4px; padding: 12px 34px 12px 14px; text-align: left; border: 1px solid var(--edge); border-radius: 10px; }
+.tool-result span, .tool-note { color: var(--muted); font-size: 13px; }
+button.tool-result:hover { border-color: var(--green); background: var(--wash); }
+button.tool-result::after { content: '→'; position: absolute; right: 12px; top: 12px; color: var(--green); }

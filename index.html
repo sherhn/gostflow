@@ -619,6 +619,7 @@
     <div>Узлы: <span class="text-accent" id="statNodes">0</span></div>
     <div>Связи: <span class="text-accent" id="statEdges">0</span></div>
     <button id="zoomReset" class="cursor-pointer" title="Вернуть масштаб 100%">Масштаб: <span class="text-accent" id="statZoom">100</span>%</button>
+    <button class="sheet-tool inspect-open" hidden>Проверить схему</button>
     <div id="statMode">Режим: <span class="text-accent">просмотр</span></div>
   </div>
   <div class="ml-auto px-4 font-mono text-[10px] dark:text-gray-500 text-gray-400">
@@ -644,6 +645,20 @@
 <div id="tooltip" class="fixed dark:bg-dark-panel bg-white dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 px-2.5 py-1 rounded-[5px] text-[11px] font-mono pointer-events-none z-[9999] hidden"></div>
 
 <!-- Import Modal -->
+<dialog class="sheet-window" id="inspectModal" aria-labelledby="inspectTitle">
+  <div class="tool-head">
+    <h2 id="inspectTitle">Проверка схемы</h2>
+    <button class="tool-close" aria-label="Закрыть" autofocus>×</button>
+  </div>
+  <div class="tool-content">
+    <p class="tool-sheet"></p>
+    <strong id="inspectSummary"></strong>
+    <div class="tool-list"></div>
+    <p class="tool-note">Проверяются связи между блоками, направления переходов и подписи ветвей. Произвольные линии и комментарии могут быть частью оформления. Проверка не оценивает вычисления.</p>
+  </div>
+</dialog>
+<script defer src="/sheet-tools.js"></script>
+
 <dialog id="pythonModal" aria-labelledby="pythonTitle">
   <div class="py-heading">
     <h2 id="pythonTitle">Из Python в блок-схему</h2>
@@ -746,6 +761,7 @@
   <button class="mmm-btn dark:hover:bg-dark-surface hover:bg-light-bg dark:text-gray-200 text-gray-700"
     onclick="closeMoreMenu();openReport()">В отчёт · Печать / PDF</button>
   <button class="mmm-btn python-open" hidden>Из кода Python →</button>
+  <button class="mmm-btn inspect-open" hidden>Проверить схему</button>
   <!-- divider -->
   <div style="height:1px;margin:4px 0" class="dark:bg-dark-border bg-light-border"></div>
   <!-- Theme toggle -->
@@ -3570,7 +3586,7 @@ document.getElementById('paletteCustomShape').addEventListener('click', () => {
 
 // Keyboard: Escape cancels drawing, Enter finalizes
 document.addEventListener('keydown', e => {
-  if (e.target.closest?.('#importModal, #sheetRenameModal, #sheetCtxMenu, #reportModal, #pythonModal')) return;
+  if (e.target.closest?.('dialog, #sheetRenameModal, #sheetCtxMenu')) return;
   if (pathDrawMode) {
     if (e.key === 'Escape') { cancelPathDraw(); e.preventDefault(); }
     if (e.key === 'Enter') {
@@ -4934,7 +4950,7 @@ function selectAll() {
 }
 
 document.addEventListener('keydown', e => {
-  if (e.target.closest?.('#importModal, #sheetRenameModal, #sheetCtxMenu, #reportModal, #pythonModal')) return;
+  if (e.target.closest?.('dialog, #sheetRenameModal, #sheetCtxMenu')) return;
   const tag = e.target.tagName;
   const isEditing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || e.target.isContentEditable;
 
