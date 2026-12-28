@@ -1410,3 +1410,4 @@ html:not(.dark) #statusBar > div:not(#sheetsStrip), html:not(.dark) #propsEmpty 
   .report-image { margin-top: 12px; padding-top: 12px; }
   #printDiagram { margin-top: 12px; }
 }
+#reportModal .report-help { display: block; margin: 5px 0; color: var(--report-green); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
