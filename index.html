@@ -621,6 +621,7 @@
     <button id="zoomReset" class="cursor-pointer" title="Вернуть масштаб 100%">Масштаб: <span class="text-accent" id="statZoom">100</span>%</button>
     <button class="sheet-tool search-open" hidden title="Найти подпись (Ctrl+F / ⌘F)" aria-keyshortcuts="Control+F Meta+F">Найти</button>
     <button class="sheet-tool inspect-open" hidden>Проверить схему</button>
+  <button class="sheet-tool walk-open" hidden>По шагам</button>
     <div id="statMode">Режим: <span class="text-accent">просмотр</span></div>
   </div>
   <div class="ml-auto px-4 font-mono text-[10px] dark:text-gray-500 text-gray-400">
@@ -688,6 +689,34 @@
   </div>
 </dialog>
 <script defer src="/sheet-tools.js"></script>
+
+<dialog class="sheet-window" id="walkModal" aria-labelledby="walkTitle">
+  <div class="tool-head">
+    <h2 id="walkTitle">Схема по шагам</h2>
+    <button class="tool-close" aria-label="Закрыть">×</button>
+  </div>
+  <div class="walk-layout">
+    <div id="walkPicture" aria-hidden="true"></div>
+    <div class="walk-panel">
+      <div role="status" aria-atomic="true">
+        <p id="walkProgress"></p>
+        <h3 id="walkBlock" tabindex="-1"></h3>
+        <p id="walkHint" class="tool-note"></p>
+      </div>
+      <div id="walkChoices"></div>
+      <div class="walk-actions">
+        <button id="walkBack">← Назад</button>
+        <button id="walkReset">Сначала</button>
+        <button id="walkLocate">К блоку</button>
+      </div>
+      <label id="walkLog">Пройденные шаги
+        <select aria-label="Вернуться к шагу"></select>
+      </label>
+      <p class="tool-note">Считайте значения сами и выбирайте переходы по стрелкам. Схема останется без изменений.</p>
+    </div>
+  </div>
+</dialog>
+<script defer src="/walk.js"></script>
 
 <dialog id="pythonModal" aria-labelledby="pythonTitle">
   <div class="py-heading">
@@ -793,6 +822,7 @@
   <button class="mmm-btn python-open" hidden>Из кода Python →</button>
   <button class="mmm-btn search-open" hidden>Найти и заменить</button>
   <button class="mmm-btn inspect-open" hidden>Проверить схему</button>
+  <button class="mmm-btn walk-open" hidden>По шагам</button>
   <!-- divider -->
   <div style="height:1px;margin:4px 0" class="dark:bg-dark-border bg-light-border"></div>
   <!-- Theme toggle -->

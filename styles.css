@@ -1516,3 +1516,37 @@ button.tool-result::after { content: '→'; position: absolute; right: 12px; top
 #sheetRecovery button:hover { text-decoration: underline; }
 #sheetRecovery #dismissRecovery { color: white; font-size: 19px; }
 @media print { #sheetRecovery { display: none !important; } }
+
+/* Manual walkthrough */
+#walkModal { width: min(94vw, 880px); }
+#walkModal [hidden], .walk-open[hidden] { display: none; }
+.walk-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+#walkPicture { background: var(--wash); overflow: hidden; }
+#walkPicture.walk-white { background: #fff; }
+#walkPicture svg { width: 100%; height: 100%; pointer-events: none; }
+#walkPicture svg > rect { stroke: #009371; stroke-width: 3; fill: #10b98112; vector-effect: non-scaling-stroke; }
+.walk-panel { min-width: 0; padding: 22px; max-height: calc(88dvh - 64px); overflow: auto; border-left: 1px solid var(--edge); }
+#walkPicture[hidden] + .walk-panel { grid-column: 1 / -1; }
+#walkProgress { color: var(--green); font-weight: 650; }
+#walkBlock { font-size: 22px; font-weight: 700; margin: 8px 0; white-space: pre-line; }
+#walkChoices { display: grid; gap: 8px; margin-block: 16px; }
+#walkChoices button { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-weight: 700; color: var(--green); background: var(--wash); border: 1px solid var(--edge); border-radius: 10px; text-align: left; padding: 12px; }
+#walkChoices button:hover { border-color: var(--green); }
+#walkChoices span { flex: 1 1 120px; color: var(--ink); font-weight: 500; }
+.walk-actions { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--green); font-weight: 650; margin-bottom: 12px; }
+.walk-actions button { min-height: 38px; }
+.walk-actions button:disabled { color: var(--muted); opacity: .6; cursor: default; }
+#walkLog { display: block; color: var(--muted); font-size: 13px; }
+#walkLog select { display: block; width: 100%; border: 1px solid var(--edge); border-radius: 8px; padding: 9px; margin: 6px 0 14px; color: var(--ink); background: var(--panel); font-size: 14px; }
+@media (min-width: 769px) and (max-width: 1000px) {
+  #statusBar > div:nth-child(2) { gap: 10px; }
+  #statMode { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 115px; }
+}
+@media (max-width: 680px) {
+  .walk-layout { display: block; }
+  #walkPicture { height: min(25dvh, 185px); border-bottom: 1px solid var(--edge); }
+  .walk-panel { padding: 16px; max-height: none; border: 0; }
+  #walkBlock { margin: 4px 0; font-size: 18px; }
+  #walkChoices { margin: 12px 0; }
+  #walkChoices button { padding: 10px; }
+}
