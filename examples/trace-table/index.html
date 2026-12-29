@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Таблица трассировки алгоритма по блок-схеме — примеры и тренажёр</title>
+  <meta name="description" content="Как заполнить таблицу трассировки цикла по блок-схеме. Подставьте свои числа, проверьте ответы или распечатайте задание для суммы, факториала и НОД.">
+  <link rel="canonical" href="https://gostflow.sherhn.space/examples/trace-table/">
+  <link rel="icon" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/examples/library.css">
+  <link rel="stylesheet" href="worksheet.css">
+  <script defer src="worksheet.js"></script>
+</head>
+<body>
+<header><nav><a class="brand" href="/">ГОСТ<span>Флоу</span></a>
+  <a href="/examples/">Примеры</a><a href="/">Редактор →</a></nav></header>
+<main>
+  <div class="intro">
+    <a class="tag" href="/examples/">← Практикум по алгоритмам</a>
+    <h1>Таблица трассировки по блок-схеме</h1>
+    <p>В каждой строке запишите значения переменных <strong>перед проверкой условия</strong>. Если ответ «Да», выполните тело цикла и перейдите на новую строку. На первом «Нет» остановитесь.</p>
+  </div>
+  <div class="work">
+    <section>
+      <div class="controls" hidden>
+        <label>Алгоритм
+          <select id="task">
+            <option value="sum">Сумма от 1 до N</option>
+            <option value="factorial">Факториал N!</option>
+            <option value="gcd">НОД по Евклиду</option>
+          </select>
+        </label>
+        <label><span id="firstLabel">N</span><input id="first" type="number" value="4" min="0" max="10" required autocomplete="off"></label>
+        <label hidden>b<input id="second" type="number" value="18" min="0" max="999" required autocomplete="off"></label>
+      </div>
+      <p class="limit" id="limit" hidden></p>
+      <div id="exercise">
+        <h2 id="problem">Сумма от 1 до N при N = 4</h2>
+        <p id="formula">Начните с i = 1 и S = 0. На ветви «Да» прибавьте i к S, затем увеличьте i на 1. На ветви «Нет» выведите S.</p>
+        <div class="modes" role="group" aria-label="Режим таблицы" hidden>
+          <button id="solution" aria-pressed="true">Решение</button>
+          <button id="practiceMode" aria-pressed="false">Заполнить самому</button>
+        </div>
+        <table aria-labelledby="problem">
+          <thead><tr><th scope="col">№</th><th scope="col">i</th><th scope="col">S</th><th scope="col">i ≤ N?</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>1</td><td>0</td><td>Да</td></tr>
+            <tr><th scope="row">2</th><td>2</td><td>1</td><td>Да</td></tr>
+            <tr><th scope="row">3</th><td>3</td><td>3</td><td>Да</td></tr>
+            <tr><th scope="row">4</th><td>4</td><td>6</td><td>Да</td></tr>
+            <tr><th scope="row">5</th><td>5</td><td>10</td><td>Нет</td></tr>
+          </tbody>
+        </table>
+        <p id="answer" role="status">Ответ 10. Повторений 4, проверок 5.</p>
+        <div class="actions">
+          <button id="check" hidden>Проверить ответы</button>
+          <button id="print" hidden>Печать / PDF</button>
+          <a id="lesson" href="/examples/sum/">Разбор и код →</a>
+        </div>
+      </div>
+    </section>
+    <div class="scheme">
+      <figure><img id="diagram" src="/examples/sum/diagram.svg" alt="Блок-схема суммы от 1 до N"></figure>
+      <a class="edit" id="walk" href="/?example=sum#walk">Пройти схему по шагам →</a>
+    </div>
+  </div>
+  <section class="faq">
+    <h2>Как заполнить таблицу без пропусков</h2>
+    <ol>
+      <li><strong>Выберите точку наблюдения.</strong> Здесь это ромб. В таблице для <a href="/examples/sum/">суммы от 1 до 4</a> первая строка содержит i = 1 и S = 0. Число 1 ещё не прибавили.</li>
+      <li><strong>Выполняйте команды по порядку.</strong> Во второй строке i = 2 и S = 1. После прибавления двойки получим S = 3, а затем i = 3. Если сначала увеличить i, потеряется первое слагаемое.</li>
+      <li><strong>Запишите выход.</strong> При i = 4 условие 4 ≤ 4 истинно. Прибавьте четвёрку и вернитесь к ромбу. Только пятая проверка, 5 ≤ 4, даёт «Нет». В этой строке и читаем ответ 10.</li>
+    </ol>
+    <h2>Что проверить на других данных</h2>
+    <p>Задайте N = 0 для суммы и <a href="/examples/factorial/">факториала</a>. В обоих случаях условие сразу ложно. Значение суммы останется нулём, а произведения — единицей. Если начать произведение с нуля, оно останется нулевым при любом N.</p>
+    <p>Для <a href="/examples/gcd/">алгоритма Евклида</a> возьмите 48 и 18. Остаток от деления равен 12, поэтому следующая пара — 18 и 12. Дальше получатся 12 и 6, затем 6 и 0. Нулевой делитель означает выход. НОД равен 6.</p>
+    <p>Для собственной схемы нажмите <a href="/">«По шагам» в редакторе</a>. На телефоне команда находится в меню. Если в цикле несколько условий, добавьте в таблицу столбец с названием проверяемого блока.</p>
+  </section>
+</main>
+<footer><a href="/examples/">Все блок-схемы</a><a href="/python-to-flowchart/">Блок-схема по коду Python →</a></footer>
+</body>
+</html>

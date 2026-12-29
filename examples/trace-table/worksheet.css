@@ -1,0 +1,57 @@
+.intro { max-width: 55rem; padding-block: 2rem; }
+h1 { font-size: clamp(2rem,4vw,3rem); margin-block: .6rem 1rem; }
+.work { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 5%; align-items: start; }
+.work section { background: var(--paper); border: 1px solid var(--line); padding: clamp(.85rem,2vw,1.7rem); border-radius: 20px; }
+.controls, .modes { display: flex; flex-wrap: wrap; gap: .75rem; }
+.controls label { display: grid; gap: .25rem; color: var(--muted); font-weight: 650; font-size: .87rem; }
+.controls label:first-child { flex: 1; }
+input, select, button { font: inherit; color: var(--ink); background: var(--paper); padding: .6rem; border: 1px solid var(--line); border-radius: 9px; }
+input, select { font-size: 1rem; }
+button, select { cursor: pointer; }
+.controls input { width: 5rem; }
+.limit { font-size: .84rem; margin-block: .5rem 1.4rem; }
+.error, [aria-invalid=true] { color: #b12c19; border-color: currentColor; }
+@media (prefers-color-scheme: dark) {
+  .error, [aria-invalid=true] { color: #ff9989; }
+  select, input { color-scheme: dark; }
+}
+h2 { font-size: 1.4rem; }
+.modes { margin-top: 1rem; gap: .3rem; }
+button { font-size: .92rem; font-weight: 650; color: var(--accent); }
+button:hover { border-color: var(--accent); }
+button[aria-pressed=true], #check { background: #075e4b; color: white; }
+table { width: 100%; margin-top: 1rem; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+th, td { padding: .54rem .22rem; border: 1px solid var(--line); text-align: center; }
+th { color: var(--muted); }
+thead, tbody tr:last-child { background: var(--wash); }
+th:first-child { width: 12%; }
+th:nth-child(2) { width: 22%; }
+th:last-child { width: 28%; }
+td:has(input, select) { padding: .18rem; }
+td input, td select { text-align: center; width: 100%; min-width: 0; padding: .45rem 0; }
+#answer { color: var(--accent); margin: 1rem 0; font-weight: 650; }
+.scheme { position: sticky; top: 1rem; }
+figure { background: white; position: static; padding: 1rem; }
+figure img { height: min(60vh, 550px); cursor: default; }
+.edit { display: block; margin-top: .75rem; text-align: center; }
+.faq p { margin-bottom: 1.2rem; }
+.hint-row #answer { text-align: left; font-size: .9rem; margin: .4rem; }
+@media (max-width: 790px) {
+  .work { grid-template-columns: 1fr; gap: 1.4rem; }
+  .scheme { position: static; }
+  .intro p { font-size: 1rem; }
+  .intro { padding-block: 1.25rem; }
+  .controls label:first-child { flex-basis: 100%; }
+  .modes button { font-size: .84rem; padding-inline: .5rem; }
+}
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  .intro, .faq, .controls, .limit, .modes, .edit, .hint-row, #exercise:has(#check:not([hidden])) #answer { display: none; }
+  .work { display: block; font-size: 10pt; }
+  .work section, figure { border: none; padding: 0; }
+  .scheme { position: static; }
+  figure img { height: 85mm; }
+  tr { break-inside: avoid; }
+  td, th, td:has(input, select) { padding: 1mm; height: 7mm; }
+  td input, td select { border: none; appearance: none; padding: 0; font-size: 10pt; }
+}

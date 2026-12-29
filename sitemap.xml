@@ -10,15 +10,15 @@
   </url>
   <url>
     <loc>https://gostflow.sherhn.space/examples/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://gostflow.sherhn.space/examples/factorial/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://gostflow.sherhn.space/examples/gcd/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://gostflow.sherhn.space/examples/maximum/</loc>
@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://gostflow.sherhn.space/examples/sum/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://gostflow.sherhn.space/examples/symbols/</loc>
@@ -71,5 +71,9 @@
   <url>
     <loc>https://gostflow.sherhn.space/python-to-flowchart/</loc>
     <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://gostflow.sherhn.space/examples/trace-table/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>
