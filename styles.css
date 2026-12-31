@@ -1550,3 +1550,32 @@ button.tool-result::after { content: '→'; position: absolute; right: 12px; top
   #walkChoices { margin: 12px 0; }
   #walkChoices button { padding: 10px; }
 }
+
+/* Choose sheets from a project before appending them. */
+#importModal:has(#importSheets:not([hidden])) textarea { height: 58px; }
+#importSummary, #importSheets { overflow-wrap: anywhere; }
+#importSheets { font: 14px/1.4 system-ui, sans-serif; margin: 12px 0; }
+.import-heading, .import-tools { display: flex; gap: 4px 12px; align-items: center; flex-wrap: wrap; }
+.import-heading { justify-content: space-between; font-weight: 650; }
+#importSheets button { cursor: pointer; color: #00684f; font-weight: 600; }
+.dark #importSheets button { color: #8bf3cc; }
+#importSheets button:hover { text-decoration: underline; }
+#importRows { max-height: clamp(110px, 26dvh, 230px); overflow-y: auto; border-radius: 9px; border: 1px solid #8899af66; }
+#importRows label { cursor: pointer; display: grid; align-items: center; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 10px; padding: 9px; min-height: 44px; }
+#importRows label + label { border-top: 1px solid #8899af40; }
+#importRows label:has(:checked) { background: #10b98112; }
+#importRows label:hover, #importRows label:focus-within { background: #10b98126; }
+#importRows small { font-size: 12px; }
+#importRows input { accent-color: #08795e; margin: 0; width: 18px; height: 18px; }
+#importRows button { width: 100%; }
+@media (max-width: 520px) {
+  #importRows label { grid-template-columns: auto minmax(0, 1fr); }
+  #importRows input { grid-row: span 2; }
+  #importRows small { grid-column: 2; }
+  .import-tools { font-size: 13px; }
+}
+@media (max-width: 520px), (max-height: 740px) {
+  #importModal { scroll-padding-bottom: 65px; }
+  #importModal:has(#importSheets:not([hidden])) h3 + p, .import-keys { display: none; }
+  #importModal .import-actions { position: sticky; bottom: 0; background: inherit; margin-top: 0; border-top: 1px solid #8899af44; padding: 8px 0; }
+}

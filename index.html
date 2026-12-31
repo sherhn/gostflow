@@ -793,9 +793,21 @@
     <textarea id="importText" aria-label="Текст схемы в JSON" placeholder='{"nodes":[...],"edges":[]}'
       class="w-full h-48 dark:bg-dark-bg bg-light-bg dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 p-2.5 rounded-md font-mono text-[11px] resize-none outline-none focus:border-accent"></textarea>
     <label id="importDestination"><input type="checkbox" id="importNewSheet"> Открыть схему на новом листе</label>
+    <section id="importSheets" hidden aria-labelledby="importSheetsTitle">
+      <div class="import-heading">
+        <h4 id="importSheetsTitle">Листы проекта</h4>
+        <span id="importChosen"></span>
+      </div>
+      <div class="import-tools">
+        <button id="importAll">Все</button>
+        <button id="importNone">Снять выбор</button>
+        <button id="importActive">Только активный</button>
+      </div>
+      <div id="importRows"></div>
+    </section>
     <p id="importSummary" role="status"></p>
-    <p>Ctrl+Enter / ⌘Enter — импорт · Esc — отмена</p>
-    <div class="flex gap-2 mt-3.5 justify-end">
+    <p class="import-keys">Ctrl+Enter / ⌘Enter — импорт · Esc — отмена</p>
+    <div class="import-actions flex gap-2 mt-3.5 justify-end">
       <button id="btnImportCancel" class="font-mono text-xs px-3.5 py-1.5 rounded-md dark:bg-dark-panel bg-light-panel dark:border-dark-border border-light-border border dark:text-gray-200 text-gray-700 cursor-pointer transition-all hover:border-accent hover:text-accent">Отмена</button>
       <button id="btnImportApply" class="font-mono text-xs px-3.5 py-1.5 rounded-md bg-accent text-black border border-accent font-semibold cursor-pointer hover:bg-emerald-400">Импорт</button>
     </div>
@@ -5385,7 +5397,93 @@ const destination = document.getElementById('importDestination');
 const summary = document.getElementById('importSummary');
 let readVersion = 0;
 
+const importSheets = document.getElementById('importSheets');
+const importRows = document.getElementById('importRows');
+let projectPreview = null;
+
+function clearProjectPreview() {
+  projectPreview = null;
+  importRows.replaceChildren();
+  importSheets.hidden = true;
+}
+
+function updateProjectSelection() {
+  const {sheets: list, activeIndex, selected} = projectPreview;
+  let blocks = 0, links = 0;
+  for (const i of selected) {
+    blocks += list[i].nodes.length;
+    links += list[i].edges?.length ?? 0;
+  }
+  document.getElementById('importChosen').textContent = 'Выбрано ' + selected.size + ' из ' + list.length;
+  importAction.disabled = !selected.size;
+  if (!selected.size) {
+    summary.textContent = 'Выберите хотя бы один лист.';
+    return;
+  }
+  const first = selected.has(activeIndex) ? activeIndex : list.findIndex((_, i) => selected.has(i));
+  summary.textContent = 'Блоков ' + blocks + ', связей ' + links + '. Добавится листов — ' + selected.size +
+    '. Откроется «' + list[first].name + '».';
+}
+
+function showProjectSheets(data) {
+  const {sheets: list, activeIndex} = data;
+  const selected = new Set(list.keys());
+  projectPreview = {sheets: list, activeIndex, selected};
+  importSheets.hidden = false;
+  let offset = 0;
+  function showMore() {
+    // Limit DOM work for projects with many sheets. Selection covers every page.
+    const end = Math.min(offset + 50, list.length);
+    const fragment = document.createDocumentFragment();
+    for (let i = offset; i < end; i++) {
+      const row = document.createElement('label');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.checked = selected.has(i);
+      box.value = i;
+      box.addEventListener('change', () => {
+        if (box.checked) selected.add(i);
+        else selected.delete(i);
+        updateProjectSelection();
+      });
+      const name = document.createElement('span');
+      name.textContent = (i + 1) + '. ' + list[i].name;
+      const count = document.createElement('small');
+      count.textContent = (i === activeIndex ? 'Активный · ' : '') + 'Блоков ' + list[i].nodes.length;
+      row.append(box, name, count);
+      fragment.append(row);
+    }
+    offset = end;
+    if (offset < list.length) {
+      const more = document.createElement('button');
+      more.textContent = 'Показать ещё';
+      more.addEventListener('click', () => {
+        more.remove();
+        showMore();
+        importRows.querySelectorAll('input')[end].focus();
+      });
+      fragment.append(more);
+    }
+    importRows.append(fragment);
+  }
+  showMore();
+  importRows.scrollTop = 0;
+  updateProjectSelection();
+}
+
+for (const id of ['importAll', 'importNone', 'importActive']) {
+  document.getElementById(id).addEventListener('click', () => {
+    const {sheets: list, activeIndex, selected} = projectPreview;
+    selected.clear();
+    if (id === 'importAll') for (const i of list.keys()) selected.add(i);
+    if (id === 'importActive') selected.add(activeIndex);
+    for (const box of importRows.querySelectorAll('input')) box.checked = selected.has(Number(box.value));
+    updateProjectSelection();
+  });
+}
+
 function previewImport() {
+  clearProjectPreview();
   let data;
   try { data = JSON.parse(importField.value); } catch { /* Pasting or typing partial JSON */ }
   const project = data?.format === 'gostflow-project';
@@ -5393,9 +5491,14 @@ function previewImport() {
   const list = project ? data.sheets : [data];
   const valid = Array.isArray(list) && list.length && list.every(sheet =>
     Array.isArray(sheet?.nodes) && Array.isArray(sheet.edges ?? []));
+  if (project && valid && data.version === 1 && Number.isInteger(data.activeIndex) &&
+      list[data.activeIndex] && list.every(sheet => typeof sheet.name === 'string' && sheet.name.trim())) {
+    showProjectSheets(data);
+    return;
+  }
   const counts = valid ? 'Блоков ' + list.reduce((n, s) => n + s.nodes.length, 0) +
     ', связей ' + list.reduce((n, s) => n + (s.edges?.length ?? 0), 0) + '. ' : '';
-  const effect = project ? (valid ? 'Добавится листов — ' + list.length + '.' : 'Проверьте структуру проекта.')
+  const effect = project ? 'Проверьте структуру проекта.'
     : importNewSheet.checked ? 'Текущий лист сохранится.' : 'Схема заменит содержимое текущего листа.';
   summary.textContent = counts + effect;
 }
@@ -5418,6 +5521,8 @@ document.getElementById('btnImportJSON').addEventListener('click', () => {
 });
 importField.addEventListener('input', () => { resetFileRead(); previewImport(); });
 importDialog.addEventListener('close', () => {
+  clearProjectPreview();
+  summary.textContent = '';
   resetFileRead();
   importField.value = '';
 });
@@ -5550,15 +5655,23 @@ document.getElementById('btnImportApply').addEventListener('click', () => {
   try {
     const data = JSON.parse(importField.value);
     const project = data?.format === 'gostflow-project';
-    const incoming = project ? readProject(data) : [readDiagram(data)];
-    // Check every sheet before changing the current document.
+    // Validate the entire project before appending any selected sheets.
+    let incoming = project ? readProject(data) : [readDiagram(data)];
+    let active = data.activeIndex;
+    if (project && projectPreview) {
+      const {selected} = projectPreview;
+      if (!selected.size) return;
+      const original = incoming[active];
+      incoming = incoming.filter((_, i) => selected.has(i));
+      active = Math.max(0, incoming.indexOf(original));
+    }
     let nextNode = nodeIdCounter, nextEdge = edgeIdCounter;
     for (const sheet of incoming) {
       nextNode = nextImportId(sheet.nodes, 'n', nextNode);
       nextEdge = nextImportId(sheet.edges, 'e', nextEdge);
     }
     if (project) {
-      appendSheets(incoming, data.activeIndex);
+      appendSheets(incoming, active);
     } else if (importNewSheet.checked) {
       appendSheets([{name: 'Лист ' + (sheets.length + 1), ...incoming[0]}], 0);
     } else {
