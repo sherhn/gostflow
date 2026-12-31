@@ -142,8 +142,8 @@ print(k)`
   }
 
   // Reserve a separate column for each alternative and a lane outside each loop.
-  function build(source, firstNode, firstEdge) {
-    const statements = parse(source);
+  function build(source, firstNode, firstEdge, reader = parse) {
+    const statements = reader(source);
     const graph = {nodes: [], edges: []};
     const lines = new Map();
     function add(item, x, y) {
@@ -220,6 +220,52 @@ print(k)`
   const scale = document.getElementById('pyScale');
   let result, timer, errorLine;
   const drafts = new Map();
+  const tools = dialog.querySelector('#stepsTools');
+  const pythonOptions = [...example.options];
+  const stepsOptions = [
+    new Option('Свой список', 'custom'),
+    new Option('Площадь треугольника · действия', 'area'),
+    new Option('Модуль числа · условие', 'absolute'),
+    new Option('Степень числа · цикл', 'power')
+  ];
+  const title = dialog.querySelector('h2');
+  const label = dialog.querySelector('label[for=pyCode]');
+  const hint = dialog.querySelector('#pyHint');
+  const privacy = dialog.querySelector('#sourcePrivacy');
+  const python = [title.textContent, label.textContent, input.placeholder, hint.textContent, privacy.textContent];
+  const steps = ['Из текста в блок-схему', 'Шаги алгоритма', 'Введите по одному действию на строку',
+    'До 24 строк. Каждый шаг с новой строки. «Ввод» и «Вывод» создают параллелограмм, «Если» и «Пока» — ромб.',
+    'Текст остаётся во вкладке. Используйте учебные данные.'];
+  let outline = false;
+  const samples = () => outline ? textFlow.samples : pythonFlow.samples;
+  function configure(useSteps) {
+    outline = useSteps;
+    dialog.classList.toggle('outline-mode', outline);
+    [title.textContent, label.textContent, input.placeholder, hint.textContent, privacy.textContent] = outline ? steps : python;
+    tools.hidden = dialog.querySelector('#stepsHelp').hidden = !outline;
+    dialog.querySelector('#pyGuide').hidden = outline;
+    example.replaceChildren(...(outline ? stepsOptions : pythonOptions));
+  }
+  const snippets = {
+    input: ['Ввод: x', 'x'],
+    output: ['Вывод: y', 'y'],
+    branch: ['Если x > 0\n  Действие 1\nИначе\n  Действие 2\nКонец если', 'x > 0'],
+    loop: ['Пока n > 0\n  n ← n − 1\nКонец цикла', 'n > 0']
+  };
+  tools.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const [snippet, placeholder] = snippets[button.dataset.insert];
+    const text = input.value;
+    const end = text.indexOf('\n', input.selectionEnd);
+    const pos = end < 0 ? text.length : end;
+    const prefix = pos && text[pos - 1] !== '\n' ? '\n' : '';
+    input.setRangeText(prefix + snippet, pos, pos, 'end');
+    const start = pos + prefix.length + snippet.indexOf(placeholder);
+    input.focus();
+    input.setSelectionRange(start, start + placeholder.length);
+    input.dispatchEvent(new Event('input', {bubbles: true}));
+  });
 
   function highlightLine() {
     if (!result) return;
@@ -243,8 +289,12 @@ print(k)`
     jump.hidden = true;
     paper.replaceChildren();
     message.classList.remove('py-error');
+    if (outline && !input.value.trim()) {
+      message.textContent = 'Введите первый шаг или вставьте образец с помощью кнопок над списком.';
+      return;
+    }
     try {
-      const current = pythonFlow.build(input.value, nodeIdCounter, edgeIdCounter);
+      const current = pythonFlow.build(input.value, nodeIdCounter, edgeIdCounter, outline ? textFlow.parse : undefined);
       const {nodes, edges} = current.graph;
       const image = svg.cloneNode(false);
       image.append(svg.querySelector('defs').cloneNode(true));
@@ -252,7 +302,7 @@ print(k)`
       image.append(group);
       drawGraph(true, group, nodes, edges);
       const copy = paperDiagram({svgClone: image}, 'code-');
-      copy.setAttribute('aria-label', 'Предварительная схема программы');
+      copy.setAttribute('aria-label', 'Предварительная блок-схема');
       copy.querySelectorAll('[data-kind="node"]').forEach(block => {
         const line = current.lines.get(block.dataset.id);
         if (line) block.dataset.line = line;
@@ -270,21 +320,23 @@ print(k)`
       errorLine = error.line;
       jump.hidden = !errorLine;
       message.classList.add('py-error');
-      message.textContent = error.line == null ? 'Не удалось построить схему. Проверьте код.' :
+      message.textContent = error.line == null ? 'Не удалось построить схему. Проверьте текст.' :
         (errorLine ? 'Строка ' + errorLine + '. ' : '') + error.message;
     }
   }
   function choose(key) {
     example.value = key;
-    input.value = drafts.get(key) ?? pythonFlow.samples[key] ?? '';
+    input.value = drafts.get(key) ?? samples()[key] ?? '';
     input.setSelectionRange(0, 0);
     paper.classList.remove('large');
     scale.textContent = 'Увеличить';
     preview();
   }
-  function open(key = 'sign') {
+  function open(key = 'sign', useSteps = false) {
+    configure(useSteps);
     closeMobilePanels();
     dialog.showModal();
+    dialog.scrollTop = 0;
     choose(key);
     input.focus({preventScroll:true});
     input.select();
@@ -313,8 +365,8 @@ print(k)`
     if (!result) return;
     const {graph} = result;
     const key = example.value;
-    const name = key === 'custom' || input.value !== pythonFlow.samples[key]
-      ? 'Python · ' + (sheets.length + 1) : example.selectedOptions[0].textContent.split(' · ')[0];
+    const name = key === 'custom' || input.value !== samples()[key]
+      ? (outline ? 'Алгоритм · ' : 'Python · ') + (sheets.length + 1) : example.selectedOptions[0].textContent.split(' · ')[0];
     appendSheets([{name, ...graph}], 0);
     nodeIdCounter += graph.nodes.length;
     edgeIdCounter += graph.edges.length;
@@ -332,6 +384,18 @@ print(k)`
     button.hidden = false;
     button.addEventListener('click', () => open());
   });
-  const key = new URLSearchParams(location.search).get('python');
+  const params = new URLSearchParams(location.search);
+  const key = params.get('python');
+  const start = params.get('steps');
+  if (typeof textFlow !== 'undefined') {
+    document.querySelectorAll('.steps-open').forEach(button => {
+      button.hidden = false;
+      button.addEventListener('click', () => open('absolute', true));
+    });
+    if (Object.hasOwn(textFlow.samples, start) || start === 'custom') {
+      open(start, true);
+      return;
+    }
+  }
   if (Object.hasOwn(pythonFlow.samples, key) || key === 'custom') open(key);
 })();

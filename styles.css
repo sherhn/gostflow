@@ -1579,3 +1579,26 @@ button.tool-result::after { content: '→'; position: absolute; right: 12px; top
   #importModal:has(#importSheets:not([hidden])) h3 + p, .import-keys { display: none; }
   #importModal .import-actions { position: sticky; bottom: 0; background: inherit; margin-top: 0; border-top: 1px solid #8899af44; padding: 8px 0; }
 }
+
+#propsEmpty .steps-open[hidden], .steps-open[hidden] { display: none; }
+#stepsTools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 0 10px; }
+#stepsTools span { color: var(--muted); font-size: 13px; margin-right: 3px; }
+#stepsTools button { font-size: 13px; background: var(--wash); border: 1px solid var(--edge); border-radius: 7px; min-height: 34px; padding: 4px 9px; }
+@media (max-width: 700px) {
+  #stepsTools button { min-height: 40px; }
+  #stepsTools span { flex-basis: 100%; }
+}
+.outline-mode .py-foot { position: sticky; bottom: 0; background: var(--panel); }
+@media (min-width: 701px) {
+  .outline-mode #pyCode { height: clamp(155px, 26dvh, 330px); }
+  .outline-mode .py-grid section { padding: 14px 18px; }
+  .outline-mode .py-grid p { margin-top: 8px; }
+  .outline-mode #pyExample { margin-bottom: 10px; }
+}
+@media (max-width: 700px) {
+  .outline-mode .py-foot { padding: 8px 14px; }
+  .outline-mode .py-foot span { display: none; }
+}
+@media (max-height: 470px) {
+  .outline-mode .py-foot { position: static; }
+}

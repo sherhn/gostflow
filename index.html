@@ -378,6 +378,7 @@
         <p>Для выравнивания выделите блоки рамкой или с Shift.</p>
         <button id="startBlank">＋ Новый пустой лист</button>
         <button id="openSaved">Открыть JSON</button>
+        <button class="steps-open" hidden>Из списка шагов →</button>
         <button class="python-open" hidden>Из кода Python →</button>
         <div class="template-picker">
           <label for="templateName">Готовая схема</label>
@@ -734,10 +735,18 @@
         <option value="count">Положительные числа · for + if</option>
       </select>
       <label for="pyCode">Код Python</label>
+      <div id="stepsTools" role="group" aria-label="Вставить пример после текущей строки" hidden>
+        <span>Вставить</span>
+        <button data-insert="input">Ввод</button>
+        <button data-insert="output">Вывод</button>
+        <button data-insert="branch">Если</button>
+        <button data-insert="loop">Пока</button>
+      </div>
       <textarea id="pyCode" rows="10" wrap="off" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="pyHint" placeholder="Вставьте короткую программу"></textarea>
-      <p><a href="/python-to-flowchart/" target="_blank" rel="noopener">Как читать блок-схему Python →</a></p>
+      <p id="pyGuide"><a href="/python-to-flowchart/" target="_blank" rel="noopener">Как читать блок-схему Python →</a></p>
       <p id="pyHint">До 24 команд. Присваивания, input, print, if / elif / else, for и while. Используйте пробелы для отступов.</p>
-      <p>Код остаётся в этой вкладке. Редактор читает структуру без запуска и проверки выражений. Используйте учебные данные.</p>
+      <p id="stepsHelp" hidden>Закрывайте блоки строками «Конец если» и «Конец цикла». Начало и конец добавятся сами.</p>
+      <p id="sourcePrivacy">Код остаётся в этой вкладке. Редактор читает структуру без запуска и проверки выражений. Используйте учебные данные.</p>
     </section>
     <section class="py-result" aria-label="Предпросмотр">
       <div class="py-controls">
@@ -754,6 +763,7 @@
     <button id="pyCreate" disabled>Открыть на новом листе →</button>
   </div>
 </dialog>
+<script defer src="/text-flow.js"></script>
 <script defer src="/python-flow.js"></script>
 
 <dialog id="reportModal" aria-labelledby="reportTitle">
@@ -831,6 +841,7 @@
     onclick="document.getElementById('btnImportJSON').click();closeMoreMenu()">↑ Импорт JSON</button>
   <button class="mmm-btn dark:hover:bg-dark-surface hover:bg-light-bg dark:text-gray-200 text-gray-700"
     onclick="closeMoreMenu();openReport()">В отчёт · Печать / PDF</button>
+  <button class="mmm-btn steps-open" hidden>Из списка шагов →</button>
   <button class="mmm-btn python-open" hidden>Из кода Python →</button>
   <button class="mmm-btn search-open" hidden>Найти и заменить</button>
   <button class="mmm-btn inspect-open" hidden>Проверить схему</button>
