@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Блок-схема из текста онлайн — как составить алгоритм по шагам</title>
+  <meta name="description" content="Постройте редактируемую блок-схему по списку действий на русском языке. Три примера с подсветкой шагов, условиями и циклами. Экспорт в SVG, PNG и PDF.">
+  <link rel="canonical" href="https://gostflow.sherhn.space/text-to-flowchart/">
+  <link rel="icon" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/examples/library.css">
+  <link rel="stylesheet" href="/python-to-flowchart/guide.css">
+  <style>
+    .switcher button { font-family: system-ui, sans-serif; }
+    .source button { min-height: 42px; }
+    @media (max-width: 480px) {
+      .switcher { grid-template-columns: 1fr 1fr; }
+      .switcher button:first-child { grid-column: 1 / -1; }
+    }
+  </style>
+  <script defer src="/python-to-flowchart/guide.js"></script>
+</head>
+<body>
+<header><nav><a class="brand" href="/">ГОСТ<span>Флоу</span></a>
+  <a href="/examples/">Примеры</a><a href="/">Редактор →</a></nav></header>
+<main>
+  <section class="lead">
+    <div class="tag">Практикум по алгоритмам</div>
+    <h1>Блок-схема из текста</h1>
+    <p>Запишите алгоритм по одному действию на строку. Редактор расставит блоки и проведёт стрелки. Выберите пример и нажмите на строку, чтобы увидеть её на схеме.</p>
+    <div class="actions">
+      <a class="edit" href="/?steps=custom">Вставить свой список →</a>
+      <a href="#rules">Как оформить шаги ↓</a>
+    </div>
+  </section>
+  <div class="switcher" role="group" aria-label="Вид алгоритма" hidden></div>
+  <section class="task" id="area" data-name="Последовательность">
+    <div class="explanation">
+      <h2>Площадь треугольника</h2>
+      <p>В задаче «найдите площадь по основанию и высоте» выделите исходные данные, действие и результат. Номера строк не попадут в подписи блоков.</p>
+      <div class="source">
+        <button data-row="1" data-note="Вводим два числа. Слово «Ввод» задаёт параллелограмм."><code>1. Ввод: основание a и высота h</code></button>
+        <button data-row="2" data-note="Это действие. Редактор помещает формулу в прямоугольник. Стрелка ← означает присваивание."><code>2. S ← a × h / 2</code></button>
+        <button data-row="3" data-note="Указываем, что нужно показать. Слово «Вывод» задаёт второй параллелограмм."><code>3. Вывод: площадь S</code></button>
+      </div>
+      <p class="note" role="status">Вводим два числа. Слово «Ввод» задаёт параллелограмм.</p>
+      <p>Пусть a = 8, h = 3. Тогда S = 8 × 3 / 2 = 12. Проверьте, что в параллелограмме вывода стоит именно S.</p>
+      <a class="try" href="/?steps=area">Изменить этот пример →</a>
+    </div>
+    <div class="picture"><svg xmlns="http://www.w3.org/2000/svg" aria-label="Блок-схема «Площадь треугольника»" viewBox="-146 -26 292 1028" role="img">
+  <defs>
+    <marker id="arrow-area" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#000000" />
+    </marker>
+  </defs>
+  <g>
+    <path d="M0,80 L0,108 L0,136 L0,164" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-area)" />
+    <path d="M0,324 L0,352 L0,380 L0,408" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-area)" />
+    <path d="M0,568 L0,596 L0,624 L0,652" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-area)" />
+    <path d="M0,812 L0,840 L0,868 L0,896" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-area)" />
+    <g>
+      <rect rx="40" ry="40" x="-120" y="0" width="240" height="80" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="40" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Начало</text>
+    </g>
+    <g data-line="1">
+      <polygon points="-80,164 120,164 80,324 -120,324" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="232.125" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Ввод: основание a</text>
+      <text x="0" y="255.875" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">и высота h</text>
+    </g>
+    <g data-line="2">
+      <rect rx="0" x="-120" y="408" width="240" height="160" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="488" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">S ← a × h / 2</text>
+    </g>
+    <g data-line="3">
+      <polygon points="-80,652 120,652 80,812 -120,812" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="732" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Вывод: площадь S</text>
+    </g>
+    <g>
+      <rect rx="40" ry="40" x="-120" y="896" width="240" height="80" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="936" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Конец</text>
+    </g>
+  </g>
+</svg></div>
+  </section>
+  <section class="task" id="absolute" data-name="Ветвление">
+    <div class="explanation">
+      <h2>Модуль числа</h2>
+      <p>Если x отрицательно, поменяем его знак. В остальных случаях оставим число как есть. У каждого пути свой прямоугольник, а результат выводится один раз.</p>
+      <div class="source">
+        <button data-row="1" data-note="Вводим исходное число x."><span>1</span><code>Ввод: число x</code></button>
+        <button data-row="2" data-note="После «Если» запишите проверку. Из ромба выходят две стрелки с подписями «Да» и «Нет»."><span>2</span><code>Если x &lt; 0</code></button>
+        <button data-row="3" data-note="По ветви «Да» меняем знак отрицательного числа."><span>3</span><code>  y ← −x</code></button>
+        <button data-row="4" data-note="«Иначе» начинает ветвь «Нет». На схеме это переход вправо."><span>4</span><code>Иначе</code></button>
+        <button data-row="5" data-note="При x ≥ 0 записываем само число."><span>5</span><code>  y ← x</code></button>
+        <button data-row="6" data-note="Здесь две ветви соединяются. Дальше шаги общие для обоих ответов."><span>6</span><code>Конец если</code></button>
+        <button data-row="7" data-note="Выводим y после объединения ветвей."><span>7</span><code>Вывод: модуль y</code></button>
+      </div>
+      <p class="note" role="status">Вводим исходное число x.</p>
+      <p>Попробуйте x = −7 и x = 7. Получится 7 по разным ветвям. При x = 0 условие ложно, поэтому ответ тоже 0.</p>
+      <a class="try" href="/?steps=absolute">Изменить этот пример →</a>
+    </div>
+    <div class="picture"><svg xmlns="http://www.w3.org/2000/svg" aria-label="Блок-схема «Модуль числа»" viewBox="-146 -26 644 1396" role="img">
+  <defs>
+    <marker id="arrow-absolute" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#000000" />
+    </marker>
+  </defs>
+  <g>
+    <path d="M0,80 L0,108 L0,136 L0,164" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-absolute)" />
+    <path d="M0,324 L0,352 L0,380 L0,408" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-absolute)" />
+    <path d="M0,568 L0,596 L0,624 L0,652" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-absolute)" />
+    <text x="7.000000174845553" y="596" text-anchor="start" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Да</text>
+    <path d="M0,812 L0,840 L0,868 L0,896" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-absolute)" />
+    <path d="M120,488 L148,488 L352,488 L352,624 L352,652" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-absolute)" data-line="4" />
+    <text x="144" y="481" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Нет</text>
+    <path d="M352,812 L352,840 L352,916 L48,916 L20,916" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-absolute)" />
+    <path d="M0,936 L0,964 L0,992 L0,1020" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-absolute)" />
+    <path d="M0,1180 L0,1208 L0,1236 L0,1264" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-absolute)" />
+    <g>
+      <rect rx="40" ry="40" x="-120" y="0" width="240" height="80" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="40" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Начало</text>
+    </g>
+    <g data-line="1">
+      <polygon points="-80,164 120,164 80,324 -120,324" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="244" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Ввод: число x</text>
+    </g>
+    <g data-line="2">
+      <polygon points="0,408 120,488 0,568 -120,488" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="488" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">x &lt; 0?</text>
+    </g>
+    <g data-line="3">
+      <rect rx="0" x="-120" y="652" width="240" height="160" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="732" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">y ← −x</text>
+    </g>
+    <g data-line="5">
+      <rect rx="0" x="232" y="652" width="240" height="160" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="352" y="732" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">y ← x</text>
+    </g>
+    <g data-line="6">
+      <circle cx="0" cy="916" r="20" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="916" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000" />
+    </g>
+    <g data-line="7">
+      <polygon points="-80,1020 120,1020 80,1180 -120,1180" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="1100" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Вывод: модуль y</text>
+    </g>
+    <g>
+      <rect rx="40" ry="40" x="-120" y="1264" width="240" height="80" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="1304" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Конец</text>
+    </g>
+  </g>
+</svg></div>
+  </section>
+  <section class="task" id="power" data-name="Цикл">
+    <div class="explanation">
+      <h2>Возведение в степень</h2>
+      <p>Вычислим x в целой неотрицательной степени n повторным умножением. Счётчик меняется внутри цикла. Результат выводим после выхода.</p>
+      <div class="source">
+        <button data-row="1" data-note="Вводим основание и целый показатель степени."><span>1</span><code>Ввод: x, n ≥ 0</code></button>
+        <button data-row="2" data-note="Начинаем с единицы. Если начать с нуля, любое последующее произведение останется нулевым."><span>2</span><code>p ← 1</code></button>
+        <button data-row="3" data-note="«Пока» создаёт проверку перед входом в цикл. Ветвь «Нет» сразу ведёт к выходу."><span>3</span><code>Пока n &gt; 0</code></button>
+        <button data-row="4" data-note="Умножаем накопленный результат на x."><span>4</span><code>  p ← p × x</code></button>
+        <button data-row="5" data-note="Уменьшаем счётчик на один. Без этого шага цикл при положительном n не закончился бы."><span>5</span><code>  n ← n − 1</code></button>
+        <button data-row="6" data-note="«Конец цикла» возвращает стрелку к проверке. Повторять условие в списке не нужно."><span>6</span><code>Конец цикла</code></button>
+        <button data-row="7" data-note="Показываем итоговое произведение только после выхода из цикла."><span>7</span><code>Вывод: p</code></button>
+      </div>
+      <p class="note" role="status">Вводим основание и целый показатель степени.</p>
+      <p>При x = 3 и n = 2 произведение меняется от 1 к 3, затем к 9. После двух проходов n = 0. При исходном n = 0 тело цикла пропускается, алгоритм возвращает 1.</p>
+      <a class="try" href="/?steps=power">Изменить этот пример →</a>
+    </div>
+    <div class="picture"><svg xmlns="http://www.w3.org/2000/svg" aria-label="Блок-схема «Возведение в степень»" viewBox="-222 -26 444 1884" role="img">
+  <defs>
+    <marker id="arrow-power" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#000000" />
+    </marker>
+  </defs>
+  <g>
+    <path d="M0,80 L0,108 L0,136 L0,164" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-power)" />
+    <path d="M0,324 L0,352 L0,380 L0,408" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-power)" />
+    <path d="M0,568 L0,596 L0,624 L0,652" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-power)" />
+    <path d="M0,1056 L0,1084 L0,1112 L0,1140" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-power)" />
+    <path d="M0,812 L0,840 L0,868 L0,896" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-power)" />
+    <text x="7.000000174845553" y="840" text-anchor="start" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Да</text>
+    <path d="M-120,1220 L-148,1220 L-196,1220 L-196,732 L-148,732 L-120,732" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-power)" data-line="6" />
+    <path d="M120,732 L148,732 L196,732 L196,1404 L48,1404 L20,1404" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-power)" />
+    <text x="144" y="725" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Нет</text>
+    <path d="M0,1424 L0,1452 L0,1480 L0,1508" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-power)" />
+    <path d="M0,1668 L0,1696 L0,1724 L0,1752" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow-power)" />
+    <g>
+      <rect rx="40" ry="40" x="-120" y="0" width="240" height="80" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="40" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Начало</text>
+    </g>
+    <g data-line="1">
+      <polygon points="-80,164 120,164 80,324 -120,324" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="244" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Ввод: x, n ≥ 0</text>
+    </g>
+    <g data-line="2">
+      <rect rx="0" x="-120" y="408" width="240" height="160" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="488" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">p ← 1</text>
+    </g>
+    <g data-line="3">
+      <polygon points="0,652 120,732 0,812 -120,732" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="732" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">n &gt; 0?</text>
+    </g>
+    <g data-line="4">
+      <rect rx="0" x="-120" y="896" width="240" height="160" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="976" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">p ← p × x</text>
+    </g>
+    <g data-line="5">
+      <rect rx="0" x="-120" y="1140" width="240" height="160" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="1220" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">n ← n − 1</text>
+    </g>
+    <g>
+      <circle cx="0" cy="1404" r="20" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="1404" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000" />
+    </g>
+    <g data-line="7">
+      <polygon points="-80,1508 120,1508 80,1668 -120,1668" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="1588" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Вывод: p</text>
+    </g>
+    <g>
+      <rect rx="40" ry="40" x="-120" y="1752" width="240" height="80" fill="#ffffff" stroke="#000000" stroke-width="2" />
+      <text x="0" y="1792" text-anchor="middle" dominant-baseline="middle" font-size="19" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Конец</text>
+    </g>
+  </g>
+</svg></div>
+  </section>
+  <section id="rules">
+    <h2>Как превратить условие задачи в список шагов</h2>
+    <ol>
+      <li>Выпишите, что известно и что нужно получить. Например, для перевода минут в секунды это «Ввод минут m» и «Вывод секунд s». Между ними добавьте строку «s ← m × 60».</li>
+      <li>Если действие зависит от проверки, начните строку со слова «Если». Запишите действия для ответа «Да», затем «Иначе» и действия для ответа «Нет». Завершите отдельной строкой «Конец если». Если при ответе «Нет» ничего делать не нужно, пропустите «Иначе».</li>
+      <li>Для повторения напишите «Пока» и проверку на одной строке. Внутри цикла измените то, от чего зависит проверка. Закройте цикл строкой «Конец цикла».</li>
+      <li>Нажмите «Открыть на новом листе». В редакторе выберите «По шагам», пройдите схему вручную и проверьте обе ветви. На телефоне команда находится в меню.</li>
+    </ol>
+    <h2>Почему схема выглядит иначе, чем ожидалось?</h2>
+    <details><summary>Получилась цепочка прямоугольников</summary>
+      <p>Редактор читает ключевые слова в начале строк. Сплошной абзац предварительно разделите на шаги. Если нужен обычный прямоугольник со словом «Если», напишите «Действие: Если всё готово». Служебная пометка исчезнет.</p>
+    </details>
+    <details><summary>Не закрывается условие внутри цикла</summary>
+      <p>Закрывайте блоки в обратном порядке. Если сначала написали «Пока», а потом «Если», завершите проверку строкой «Конец если» и только потом цикл строкой «Конец цикла». Кнопка «Перейти к строке» покажет место ошибки.</p>
+    </details>
+    <details><summary>Какие списки подходят?</summary>
+      <p>До 24 непустых строк по 80 символов, не более трёх уровней вложенности. Длинные подписи лучше сократить. Нумерация вида «1.» или «2)» и маркеры списка необязательны. Начало и конец добавляются автоматически. Редактор работает в браузере, выражения не вычисляет. Используйте учебные данные.</p>
+    </details>
+    <details><summary>Как продолжить работу позже?</summary>
+      <p>Сохраните лист в JSON с помощью Ctrl+S или ⌘S. При следующем посещении выберите «Импорт». Для иллюстрации скачайте SVG или PNG, для печати откройте <a href="/flowchart-to-word/">«В отчёт» и сохраните PDF</a>.</p>
+    </details>
+    <a class="next" href="/examples/symbols/">Обозначения блоков по ГОСТ →</a>
+  </section>
+</main>
+<footer><a href="/examples/">Все блок-схемы</a><a href="/python-to-flowchart/">Построить схему по коду Python →</a></footer>
+</body>
+</html>
