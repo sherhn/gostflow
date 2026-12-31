@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 16.200000762939453 1108 1402" width="1108" height="1402">
+<defs>
+<marker id="arrowhead-gost" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="0 0, 10 3.5, 0 7" fill="#000000"/>
+</marker>
+</defs>
+<g>
+<path d="M298,94.19999999999999 L298,122.19999999999999 L298,126 L298,154" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<path d="M298,250 L298,278 L298,280 L298,308" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<path d="M370,356 L398,356 L424,356 L452,356" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<text x="394" y="349" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Да</text>
+<path d="M596,356 L624,356 L650,356 L678,356" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<text x="620" y="349" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Да</text>
+<path d="M524,404 L524,432 L524,434 L524,462" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<text x="531" y="432" text-anchor="start" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Нет</text>
+<path d="M524,712 L524,740 L524,742 L524,770" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<path d="M524,558 L524,586 L524,588 L524,616" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<path d="M976,404 L976,432 L976,434 L976,462" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<path d="M822,356 L850,356 L876,356 L904,356" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<text x="846" y="349" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Да</text>
+<path d="M750,558 L750,586 L750,588 L750,616" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<path d="M750,404 L750,432 L750,434 L750,462" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<text x="757" y="432" text-anchor="start" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Нет</text>
+<path d="M298,404 L298,432 L298,434 L298,462" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<text x="305" y="432" text-anchor="start" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Нет</text>
+<path d="M298,558 L298,586 L298,588 L298,616" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<path d="M72,712 L72,740 L72,742 L72,770" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<path d="M226,664 L198,664 L172,664 L144,664" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<text x="202" y="657" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Да</text>
+<path d="M298,712 L298,740 L298,849.8000000000001 L298,877.8000000000001" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<text x="305" y="740" text-anchor="start" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Нет</text>
+<path d="M370,925.8000000000001 L398,925.8000000000001 L424,925.8000000000001 L452,925.8000000000001" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<text x="394" y="918.7999877929688" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Да</text>
+<path d="M524,1127.8 L524,1155.8 L524,1157.8 L524,1185.8" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<path d="M524,973.8000000000001 L524,1001.8000000000001 L524,1003.8 L524,1031.8" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<path d="M298,973.8000000000001 L298,1001.8000000000001 L298,1003.8 L298,1031.8" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<text x="305" y="1001.7999877929688" text-anchor="start" font-family="Times New Roman, serif" font-size="14" fill="#000000" stroke="#ffffff" stroke-width="3" paint-order="stroke">Нет</text>
+<path d="M298,1281.8 L298,1309.8 L298,1311.8 L298,1339.8" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<path d="M298,1127.8 L298,1155.8 L298,1157.8 L298,1185.8" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrowhead-gost)"/>
+<g>
+<polygon points="250,154 370,154 346,250 226,250" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="298" y="202" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Ввод a, b, c</text>
+</g>
+<g>
+<polygon points="298,308 370,356 298,404 226,356" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="298" y="356" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">a = 0?</text>
+</g>
+<g>
+<rect rx="24" ry="24" x="226" y="46.199999999999996" width="144" height="48" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="298" y="70.19999999999999" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Начало</text>
+</g>
+<g>
+<polygon points="524,308 596,356 524,404 452,356" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="524" y="356" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">b = 0?</text>
+</g>
+<g>
+<polygon points="750,308 822,356 750,404 678,356" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="750" y="356" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">c = 0?</text>
+</g>
+<g>
+<rect rx="0" x="452" y="462" width="144" height="96" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="524" y="510" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">x ← −c / b</text>
+</g>
+<g>
+<polygon points="476,616 596,616 572,712 452,712" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="524" y="664" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Вывод x</text>
+</g>
+<g>
+<rect rx="24" ry="24" x="452" y="770" width="144" height="48" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="524" y="794" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Конец</text>
+</g>
+<g>
+<polygon points="928,308 1048,308 1024,404 904,404" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="976" y="356" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Любое x</text>
+</g>
+<g>
+<rect rx="24" ry="24" x="904" y="462" width="144" height="48" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="976" y="486" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Конец</text>
+</g>
+<g>
+<polygon points="702,462 822,462 798,558 678,558" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="750" y="510" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Нет корней</text>
+</g>
+<g>
+<rect rx="24" ry="24" x="678" y="616" width="144" height="48" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="750" y="640" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Конец</text>
+</g>
+<g>
+<rect rx="0" x="226" y="462" width="144" height="96" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="298" y="510" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">D ← b² − 4ac</text>
+</g>
+<g>
+<polygon points="298,616 370,664 298,712 226,664" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="298" y="664" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">D &lt; 0?</text>
+</g>
+<g>
+<polygon points="298,877.8000000000001 370,925.8000000000001 298,973.8000000000001 226,925.8000000000001" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="298" y="925.8000000000001" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">D = 0?</text>
+</g>
+<g>
+<rect rx="0" x="452" y="877.8000000000001" width="144" height="96" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="524" y="925.8000000000001" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">x ← −b / (2a)</text>
+</g>
+<g>
+<rect rx="0" x="226" y="1031.8" width="144" height="96" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="298" y="1070.425" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">x₁ ← (−b − √D) / (2a)</text>
+<text x="298" y="1089.175" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">x₂ ← (−b + √D) / (2a)</text>
+</g>
+<g>
+<polygon points="24,616 144,616 120,712 0,712" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="72" y="664" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Нет корней</text>
+</g>
+<g>
+<rect rx="24" ry="24" x="0" y="770" width="144" height="48" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="72" y="794" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Конец</text>
+</g>
+<g>
+<polygon points="476,1031.8 596,1031.8 572,1127.8 452,1127.8" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="524" y="1079.8" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Вывод x</text>
+</g>
+<g>
+<rect rx="24" ry="24" x="452" y="1185.8" width="144" height="48" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="524" y="1209.8" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Конец</text>
+</g>
+<g>
+<polygon points="250,1185.8 370,1185.8 346,1281.8 226,1281.8" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="298" y="1233.8" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Вывод x₁, x₂</text>
+</g>
+<g>
+<rect rx="24" ry="24" x="226" y="1339.8" width="144" height="48" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="298" y="1363.8" text-anchor="middle" dominant-baseline="middle" font-size="15" font-family="Times New Roman, serif" font-weight="400" font-style="normal" fill="#000000">Конец</text>
+</g>
+</g>
+</svg>

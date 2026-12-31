@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Блок-схема решения квадратного уравнения — ГОСТФлоу</title>
+  <meta name="description" content="Алгоритм решения ax² + bx + c = 0 через дискриминант. Проверьте свои коэффициенты, скачайте схему или сравните решения на Python и C++.">
+  <link rel="canonical" href="https://gostflow.sherhn.space/examples/quadratic/">
+  <link rel="icon" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/examples/library.css">
+  <meta property="og:title" content="Блок-схема решения квадратного уравнения">
+  <meta property="og:description" content="Алгоритм решения ax² + bx + c = 0 через дискриминант. Проверьте свои коэффициенты, скачайте схему или сравните решения на Python и C++.">
+  <meta property="og:url" content="https://gostflow.sherhn.space/examples/quadratic/">
+  <meta property="og:image" content="https://gostflow.sherhn.space/og-image.png">
+  <meta property="og:type" content="article">
+</head>
+<body>
+<header><nav><a class="brand" href="/">ГОСТ<span>Флоу</span></a>
+  <a href="/examples/">Примеры</a><a href="/">Редактор →</a></nav></header>
+<main>
+<div class="lesson">
+  <div class="summary">
+    <a class="tag" href="/examples/">← Все примеры</a>
+    <h1>Блок-схема решения квадратного уравнения</h1>
+    <p>Найдём действительные корни ax² + bx + c = 0. Сначала проверим, можно ли делить на 2a. Затем по знаку дискриминанта выберем ветвь с двумя корнями, одним или без корней.</p>
+    <div class="actions"><a class="edit" href="/?example=quadratic">Открыть в редакторе →</a>
+      <a href="diagram.svg" download="quadratic.svg">Скачать SVG ↓</a></div>
+    <div class="jump"><a href="#steps">Пояснение</a><a href="#practice">Тренажёр</a><a href="#code">Код</a><button type="button" class="print" hidden>Распечатать</button></div>
+  </div>
+  <figure><a href="diagram.svg" aria-label="Увеличить схему"><img src="diagram.svg" alt="Развилки при a = 0 и разных знаках дискриминанта"></a>
+    <figcaption>Нажмите на схему, чтобы увеличить</figcaption></figure>
+  <section>
+    <h2 id="steps">Какую ветвь выбрать</h2>
+    <ol>
+      <li>Если a = 0, задача сводится к bx + c = 0. При b ≠ 0 корень равен −c / b. Если и b = 0, проверьте c. Равенство 0 = 0 верно при любом x, а 5 = 0 не выполнится никогда.</li>
+      <li>При a ≠ 0 посчитайте <strong>D = b² − 4ac</strong>. Если D &lt; 0, действительных корней нет. Извлекать квадратный корень на этой ветви не нужно.</li>
+      <li>При D = 0 выведите x = −b / (2a). При D &gt; 0 вычислите x₁ = (−b − √D) / (2a) и x₂ = (−b + √D) / (2a).</li>
+    </ol>
+    <aside><strong>Пример для x² − 5x + 6 = 0</strong><p>D = (−5)² − 4 · 1 · 6 = 1. В обоих ромбах про D идём по ветви «Нет». Получаем (5 − 1) / 2 = 2 и (5 + 1) / 2 = 3. Проверка подстановкой даёт 4 − 10 + 6 = 0 и 9 − 15 + 6 = 0.</p></aside>
+    <div id="practice" hidden class="practice">
+      <h2>Проверьте свои коэффициенты</h2>
+      <p>Введите целые числа от −999 до 999. Ответ округляется до 10 значащих цифр.</p>
+      <div class="io">
+        <label>a <input type="number" min="-999" max="999" value="1" required autocomplete="off"></label>
+        <label>b <input type="number" min="-999" max="999" value="-5" required autocomplete="off"></label>
+        <label>c <input type="number" min="-999" max="999" value="6" required autocomplete="off"></label>
+      </div>
+      <div class="io">
+        <button type="button">Сбросить</button>
+        <button type="button" data-values="1 -4 4">D = 0</button>
+        <button type="button" data-values="1 0 1">D &lt; 0</button>
+        <button type="button" data-values="0 2 -8">a = 0</button>
+        <button type="button" data-values="0 0 0">0 = 0</button>
+      </div>
+      <output aria-live="polite"></output>
+      <ol></ol>
+    </div>
+    <script defer src="solve.js"></script>
+    <a href="/?example=quadratic#walk">Пройти схему вручную по шагам →</a>
+    <h2 id="code">Код на Python и C++</h2>
+    <p>Вводите a, b и c через пробел в том же диапазоне, что и в тренажёре. Дискриминант считаем в целых числах, чтобы точно сравнить его с нулём.</p>
+    <div class="code-kit">
+    <h3>Python</h3>
+    <pre><code>from math import sqrt
+
+a, b, c = map(int, input().split())
+if a == 0:
+    if b == 0:
+        print("Любое x" if c == 0 else "Нет корней")
+    else:
+        print(f"{-c / b + 0.0:.10g}")
+else:
+    d = b * b - 4 * a * c
+    if d &lt; 0:
+        print("Нет корней")
+    elif d == 0:
+        print(f"{-b / (2 * a) + 0.0:.10g}")
+    else:
+        x1 = (-b - sqrt(d)) / (2 * a)
+        x2 = (-b + sqrt(d)) / (2 * a)
+        print(f"{x1 + 0.0:.10g} {x2 + 0.0:.10g}")</code></pre>
+    <h3>C++17</h3>
+    <pre><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+int main() {
+    int a, b, c;
+    if (!(cin &gt;&gt; a &gt;&gt; b &gt;&gt; c)) return 1;
+    if (a &lt; -999 || a &gt; 999 || b &lt; -999 ||
+        b &gt; 999 || c &lt; -999 || c &gt; 999) return 1;
+    cout &lt;&lt; setprecision(10);
+    if (a == 0) {
+        if (b == 0)
+            cout &lt;&lt; (c == 0 ? "Любое x" : "Нет корней");
+        else
+            cout &lt;&lt; -double(c) / b + 0.0;
+    } else {
+        int d = b * b - 4 * a * c;
+        if (d &lt; 0)
+            cout &lt;&lt; "Нет корней";
+        else if (d == 0)
+            cout &lt;&lt; -b / (2.0 * a) + 0.0;
+        else {
+            double x1 = (-b - sqrt(d)) / (2 * a);
+            double x2 = (-b + sqrt(d)) / (2 * a);
+            cout &lt;&lt; x1 + 0.0 &lt;&lt; " " &lt;&lt; x2 + 0.0;
+        }
+    }
+}</code></pre>
+    </div>
+    <script defer src="/examples/code.js"></script>
+    <script defer src="/examples/viewer.js"></script>
+    <div class="io"><span>Ввод <code>1 -5 6</code></span><span>Вывод <code>2 3</code></span></div>
+    <p>При a = 2, b = −8, c = 8 дискриминант равен нулю. Проверьте скобки в знаменателе. Выражение −b / (2a) даёт 2, а −b / 2 × a ошибочно даёт 8. Прибавление 0.0 в коде убирает знак минус у нулевого результата.</p>
+    <div class="next sequence" role="navigation" aria-label="Практикум по алгоритмам">
+      <div class="position"><span>Задача 3 из 12</span><progress value="3" max="12" aria-label="Номер задачи в практикуме"></progress></div>
+      <div class="neighbors">
+        <a href="/examples/maximum/"><small>← Назад</small>Максимум двух чисел</a>
+        <a href="/examples/sum/"><small>Дальше →</small>Сумма от 1 до N</a>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+<footer><a href="/examples/">Все блок-схемы</a><a href="/ai-flowchart-guide">Как создать схему с ИИ →</a></footer>
+</body>
+</html>

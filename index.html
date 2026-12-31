@@ -5616,6 +5616,7 @@ function loadDemo() {
 const exampleNames = {
   rectangle: 'Площадь прямоугольника',
   maximum: 'Максимум двух чисел',
+  quadratic: 'Квадратное уравнение',
   sum: 'Сумма от 1 до N',
   factorial: 'Факториал',
   gcd: 'Алгоритм Евклида',
@@ -5642,6 +5643,45 @@ function loadExample(key) {
   }
   function link(from, to, label = '', fromPort = 'b', toPort = 't') {
     edges.push({ id: 'e' + edgeIdCounter++, from, to, label, fromPort, toPort });
+  }
+  if (key === 'quadratic') {
+    const at = (type, label, row, col = 1) => block(type, label, row * 154, col * 226);
+    function finish(label, row, col) {
+      const out = at('io', label, row, col);
+      link(out, at('start', 'Конец', row + 1, col));
+      return out;
+    }
+    const input = at('io', 'Ввод a, b, c', 1);
+    const linear = at('decision', 'a = 0?', 2);
+    link(at('start', 'Начало', .3), input);
+    link(input, linear);
+
+    // Check the divisor before using the linear or quadratic formula.
+    const constant = at('decision', 'b = 0?', 2, 2);
+    const identity = at('decision', 'c = 0?', 2, 3);
+    const solve = at('process', 'x ← −c / b', 3, 2);
+    link(linear, constant, 'Да', 'r', 'l');
+    link(constant, identity, 'Да', 'r', 'l');
+    link(constant, solve, 'Нет');
+    link(solve, finish('Вывод x', 4, 2));
+    link(identity, finish('Любое x', 2, 4), 'Да', 'r', 'l');
+    link(identity, finish('Нет корней', 3, 3), 'Нет');
+
+    const discriminant = at('process', 'D ← b² − 4ac', 3);
+    const negative = at('decision', 'D < 0?', 4);
+    const zero = at('decision', 'D = 0?', 5.7);
+    const one = at('process', 'x ← −b / (2a)', 5.7, 2);
+    const two = at('process', 'x₁ ← (−b − √D) / (2a)\nx₂ ← (−b + √D) / (2a)', 6.7);
+    link(linear, discriminant, 'Нет');
+    link(discriminant, negative);
+    link(negative, finish('Нет корней', 4, 0), 'Да', 'l', 'r');
+    link(negative, zero, 'Нет');
+    link(zero, one, 'Да', 'r', 'l');
+    link(one, finish('Вывод x', 6.7, 2));
+    link(zero, two, 'Нет');
+    link(two, finish('Вывод x₁, x₂', 7.7, 1));
+    saveHistory();
+    return exampleNames[key];
   }
   if (['array-sum', 'array-max', 'linear-search', 'binary-search', 'bubble-sort', 'fibonacci'].includes(key)) {
     // All arrows reference real ports so the template remains editable.

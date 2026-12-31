@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://gostflow.sherhn.space/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://gostflow.sherhn.space/ai-flowchart-guide</loc>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://gostflow.sherhn.space/examples/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://gostflow.sherhn.space/examples/factorial/</loc>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://gostflow.sherhn.space/examples/maximum/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://gostflow.sherhn.space/examples/rectangle/</loc>
@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://gostflow.sherhn.space/examples/sum/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://gostflow.sherhn.space/examples/symbols/</loc>
@@ -75,5 +75,9 @@
   <url>
     <loc>https://gostflow.sherhn.space/examples/trace-table/</loc>
     <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://gostflow.sherhn.space/examples/quadratic/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
 </urlset>
