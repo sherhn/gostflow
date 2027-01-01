@@ -772,10 +772,26 @@
     <button id="closeReport" aria-label="Закрыть" autofocus>×</button>
   </div>
   <div class="report-grid">
-    <div id="reportPreview" aria-hidden="true"></div>
+    <div class="paper-column">
+      <div id="reportPreview" aria-hidden="true"></div>
+      <div class="paper-pager" hidden>
+        <button id="paperPrev" aria-label="Предыдущая страница">←</button>
+        <span id="paperNumber" role="status"></span>
+        <button id="paperNext" aria-label="Следующая страница">→</button>
+      </div>
+    </div>
     <div class="report-options">
       <p class="report-label">Активный лист</p>
       <strong id="reportName"></strong>
+      <label id="choosePrint" hidden><input type="checkbox" id="batchPrint"> Выбрать листы для PDF</label>
+      <div id="paperSelector" hidden>
+        <div class="paper-tools">
+          <button id="paperAll">Все непустые</button>
+          <button id="paperClear">Снять выбор</button>
+        </div>
+        <div id="paperChoices" role="group" aria-label="Листы для печати"></div>
+        <p id="paperSummary" role="status"></p>
+      </div>
       <label for="pageDirection">Ориентация A4</label>
       <select id="pageDirection">
         <option value="portrait">Книжная</option>
@@ -5225,12 +5241,15 @@ function buildExportSvg() {
   } finally {
     render();
   }
+  svgClone.querySelector('#canvasGroup').removeAttribute('transform');
+  return frameDiagram(svgClone, bounds);
+}
+function frameDiagram(svgClone, bounds) {
   const minX = bounds.x - 30, minY = bounds.y - 30;
   const w = Math.ceil(bounds.width + 60), h = Math.ceil(bounds.height + 60);
   svgClone.setAttribute('viewBox', `${minX} ${minY} ${w} ${h}`);
   svgClone.setAttribute('width', w);
   svgClone.setAttribute('height', h);
-  svgClone.querySelector('#canvasGroup').removeAttribute('transform');
   return {svgClone, w, h};
 }
 // Keep diagram printing independent of the editor's pan, theme and selection.
@@ -5257,11 +5276,92 @@ function setPaperDirection(direction) {
   pageRule.textContent = '@page { size: A4 ' + (landscape ? 'landscape' : 'portrait') + '; margin: 12mm; }';
   reportPreview.classList.toggle('landscape', landscape);
 }
+const batchPrint = document.getElementById('batchPrint');
+const paperChoices = document.getElementById('paperChoices');
+const paperPager = reportDialog.querySelector('.paper-pager');
+const printButton = document.getElementById('printDiagram');
+const reportPages = new Map();
+let printSelection = [];
+let previewIndex = 0;
+
+// Measure inactive sheets without activating them or changing their undo stacks.
+function reportPage(sheet) {
+  if (reportPages.has(sheet.id)) return reportPages.get(sheet.id);
+  const image = document.createElementNS(svg.namespaceURI, 'svg');
+  const group = document.createElementNS(svg.namespaceURI, 'g');
+  image.append(group);
+  image.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none';
+  document.body.append(image);
+  try {
+    drawGraph(true, group, sheet.nodes, sheet.edges);
+    const built = frameDiagram(image, group.getBBox());
+    image.prepend(svg.querySelector('defs').cloneNode(true));
+    reportPages.set(sheet.id, built);
+    return built;
+  } finally {
+    image.remove();
+  }
+}
+
+function showReportPage(index) {
+  const selected = printSelection[index];
+  previewIndex = index;
+  reportPreview.replaceChildren();
+  document.getElementById('reportName').textContent = selected?.name ?? 'Выберите лист';
+  paperPager.hidden = printSelection.length < 2;
+  document.getElementById('paperPrev').disabled = index === 0;
+  document.getElementById('paperNext').disabled = index + 1 >= printSelection.length;
+  document.getElementById('paperNumber').textContent = selected ? (index + 1) + ' из ' + printSelection.length : '';
+  if (selected) reportPreview.append(paperDiagram(reportPage(selected), 'preview-'));
+}
+
+function selectPrintPages() {
+  const batch = batchPrint.checked;
+  const previous = printSelection[previewIndex];
+  const ids = batch ? new Set([...paperChoices.querySelectorAll('input:checked')].map(box => box.value))
+    : new Set([activeSheetId]);
+  printSelection = sheets.filter(sheet => ids.has(sheet.id));
+  document.getElementById('paperSelector').hidden = !batch;
+  reportDialog.querySelector('.report-image').hidden = batch;
+  reportDialog.querySelector('.report-label').textContent = batch ? 'Предпросмотр' : 'Активный лист';
+  printButton.disabled = !printSelection.length;
+  document.getElementById('paperSummary').textContent = printSelection.length ?
+    'Страниц — ' + printSelection.length + '. Один лист на страницу, в порядке вкладок.' : 'Отметьте хотя бы один лист.';
+  showReportPage(Math.max(0, printSelection.indexOf(previous)));
+}
+function preparePrintChoices(built) {
+  reportPages.clear();
+  reportPages.set(activeSheetId, built);
+  batchPrint.checked = false;
+  const printable = sheets.filter(sheet => sheet.id === activeSheetId || sheet.nodes.length || sheet.edges.length);
+  document.getElementById('choosePrint').hidden = printable.length < 2;
+  paperChoices.replaceChildren();
+  for (const sheet of printable) {
+    const row = document.createElement('label');
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.value = sheet.id;
+    box.checked = sheet.id === activeSheetId;
+    row.append(box, sheet.name);
+    paperChoices.append(row);
+  }
+  selectPrintPages();
+}
+batchPrint.addEventListener('change', selectPrintPages);
+paperChoices.addEventListener('change', selectPrintPages);
+document.getElementById('paperPrev').addEventListener('click', () => showReportPage(previewIndex - 1));
+document.getElementById('paperNext').addEventListener('click', () => showReportPage(previewIndex + 1));
+for (const id of ['paperAll', 'paperClear']) {
+  document.getElementById(id).addEventListener('click', () => {
+    for (const box of paperChoices.querySelectorAll('input')) box.checked = id === 'paperAll';
+    selectPrintPages();
+  });
+}
+
 function openReport() {
   const built = buildExportSvg();
   if (!built) return;
-  document.getElementById('reportName').textContent = sheets.find(sheet => sheet.id === activeSheetId).name;
-  reportPreview.replaceChildren(paperDiagram(built, 'preview-'));
+  preparePrintChoices(built);
   const canCopy = !!(window.ClipboardItem && navigator.clipboard?.write);
   copyDiagram.hidden = !canCopy;
   copyInfo.textContent = canCopy
@@ -5270,12 +5370,16 @@ function openReport() {
   pageDirection.value = built.w > built.h ? 'landscape' : 'portrait';
   setPaperDirection(pageDirection.value);
   reportDialog.showModal();
+  reportDialog.scrollTop = 0;
 }
 pageDirection.addEventListener('change', () => setPaperDirection(pageDirection.value));
 document.getElementById('btnReport').addEventListener('click', openReport);
 document.getElementById('closeReport').addEventListener('click', () => reportDialog.close());
-document.getElementById('printDiagram').addEventListener('click', () => window.print());
+printButton.addEventListener('click', () => window.print());
 reportDialog.addEventListener('close', () => {
+  reportPages.clear();
+  printSelection = [];
+  paperChoices.replaceChildren();
   reportPreview.replaceChildren();
   pageRule.textContent = '';
 });
@@ -5283,6 +5387,14 @@ reportDialog.addEventListener('close', () => {
 // Also handle the browser's own Print command, including Ctrl+P and ⌘P.
 window.addEventListener('beforeprint', () => {
   printSheet.replaceChildren();
+  if (reportDialog.open && batchPrint.checked) {
+    const pages = document.createDocumentFragment();
+    printSelection.forEach((sheet, i) => {
+      pages.append(paperDiagram(reportPage(sheet), 'page-' + i + '-'));
+    });
+    printSheet.append(pages);
+    return;
+  }
   if (!nodes.length && !edges.length) return;
   const built = buildExportSvg();
   setPaperDirection(reportDialog.open ? pageDirection.value : built.w > built.h ? 'landscape' : 'portrait');

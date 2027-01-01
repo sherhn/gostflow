@@ -1602,3 +1602,25 @@ button.tool-result::after { content: '→'; position: absolute; right: 12px; top
 @media (max-height: 470px) {
   .outline-mode .py-foot { position: static; }
 }
+
+/* Multi-sheet print preview. Each diagram keeps its own SVG marker IDs. */
+#reportModal [hidden] { display: none; }
+.paper-column { display: flex; flex-direction: column; min-width: 0; background: var(--report-panel); }
+.paper-column #reportPreview { flex: 1; }
+.paper-pager, .paper-tools { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.paper-pager { justify-content: center; gap: 14px; padding-bottom: 12px; font-variant-numeric: tabular-nums; }
+.paper-pager button, .paper-tools button { min-height: 38px; font-weight: 600; color: var(--report-green); }
+.paper-pager button { background: var(--report-paper); width: 40px; font-size: 20px; }
+#reportModal :is(.paper-pager button, #printDiagram):disabled { cursor: default; opacity: .45; }
+#reportModal #choosePrint, #paperChoices label { display: flex; align-items: center; gap: 9px; cursor: pointer; min-height: 38px; margin: 6px 0 0; }
+#reportModal #choosePrint[hidden] { display: none; }
+#reportModal input[type=checkbox] { width: 17px; height: 17px; accent-color: #076953; flex: none; }
+#paperChoices { max-height: 150px; overflow: auto; border: 1px solid var(--report-line); border-radius: 9px; }
+#paperChoices label { padding: 8px 10px; font-weight: 500; overflow-wrap: anywhere; margin: 0; }
+#paperChoices label:has(:checked) { background: var(--report-panel); }
+#paperSummary { margin-top: 8px; }
+#reportModal:has(#batchPrint:checked) label[for=pageDirection] { margin-top: 12px; }
+@media print {
+  #printSheet > svg { break-inside: avoid; }
+  #printSheet > svg + svg { break-before: page; }
+}
