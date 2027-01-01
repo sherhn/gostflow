@@ -5758,6 +5758,16 @@ function loadExample(key) {
     return 'Лист 1';
   }
 
+  const diagram = buildExample(key);
+  nodes = diagram.nodes;
+  edges = diagram.edges;
+  saveHistory();
+  return diagram.name;
+}
+
+// Generate each built-in sheet independently, without switching the active view.
+function buildExample(key) {
+  const nodes = [], edges = [];
   function block(type, label, y, x = 120) {
     const id = 'n' + nodeIdCounter++;
     const node = { id, type, label, x, y, color: '#000000', fontSize: 15 };
@@ -5804,8 +5814,7 @@ function loadExample(key) {
     link(one, finish('Вывод x', 6.7, 2));
     link(zero, two, 'Нет');
     link(two, finish('Вывод x₁, x₂', 7.7, 1));
-    saveHistory();
-    return exampleNames[key];
+    return {name: exampleNames[key], example: key, nodes, edges};
   }
   if (['array-sum', 'array-max', 'linear-search', 'binary-search', 'bubble-sort', 'fibonacci'].includes(key)) {
     // All arrows reference real ports so the template remains editable.
@@ -5889,8 +5898,7 @@ function loadExample(key) {
         link(test, body, 'Да'); link(body, test, '', 'l', 'l');
       }
     }
-    saveHistory();
-    return exampleNames[key];
+    return {name: exampleNames[key], example: key, nodes, edges};
   }
 
   const start = block('start', 'Начало', 0);
@@ -5930,11 +5938,18 @@ function loadExample(key) {
   }
   const result = nodes.find(n => n.id === output);
   link(output, block('start', 'Конец', result.y + 160, result.x));
-  saveHistory();
-  return exampleNames[key];
+  return {name: exampleNames[key], example: key, nodes, edges};
 }
 
-const initialExample = new URLSearchParams(location.search).get('example');
+// A collection link can contain only the fixed keys of existing examples.
+function collectionKeys(hash) {
+  if (!hash.startsWith('#kit=') || hash.length > 512) return [];
+  const keys = hash.slice(5).split(',');
+  if (!keys.every(key => Object.hasOwn(exampleNames, key))) return [];
+  return [...new Set(keys)];
+}
+const initialKeys = location.search ? [] : collectionKeys(location.hash);
+const initialExample = initialKeys[0] || new URLSearchParams(location.search).get('example');
 const initialSheetName = loadExample(initialExample);
 setDiagramStyle('gost');
 fitDiagram();
@@ -5948,6 +5963,16 @@ let sheets = [
 ];
 let activeSheetId = 's1';
 let sheetIdCounter = 2;
+for (const key of initialKeys.slice(1)) {
+  sheets.push({id: 's' + sheetIdCounter++, ...buildExample(key)});
+}
+// Opening another collection in this tab must not replace work in progress.
+window.addEventListener('hashchange', () => {
+  if (location.search || document.querySelector('dialog[open]')) return;
+  const keys = collectionKeys(location.hash);
+  if (!keys.length || !confirm('Добавить примеры из ссылки на новые листы? Количество — ' + keys.length + '. Текущие листы сохранятся.')) return;
+  appendSheets(keys.map(buildExample), 0);
+});
 let renameTargetId = null;
 
 function getSheetTabColors() {

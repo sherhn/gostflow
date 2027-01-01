@@ -35,3 +35,69 @@
   toolbar.hidden = false;
   refresh();
 })();
+
+// Only link to published examples. Search text and diagram contents stay out of the URL.
+(() => {
+  const dialog = document.getElementById('kit');
+  if (!dialog?.showModal) return;
+  const trigger = document.getElementById('chooseKit');
+  const list = document.getElementById('kitList');
+  const count = document.getElementById('kitCount');
+  const open = document.getElementById('kitOpen');
+  const copy = document.getElementById('kitCopy');
+  const link = document.getElementById('kitLink');
+  const filtered = document.getElementById('kitFiltered');
+  const choices = [...document.querySelectorAll('.cards a[href^="/?example="]')].map(anchor => {
+    const card = anchor.closest('article');
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.value = new URL(anchor.href).searchParams.get('example');
+    const name = document.createElement('span');
+    name.textContent = card.querySelector('h2').textContent;
+    label.append(box, name);
+    list.append(label);
+    return {box, card};
+  });
+  function refresh() {
+    const keys = choices.filter(item => item.box.checked).map(item => item.box.value);
+    count.textContent = 'Выбрано ' + keys.length + ' из ' + choices.length;
+    if (keys.length) open.href = '/#kit=' + keys.join(',');
+    else open.removeAttribute('href');
+    open.setAttribute('aria-disabled', String(!keys.length));
+    copy.disabled = !keys.length;
+    link.hidden = true;
+  }
+  function select(matches) {
+    for (const {box, card} of choices) box.checked = matches(card);
+    refresh();
+  }
+  trigger.addEventListener('click', () => {
+    const visible = choices.filter(item => !item.card.hidden).length;
+    filtered.hidden = !visible || visible === choices.length;
+    filtered.textContent = 'По фильтру · ' + visible;
+    refresh();
+    dialog.showModal();
+    list.scrollTop = 0;
+  });
+  dialog.querySelector('.kit-close').addEventListener('click', () => dialog.close());
+  list.addEventListener('change', refresh);
+  document.getElementById('kitAll').addEventListener('click', () => select(() => true));
+  document.getElementById('kitClear').addEventListener('click', () => select(() => false));
+  filtered.addEventListener('click', () => select(card => !card.hidden));
+  copy.addEventListener('click', async () => {
+    const url = open.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (open.href === url) count.textContent = 'Ссылка скопирована';
+    } catch {
+      if (!dialog.open || open.href !== url) return;
+      count.textContent = 'Скопируйте ссылку из поля';
+      link.value = url;
+      link.hidden = false;
+      link.focus();
+      link.select();
+    }
+  });
+  trigger.hidden = false;
+})();
